@@ -155,7 +155,7 @@ export async function sayIt(stage, w, joined = false) {
 export async function picture_(stage, w) {
   const s = prog(w.id).stage;
   const n = s <= 1 ? 3 : 4;
-  const ds = await distractors(w, n, s);
+  const ds = await distractors(w, n, s, true);
   const q = frame(stage, 'この ことばに あう 絵は どれ？', `<div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`);
   wireSpeak(q);
   audio.play(w.id, w.headword);

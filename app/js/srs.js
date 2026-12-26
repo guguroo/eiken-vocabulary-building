@@ -53,11 +53,19 @@ export function modeFor(stage) {
 
 function sameMeaning(a, b) { return plain(a.jaMeaning).split('、')[0] === plain(b.jaMeaning).split('、')[0]; }
 
-// 正解 w に対して、ほかの選択肢を n-1 個えらぶ
-export async function distractors(w, n, stage) {
+// 絵が似ていて見分けにくい語の組。絵をえらぶ問題では、同じ組の語を並べない（2026-12-26 の全枚点検の結果）
+const LOOKALIKES = [
+  'dangerous danger', 'probably likely', 'marry wedding', 'ad advertisement', 'state region',
+  'connect connection', 'member belong', 'secret private actually', 'fit quick', 'affect delay',
+  'rise degree', 'tent camping', 'occur strike', 'customer purchase', 'raise opinion',
+].map((s) => s.split(' ').map((x) => `w_${x}`));
+const looksAlike = (a, b) => LOOKALIKES.some((g) => g.includes(a.id) && g.includes(b.id));
+
+// 正解 w に対して、ほかの選択肢を n-1 個えらぶ。pics は絵をえらぶ問題のとき true
+export async function distractors(w, n, stage, pics = false) {
   const pool = state.words.filter((x) => x.id !== w.id && x.pos === w.pos && (!w.familyId || x.familyId !== w.familyId) && !sameMeaning(x, w));
   const picked = [];
-  const take = (x) => { if (x && !picked.includes(x) && picked.length < n - 1 && pool.includes(x)) picked.push(x); };
+  const take = (x) => { if (x && !(pics && [w, ...picked].some((y) => looksAlike(x, y))) && !picked.includes(x) && picked.length < n - 1 && pool.includes(x)) picked.push(x); };
   if (stage >= 3) {
     // 過去に取り違えた語と、紛らわしい語を先に
     const conf = (await db.getAll('confusions')).filter((c) => c.wordId === w.id).sort((a, b) => b.count - a.count);
