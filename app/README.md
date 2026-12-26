@@ -2,7 +2,7 @@
 
 英検準2級を目指す小学生向けの語彙ゲーム（PWA）の試作です。設計は [docs/design.md](../docs/design.md) に従っています。外部ライブラリなし、ビルドツールなしの素の JavaScript（ES モジュール）で、GitHub Pages からそのまま配信します。
 
-- 公開先：https://guguroo.github.io/eiken-tablet-check/app/
+- 公開先：https://guguroo.github.io/eiken-vocabulary-building/app/
 - 対象端末：Fire タブレット（Silk、横向き 962×601）。縦向きや Android の Chrome でも崩れないようにしています
 
 ## 入っているもの

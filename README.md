@@ -1,9 +1,9 @@
-# eiken-tablet-check
+# eiken-vocabulary-building
 
 英単語ゲームアプリ「英検ボキャビル」（仮称）の資料置き場です。中身は、タブレットで PWA が動くかを確かめる検証ページ、設計書、語彙データ、アプリの試作（MVP）です。
 
-- アプリの試作：https://guguroo.github.io/eiken-tablet-check/app/
-- 検証ページ：https://guguroo.github.io/eiken-tablet-check/
+- アプリの試作：https://guguroo.github.io/eiken-vocabulary-building/app/
+- 検証ページ：https://guguroo.github.io/eiken-vocabulary-building/
 - 引き継ぎメモ：[docs/handoff.md](docs/handoff.md)
 
 ## 構成

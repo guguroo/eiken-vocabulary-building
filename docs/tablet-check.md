@@ -17,7 +17,7 @@ Fire タブレット（Silk）で英単語ゲームの PWA が動くかを確か
 
 Service Worker は HTTPS でしか動かないので、HTTPS の静的ホスティングに置きます。サーバー側の処理は要りません。
 
-- 現在は GitHub Pages で、このリポジトリのルート（main ブランチ）から配信しています：https://guguroo.github.io/eiken-tablet-check/
+- 現在は GitHub Pages で、このリポジトリのルート（main ブランチ）から配信しています：https://guguroo.github.io/eiken-vocabulary-building/
 - 別の場所に置く場合は、Cloudflare Pages の Direct Upload などで、ルートの検証ページ用ファイル一式をアップロードします
 
 家庭内 LAN の `http://192.168.x.x` では Service Worker が動かないので、そのままでは使えません。

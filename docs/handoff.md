@@ -10,7 +10,7 @@
 | ゲームデザイン | [設計書](design.md)の内容で確定 | 世界観は「ことだま（仮称）」を仲間にして島を冒険する。好きなゲームの遊びの仕組みだけを使い、キャラクター・名前・用語は使わない（設計書 4.5節） |
 | アプリの形 | PWA（ネイティブアプリは作らない） | 通知は MVP では持たない（サーバーなしでは時刻指定の通知を出せないため） |
 | 端末 | Fire タブレット（KFONWI、Android 9、Silk 138、横向き 962×601 CSS px）で確定 | 検証結果：Service Worker・オフライン起動・IndexedDB・保存した mp3 の再生は OK。端末の読み上げは英語の声が0個で使えない → 音声は事前に作ったファイルが前提。storage.persist は拒否 → 学習記録の書き出し・読みこみで守る |
-| 検証ページ | GitHub Pages で公開済み：https://guguroo.github.io/eiken-tablet-check/ | 判定基準は [tablet-check.md](tablet-check.md) |
+| 検証ページ | GitHub Pages で公開済み：https://guguroo.github.io/eiken-vocabulary-building/ | 判定基準は [tablet-check.md](tablet-check.md) |
 | 語彙の範囲 | CEFR-J の級を英検の帯に仮に当てる（A1・A2 → 3級帯、B1 → 準2級帯） | 英検 CSE と CEFR の対応（3級＝A1、準2級＝A2）からの近似 |
 | MVP の語彙 | 500語（3級帯 250、準2級帯 250、品詞の割合を固定） | 全500語を下書き済み・未レビュー。方針は [vocab/README.md](../vocab/README.md) の「下書きの方針（v1）」 |
 | 頻度 | 当面は wordfreq の一般頻度で代用 | 過去問を手に入れたら、出現回数に差し替える（freq_source 列） |
@@ -19,7 +19,7 @@
 
 ## 次にやること
 
-1. **Fire で MVP を試す**：https://guguroo.github.io/eiken-tablet-check/app/ を Silk で開き、Wi-Fi ありで1回再読みこみしてから、初回診断→ぼうけん→保護者画面のバックアップまで通す。オフラインでも開けるかを確認する。作りと仮のところは [app/README.md](../app/README.md)
+1. **Fire で MVP を試す**：https://guguroo.github.io/eiken-vocabulary-building/app/ を Silk で開き、Wi-Fi ありで1回再読みこみしてから、初回診断→ぼうけん→保護者画面のバックアップまで通す。オフラインでも開けるかを確認する。作りと仮のところは [app/README.md](../app/README.md)
 2. **500語のレビュー**：`vocab/words.csv` を「下書きの方針（v1）」に照らして確認し、よければ reviewed を true にする。チェックの警告（3級帯の例文に混じる A2 の語など）は目で見て判断する
 3. **過去問の頻度データ**：準2級と3級の過去問を各5〜6回分（10年以内）用意し、300dpi・グレースケールの PDF にスキャンする。文字を読み取って語ごとの出現回数を数え、freq_score と熟語リストを作る。アプリに入れるのは出現回数だけで、問題文は入れない
 4. **音声と絵**：TTS サービスを決めて語と例文の mp3 を作り、app/audio/ に置く（それまで Fire ではききとりクイズが出ない）。絵の調達方法を決める
