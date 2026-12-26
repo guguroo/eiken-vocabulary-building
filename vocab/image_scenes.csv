@@ -19,13 +19,13 @@ w_decide,"a child at a fork in a path who has made up their mind, pointing confi
 w_prepare,"a parent in an apron setting out vegetables, a pot and plates before cooking"
 w_even,"a row of swimmers from a big adult to a very tiny toddler, all swimming, with the toddler highlighted by sparkles and the others amazed"
 w_part,a round pie with one slice pulled out and brightly highlighted
-w_state,"a simple invented country shape that does not resemble any real place, divided into several colored parts with one part raised and highlighted"
+w_state,"one big flat piece of invented land in the sea, split into six areas by thin dashed border lines like a map, all areas pale green except one bright orange area with a plain orange flag pin standing in it, no puzzle pieces"
 w_next,"children waiting in a line, the first one walking away and the second one stepping forward and pointing to themselves"
 w_ever,"a child thinking back, with a long winding path of past days behind them and a question mark shape made of clouds over a panda in a thought bubble"
 w_company,an office building with several workers in suits walking in through the front door
 w_thought,a child with a hand on the chin and a thought cloud containing a small light bulb
 w_however,"a child reaching happily toward a dog, but held back by a sneeze and a red itchy nose, with a bent arrow turning the other way"
-w_government,a large domed parliament building with a flag and several officials in suits at a round table in front
+w_government,"several officials in suits discussing at a large round table inside a plain hall, a simple white building with columns shown small behind them, no flag and no dome"
 w_public,"a park with an open gate where people of all kinds, old, young and in a wheelchair, walk in freely"
 w_system,"several colorful gears and pipes connected together, a ball moving through them step by step"
 w_enough,a cup filled exactly to the brim line and a satisfied child gesturing to stop pouring
@@ -33,7 +33,7 @@ w_support,"fans cheering for a tired runner, one friend gently pushing the runne
 w_power,a glowing light bulb connected by a cable to a strong electric plug with lightning sparks
 w_national,a big plain two-color flag waving over a mountain park with a ranger saluting
 w_far,"a child on a hill shading their eyes and looking at a tiny house on a very distant hill, a long road between"
-w_actually,"a child whispering a confession behind one hand, while secretly pushing carrots to the side of the plate"
+w_actually,"a child who has been smiling politely at a plate of carrots, now shyly admitting the truth to a surprised friend, one hand on the chest, a small thought cloud above showing the child pushing carrots away"
 w_less,"two glasses side by side, one full and one with only a little juice, with a finger pointing to the one with only a little"
 w_country,"a globe with invented continents, one large country area highlighted and a plain two-color flag standing on it"
 w_area,a town map seen from above with one zone circled by a bright dotted line
@@ -43,11 +43,11 @@ w_fact,a scientist child pointing firmly at a round globe next to a big check ma
 w_level,"a staircase of blocks, with a child standing on the third step and looking up at higher steps"
 w_single,one red apple alone on a big empty tray
 w_control,a child holding a game controller and steering a small toy robot exactly where they want
-w_south,"a compass whose needle points to the bottom, with birds flying down toward a warm sunny beach"
+w_south,"a large upright compass seen from the front, the single red tip pointing straight down to a warm beach with palm trees, the other tip gray"
 w_research,"a child with a magnifying glass studying bees, with an open notebook of drawings"
 w_university,a large campus building with a clock tower and young adults carrying books
 w_air,a child at an open window breathing in as a fresh breeze shown by swirling lines blows the curtain
-w_hit,"a child in a baseball cap hitting a ball with a bat, with a burst mark at the contact point"
+w_hit,"a child in a plain white baseball uniform and a green helmet hitting a ball with a bat, a burst mark at the contact point"
 w_international,children from different parts of the world holding hands around a globe
 w_possible,"a child happily jumping across a gap in the path, with a check mark on the other side"
 w_cause,"a finger pushing the first domino, and the row of dominoes falling one after another"
@@ -57,7 +57,7 @@ w_police,"two police officers in uniform helping a lost small child, a patrol ca
 w_low,a tall child bending uncomfortably over a table that is far too low
 w_deal,two people shaking hands over a pile of toys and coins being swapped
 w_report,"a child holding up sheets of paper with a frog drawing and a bar chart, showing them to a teacher"
-w_third,"three children on a row of steps in a line, the last one of the three highlighted with a glow and raising a hand"
+w_third,"a line of children on flat ground waiting at a slide, all the same height, the third child from the front highlighted with a glow"
 w_rather,"a child choosing a cozy sofa and a book, turning away from the front door and a soccer ball"
 w_act,"a child kindly helping an elderly person carry a bag, with small hearts"
 w_major,"one huge building towering over many small houses, highlighted with a glow"
@@ -113,7 +113,7 @@ w_website,a computer screen showing a simple page made of picture blocks and a c
 w_perhaps,"a child tilting the head and shrugging, with a thought bubble split in half between sun and snow"
 w_staff,hotel workers in matching uniforms lined up and bowing at a front desk
 w_continue,"a child reading a long book, turning yet another page, with an arrow going on and on in a line of dots"
-w_increase,small groups of children getting bigger from left to right with a rising arrow
+w_increase,"three groups of identical yellow chicks from left to right, two, then five, then twelve, with a rising arrow"
 w_lose,"a sad child turning an empty pocket inside out, a pencil lying unnoticed on the path behind"
 w_seem,"a child looking at a friend whose shadow looks like a big bear, wondering"
 w_simple,"a drawing of a plain circle next to a very complicated tangled drawing, a child happily pointing at the circle"
@@ -143,14 +143,14 @@ w_speed,a bullet train rushing past with speed lines
 w_female,a mother lion lying down with three cubs
 w_certainly,a shop clerk nodding confidently with a hand on the chest and a thumbs up
 w_nearly,"a runner just one step before the finish ribbon, reaching for it"
-w_contact,"two children in distant houses talking to each other by phone, a line linking the two phones"
+w_contact,"two children far apart, each holding a big phone to the ear and smiling, one thick dotted line joining the two large phones"
 w_tour,a guide with a small flag leading a group of visitors past a castle
 w_quick,a child running so fast that dust clouds and speed lines trail behind
 w_manager,a shop manager with a tie and a clipboard giving friendly directions to two shop workers
 w_search,a child looking through a big pile of toys with a flashlight
 w_wide,a very broad river with tiny people on each bank and a long double arrow between the two banks
 w_author,"a writer at a desk writing with a pen, a stack of finished books beside them"
-w_fit,"an energetic child flexing and jogging in sports clothes, glowing with health"
+w_fit,"a healthy child in sportswear doing jumping jacks beside a jump rope and a water bottle, glowing with energy, not running"
 w_reach,a child on tiptoe whose fingertips just touch a jar on a high shelf
 w_wonder,a child lying on the grass looking up at the stars with a curious face and a question mark shape
 w_senior,a cheerful elderly man with a cane sitting beside a small grandchild
@@ -170,21 +170,21 @@ w_mix,"a child stirring eggs and milk in a bowl with a whisk, swirl lines"
 w_suit,"a child trying on a hat that looks great in front of a mirror, a friend clapping"
 w_pack,a child putting folded clothes and a camera into an open suitcase
 w_perform,a child in a prince costume acting on a small stage with a painted castle set
-w_seek,"a cat walking around and peeking in every corner, looking for a warm sunny spot"
+w_seek,"a child explorer with a treasure map and a lantern looking for a treasure chest, peering around with a hand above the eyes"
 w_rent,"a child giving coins at a bicycle rental counter and receiving a bicycle, with a clock beside it"
 w_replace,"a hand taking an old empty battery out of a toy and putting a new full one in, with two swap arrows"
 w_achieve,a child reaching the top of a tall ladder and grabbing a shining star
 w_chat,two children sitting on a bench laughing and talking to each other
 w_prefer,"a child choosing to hug a cat with a big heart, and giving a dog only a small friendly wave"
 w_print,a sheet with a flower picture coming out of a printer
-w_quit,"a child putting down a swim cap and goggles and walking away from the pool, waving goodbye"
+w_quit,"a child politely bowing and handing a folded team uniform back to a swimming coach at the poolside, other children in swim caps still swimming behind"
 w_invite,"a child handing a card with a balloon picture to a friend, a party table behind them"
 w_purpose,"a child walking along a dotted path straight toward a flag on a hill, eyes fixed on the flag"
 w_museum,visitors looking at a dinosaur skeleton in a large hall
 w_relax,a child lying in a hammock with a cool drink and closed eyes
 w_stadium,a large oval sports stadium with stands full of people around a green field
 w_mistake,"a child with a hand on the mouth, looking at spilled paint on the wrong picture"
-w_fashion,a child walking a small runway in a stylish outfit with a hat and scarf
+w_fashion,"a child posing happily in front of a tall mirror in a stylish yellow jacket, striped trousers and green sneakers, more colorful clothes on a rack beside, no hat"
 w_dessert,"a glass bowl of ice cream with a cherry, beside a slice of cake"
 w_recycle,a child putting cans and bottles in separate bins with a circle of three arrows above
 w_customer,a shopper with a basket paying a clerk at a counter
@@ -220,7 +220,7 @@ w_castle,a stone castle with towers on a hill
 w_noisy,a classroom of children banging drums and shouting while one child covers the ears
 w_nervous,a child waiting behind a stage curtain with shaking knees and sweat drops
 w_fresh,"just-picked shiny vegetables with water drops in a basket, still with green leaves"
-w_convenient,"a child happily reaching everything needed, food, umbrella and pencils, in one small shop next to home"
+w_convenient,"a smiling child standing in the middle of a small room with a lamp switch, a water tap, a towel and a snack all within easy reach of both hands, short sparkle lines around"
 w_sweater,a cozy red knitted sweater
 w_accident,"two toy-like cars that have bumped into each other with a small dent and smoke, drivers unhurt and surprised"
 w_remind,a child tapping a friend's shoulder and pointing to a forgotten lunch box
@@ -239,8 +239,8 @@ w_honey,"a jar of golden honey with a dipper dripping, and a bee"
 w_hike,a child with a backpack and walking stick going along a mountain trail
 w_crowd,a huge number of people packed tightly together in front of a station
 w_sadly,a child looking down with tears at a broken toy
-w_twice,"a child jumping over the same hurdle two times, shown with two identical curved arrows"
-w_weekday,"a row of seven day blocks, the first five with a school bag and brightly highlighted, the last two pale with a sofa"
+w_twice,"a child jumping over two identical hurdles in a row, the same child drawn twice in the air, one large curved arrow over each hurdle"
+w_weekday,"a row of seven square calendar tiles, the first five bright yellow each with the same red school bag, the last two pale gray each with a sleeping cat"
 w_glove,a pair of warm winter gloves
 w_pilot,an airline pilot in uniform and cap in front of an airplane
 w_uniform,children standing in a row wearing exactly the same school uniform
@@ -249,7 +249,7 @@ w_wet,"a child dripping with water, shoes and clothes soaked, standing in a pudd
 w_knock,"a child knocking on a door with a fist, with small impact lines"
 w_dentist,a dentist looking at the teeth of a child in a dental chair
 w_secret,a child whispering into a friend's ear with a finger on the lips
-w_decision,"a judge-like child firmly placing a flag on one of two buttons, having weighed both sides on a balance scale"
+w_decision,"a child who has thought hard between two boxes, a red one and a blue one, now firmly putting a hand on the blue one with a confident face"
 w_safety,"a child wearing a helmet, knee pads and a seat belt, holding a parent's hand"
 w_protect,a child holding an umbrella over a small kitten in the rain
 w_damage,a house with a broken roof and a bent tree after a storm
@@ -260,11 +260,11 @@ w_reduce,a big pile of paper shrinking to a small pile with a downward arrow
 w_honest,"a child confessing to a parent about a broken vase, holding the pieces, the parent listening kindly"
 w_recommend,"a child in a library happily holding out a favorite book to a friend, who looks interested"
 w_affect,heavy snow falling on railway tracks and a train that has to stop because of it
-w_attend,"children sitting in rows of chairs at a ceremony, one child arriving and taking a seat"
+w_attend,"five children seated in one row at a school ceremony, one more child arriving and sitting down in the last seat, everyone fully inside the picture"
 w_deliver,a delivery person on a bicycle handing a pizza box to a child at the door
 w_service,a hotel worker politely carrying a guest's bags with a smile
 w_season,"one tree split into four parts: spring blossoms, green summer, red autumn leaves and snowy winter"
-w_general,"many cats of different colors nearly all sleeping in the same way, seen all together from above"
+w_general,"a big group of children seen together, nearly all wearing the same yellow cap, one large dotted circle drawn around the whole group"
 w_able,"a child who has just swum to the far end of a pool, raising a fist with pride"
 w_series,a row of matching books on a shelf with the same design in different colors
 w_available,"one empty chair among taken seats, a person gesturing that it is free to use"
@@ -275,8 +275,8 @@ w_department,"a store building cut open to show each floor with different goods,
 w_rest,a tired child sitting under a tree drinking water with a towel around the neck
 w_term,"a school year ribbon divided into three colored sections with a school building, the first section highlighted with cherry blossoms"
 w_worth,a balance scale with one shining book on one side weighing the same as a pile of gold coins
-w_relationship,"a teacher and a student standing a little apart, smiling and waving at each other, connected by a curved dotted line with one heart in the middle of it"
-w_tax,"citizens dropping coins into a town box, from which a road, a school and a fire engine are built"
+w_relationship,"a teacher and a student smiling and shaking hands, a simple chain of three linked rings drawn above them, no hearts"
+w_tax,"townspeople dropping coins into a box on the left, one straight arrow to a small school, a fire engine and a straight road on the right, no curved or looping road"
 w_amount,"three identical bottles in a row with little, medium and lots of water"
 w_various,"a shop shelf with many different kinds of bread, each a different shape"
 w_serious,"a doctor and a parent talking with grave faces, no smiles, a gray cloud above"
@@ -324,12 +324,12 @@ w_van,a boxy family van with a sliding door
 w_require,"a two-player seesaw with one child on it and an empty seat, the child beckoning for a partner"
 w_ad,a child looking up at a big billboard with a picture of a game console and sparkles
 w_connection,a cable plug and socket joining with a glow between two computers
-w_aid,a child wearing a red armband putting a bandage on a friend's knee
+w_aid,"a child putting a bandage on a friend's knee, a plain green first aid box with a white heart on it, no cross symbols"
 w_guide,a tour guide with a small flag showing visitors an old temple
 w_taste,a child sipping soup from a spoon with a delighted face
 w_transfer,a person stepping off one train and walking across the platform to another train of a different color
 w_amazing,a child with sparkling eyes and open arms in front of a giant waterfall with a rainbow
-w_limit,"a parent showing a kitchen timer to a child with a game console, a stop line in front of it"
+w_limit,"a parent showing a kitchen timer to a child who is watching a plain gray tablet, one hand raised in a gentle stop gesture"
 w_update,an old faded phone screen turning into a bright new one with a circular arrow
 w_flow,a river running down from the mountains into the sea with curved water lines
 w_volunteer,"children in work gloves picking up trash in a park, one raising a hand to join"
@@ -338,7 +338,7 @@ w_lay,a parent gently putting a sleeping baby down on a bed
 w_hang,a child putting a coat on a wall hook
 w_reserve,a restaurant table kept empty with a plain blank card on it while a waiter bows on the phone
 w_register,"a child at a summer camp desk having their name badge, left blank, made by a staff member"
-w_announce,"a teacher speaking into a microphone while students listen, sound waves"
+w_announce,"a teacher at a microphone stand holding up a rolled paper, students listening in surprise, only three plain curved sound lines, no rings, no music notes"
 w_suppose,a child with a finger on the cheek and a dotted-outline picture in the thought bubble
 w_contain,a transparent box closed with toys visible inside it
 w_lift,a child raising a cardboard box from the floor up to the chest with an upward arrow
@@ -347,7 +347,7 @@ w_occur,a flash of lightning suddenly striking next to a surprised child
 w_suffer,"a child in bed with a cold, a thermometer and a cold pack on the forehead, looking miserable"
 w_assist,a child holding a ladder steady for a teacher who puts up decorations
 w_stretch,"a child reaching both arms high and bending to the side, a cat stretching beside them"
-w_hire,a shop owner shaking hands with a new worker and handing over an apron
+w_hire,"a bakery owner in an apron shaking hands with a smiling new adult worker, a second flat folded apron lying on the counter between them"
 w_refuse,a baby turning the head away with a closed mouth from a spoon of carrots
 w_connect,hands plugging a cable from a laptop into a television
 w_regard,a child looking at a friend and seeing them in a thought bubble as a hero with a cape
@@ -356,7 +356,7 @@ w_cancel,"a baseball field in the rain, covered with a sheet, and disappointed p
 w_repair,a parent fixing a bicycle wheel with a wrench
 w_purchase,a child giving money to a clerk and getting a shopping bag
 w_environment,"a green earth held gently in two hands with trees, water and animals on it"
-w_reject,"a hand pushing back a sheet of paper with a drawing, a crossed-arms gesture"
+w_reject,"a child with exactly two hands, one palm pushing a sheet of paper with a drawing back across the table, the head turned away"
 w_seriously,a child studying with a headband and a very focused look
 w_sudden,"a child caught by an unexpected downpour under a cloud that popped up, exclamation mark shape"
 w_exchange,"two children giving each other wrapped presents, two crossing arrows"
@@ -380,7 +380,7 @@ w_traffic,"a road jammed with cars, buses and trucks at a traffic light"
 w_custom,two people in Japan bowing to each other at a door where shoes are lined up
 w_delay,a train stopped in deep snow and passengers on the platform checking a clock
 w_invent,an inventor child with goggles beside a strange new machine with a light bulb on top
-w_publish,many copies of the same new book coming off a printing press to a bookshop
+w_publish,"many copies of the same new light blue book with a simple whale picture on the cover coming off a printing press to a bookshop, no stars, no red covers"
 w_loudly,"a baby crying with a huge open mouth and strong sound waves, a dog covering its ears"
 w_discussion,four children around a table talking and exchanging ideas
 w_communicate,two children far apart sending messages back and forth with a phone and a paper plane
@@ -423,7 +423,7 @@ w_calmly,a child sitting quietly with closed eyes and a peaceful face while pape
 w_discourage,"a child sitting on the ground with the head down after falling off a bicycle, a dark cloud pressing down"
 w_chapter,"an open thick book with ribbon bookmarks dividing it into sections, one section highlighted"
 w_constantly,a small child talking and talking without stopping while the clock hands spin round
-w_emergency,"an ambulance with flashing lights rushing, a person making a call"
+w_emergency,"an ambulance with flashing lights rushing, plain red stripes only, no cross symbols, a person making a phone call"
 w_frighten,a ghost costume jumping out and a cat leaping up with its fur standing
 w_essay,a child writing a long composition on paper with a small family picture beside it
 w_bitter,a child sticking out the tongue with a twisted face after sipping black coffee
@@ -432,7 +432,7 @@ w_host,a smiling family opening their home door to a guest with a suitcase
 w_symbol,a white dove with an olive branch in front of a plain round emblem
 w_convince,"a child showing a picture chart about a dog to a parent, who changes from doubtful to nodding"
 w_encourage,"a coach with a hand on a child's shoulder, cheering them up after a fall"
-w_nod,"a child moving the head up and down in agreement, with small curved motion lines"
+w_nod,"a smiling child seen from the side with eyes closed and chin lowered, one vertical up-and-down arrow beside the head, a friend asking something in front"
 w_theme,"a festival booth where everything is decorated with the sea: fish, waves, shells"
 w_coast,"a curved coastline where the land meets the sea, seen from above, with a road along it"
 w_favor,a child with hands pressed together asking a friend for help with a heavy box
@@ -444,14 +444,14 @@ w_argument,two children arguing face to face with angry eyebrows and jagged line
 w_influence,a child dancing on stage and children in the audience starting to copy the same pose
 w_budget,"a small pile of coins being divided into jars with pictures of cake, balloons and juice"
 w_witness,"a child behind a tree seeing a cat steal a fish, eyes wide"
-w_reflect,a mountain mirrored upside down in a still lake
+w_reflect,"a small red cabin and pine trees mirrored upside down in a still lake, no mountain"
 w_angrily,a child stamping a foot with a red face and steam from the ears
 w_expand,a small shop growing into a bigger shop with arrows pushing outward
 w_chase,a dog running after a rolling ball
 w_astronaut,a person in a space suit floating with the earth behind
 w_steadily,"a tortoise walking step by step up a gentle slope toward a flag, even footprints behind"
 w_willingly,a child cheerfully rolling up the sleeves and stepping forward to carry a friend's boxes
-w_embarrass,a child with a bright red face hiding behind their hands after slipping in front of others
+w_embarrass,"a child who has slipped on a banana peel, sitting on the ground with a bright red face and an awkward smile, scratching the head, two friends looking on, no tears"
 w_applause,many hands clapping with a singer bowing on stage
 w_display,toys arranged behind a shop window with lights
 w_lock,a hand turning a key in a door lock
@@ -474,7 +474,7 @@ w_ease,"a child leaning back comfortably among close friends on cushions, everyo
 w_powerfully,"a drummer hitting a huge drum with great force, shock waves around"
 w_employ,a factory owner at a gate with a line of workers in the same work clothes going in
 w_ripe,a perfectly yellow bunch of bananas next to a green unripe one
-w_grab,a hand quickly seizing another hand
+w_grab,"a child quickly grabbing a hat that the wind is blowing away, fingers closed tightly on the brim"
 w_facility,"a sports center with a pool, a gym and a tennis court seen from above"
 w_breath,a child breathing out white air on a cold day
 w_consult,a student talking over a worry with a teacher at a desk
@@ -498,4 +498,4 @@ w_prize,a child receiving a golden trophy and a ribbon
 w_outdoor,children playing on grass under the sky with trees and sun
 w_indoor,children playing a board game in a warm room while it rains outside the window
 w_gym,a school gymnasium with basketball hoops and children playing
-w_tournament,"a tree-shaped tournament bracket with blank slots and team flags, a trophy at the top"
+w_tournament,"a tournament bracket with eight blank slots, eight plain single-color round badges under them, a trophy at the top, no flags"
