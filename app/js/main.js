@@ -24,7 +24,8 @@ async function boot() {
     return;
   }
   await audio.init();
-  audio.setRate(S.settings.audioRate || 1);
+  // 音声は0.8倍速で作ってあるので、「ゆっくり」は0.85（以前の設定値 0.8 も 0.85 にそろえる）
+  audio.setRate(S.settings.audioRate < 1 ? 0.85 : 1);
   await M.initImages();
   M.cacheImages();
   if (S.meta.persisted === null && navigator.storage && navigator.storage.persist) {

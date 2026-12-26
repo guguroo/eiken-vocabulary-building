@@ -2,7 +2,7 @@
 // アプリ本体と語彙 JSON は先読みし、音声 mp3 は使ったときにキャッシュする。
 // 単語の絵は、アプリを開いたあとに modes.js の cacheImages() が IMAGE_CACHE へ入れる。
 // VERSION と FILES は app/tools/build.mjs が書きかえる。
-const VERSION = 'c6c8731631';
+const VERSION = 'c825247995';
 const CACHE = 'kotodama-' + VERSION;
 const AUDIO_CACHE = 'kotodama-audio';
 const IMAGE_CACHE = 'kotodama-images';
@@ -48,8 +48,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.pathname.endsWith('.mp3')) {
     event.respondWith(
-      caches.open(AUDIO_CACHE).then((c) => c.match(req).then((hit) => hit || fetch(req).then((res) => {
-        if (res.ok) c.put(req, res.clone());
+      // 音声の再生は Range つきで要求され、応答が 206 になってキャッシュできない。URL だけで取り直して全体を保存する。
+      // URL の ?v= は音声の中身で決まる。差しかえたら古い版を消してから入れる
+      caches.open(AUDIO_CACHE).then((c) => c.match(req.url).then((hit) => hit || fetch(req.url).then((res) => {
+        if (res.status === 200) {
+          const copy = res.clone();
+          event.waitUntil(c.delete(req.url, { ignoreSearch: true }).then(() => c.put(req.url, copy)).catch(() => {}));
+        }
         return res;
       })))
     );

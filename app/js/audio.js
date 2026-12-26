@@ -2,7 +2,7 @@
 // キーの決まり：見出し語は語の id（w_safe）、例文は id に _ex1 / _ex2 を付ける（w_safe_ex1）。
 // TTS サービスが決まったら mp3 を audio/ に置き、node app/tools/build.mjs を実行すると audio/index.json に一覧が入る。
 
-let files = new Set();
+let files = new Map(); // キー → 中身の版（差しかえたら変わる）
 let enVoice = null;
 let ctx = null;
 let current = null;
@@ -11,7 +11,7 @@ let rate = 1;
 export async function init() {
   try {
     const r = await fetch('audio/index.json', { cache: 'no-cache' });
-    if (r.ok) files = new Set((await r.json()).files || []);
+    if (r.ok) files = new Map(Object.entries((await r.json()).files || {}));
   } catch { /* オフラインでキャッシュも無いときは mp3 なし扱い */ }
   pickVoice();
   if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = pickVoice;
@@ -51,7 +51,7 @@ export function play(key, text) {
   stop();
   const src = source(key);
   if (src === 'file') {
-    const a = new Audio(`audio/${key}.mp3`);
+    const a = new Audio(`audio/${key}.mp3?v=${files.get(key)}`);
     a.playbackRate = rate;
     current = a;
     return a.play().then(() => true).catch(() => false);
@@ -65,6 +65,15 @@ export function play(key, text) {
     return Promise.resolve(true);
   }
   return Promise.resolve(false);
+}
+
+// いま鳴っている mp3 が最後まで鳴り終わるのを待つ。途中で止めたときは進まない（続きを鳴らさない）。
+// 端末の読み上げや音なしのときは、少し待つだけ
+export function ended() {
+  const a = current;
+  if (!a) return new Promise((res) => setTimeout(res, 1200));
+  if (a.ended) return Promise.resolve();
+  return new Promise((res) => a.addEventListener('ended', res, { once: true }));
 }
 
 // 正解・不正解の効果音（ファイル不要）

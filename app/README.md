@@ -22,7 +22,7 @@
 
 | 項目 | いまの扱い | 決まったら |
 | --- | --- | --- |
-| 音声 | `audio/<キー>.mp3` があれば再生、無ければ端末の英語読み上げ、どちらも無ければ鳴らさない。Fire は英語の読み上げが無いので、音声ファイルが入るまでききとりクイズはいみバトルに置きかわる | TTS サービスで mp3 を作って `app/audio/` に置き、`node app/tools/build.mjs` を実行 |
+| 音声 | `audio/<キー>.mp3` を再生（全500語の単語と例文2つ、計1,500個）。無ければ端末の英語読み上げ、どちらも無ければ鳴らさない | Amazon Polly Generative の Ruth、0.8倍速で作成済み。作り直しは `node vocab/tools/tts/generate.mjs`（`.env` の AWS キーが必要）→ `app/audio/` にコピー → `node app/tools/build.mjs` |
 | 絵 | `images/<語のid>.webp`（png、svg も可）を表示し、アプリを開いたあとに全部を端末へ保存する。ピクチャーマッチは絵だけを見せ、「ヒント」で日本語を出す（ヒントを見た正解はステージ据え置き）。絵の無い語は仮の絵で、その問題では日本語をはじめから出す | `node vocab/tools/images/generate.mjs` で作り、`node vocab/tools/images/shrink.mjs` で縮小して `app/images/` に入れ、build.mjs を実行 |
 | 語彙 | 500語すべてレビュー済み（2026-12-26、過去問の頻度で入れ替え後に Claude が確認）。保護者画面の「下書きの語も出す」は初期値オフ | 語を足したら `reviewed` を false で入れ、確認後に true |
 | 名前 | 「ことだまアイランド」は仮称 | |

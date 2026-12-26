@@ -104,7 +104,7 @@ function settings(body, app, back) {
     <label class="row">新出語の上限（1日） <select name="newWordCap">${[0, 3, 5, 7, 10].map((n) => `<option ${n === s.newWordCap ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
     <label class="row">使える時間帯 <select name="allowedFrom">${[...Array(25).keys()].map((n) => `<option ${n === s.allowedFrom ? 'selected' : ''}>${n}</option>`).join('')}</select> 時 〜
       <select name="allowedTo">${[...Array(25).keys()].map((n) => `<option ${n === s.allowedTo ? 'selected' : ''}>${n}</option>`).join('')}</select> 時</label>
-    <label class="row">音声の速さ <select name="audioRate"><option value="1" ${s.audioRate === 1 ? 'selected' : ''}>ふつう</option><option value="0.8" ${s.audioRate === 0.8 ? 'selected' : ''}>ゆっくり</option></select></label>
+    <label class="row">音声の速さ <select name="audioRate"><option value="1" ${s.audioRate === 1 ? 'selected' : ''}>ふつう</option><option value="0.85" ${s.audioRate < 1 ? 'selected' : ''}>ゆっくり</option></select></label>
     <label class="row"><input type="checkbox" name="includeDrafts" ${s.includeDrafts ? 'checked' : ''}> 未レビューの下書きの語も出す（レビュー済み ${reviewed} / ${S.allWords.length} 語）</label>
     <p class="small">試作のあいだは、レビュー済みの語が少ないので下書きも出しています。全語のレビューが終わったら外してください。</p>
     <h3>やり直し</h3>
