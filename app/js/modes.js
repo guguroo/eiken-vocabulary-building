@@ -106,7 +106,7 @@ export async function egg(stage, w) {
   q.querySelector('.q-title').textContent = `${w.headword} の ことだまに であった！`;
   q.insertAdjacentHTML('beforeend', '<button class="btn primary got">おぼえた！</button>');
   wireSpeak(q);
-  audio.play(w.id, w.headword).then(() => sleep(1200)).then(() => audio.play(w.id + '_ex1', ex.en));
+  audio.play(w.id, w.headword).then(() => audio.ended()).then(() => sleep(400)).then(() => audio.play(w.id + '_ex1', ex.en));
   await new Promise((res) => q.querySelector('.got').addEventListener('click', res, { once: true }));
   audio.stop();
   // 意味と訳をかくしてから聞く（見くらべではなく、思い出して答えるように）

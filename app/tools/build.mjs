@@ -29,7 +29,9 @@ const audioDir = 'app/audio';
 const imageDir = 'app/images';
 for (const d of [audioDir, imageDir]) if (!existsSync(d)) mkdirSync(d);
 const audio = readdirSync(audioDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort();
-writeFileSync(join(audioDir, 'index.json'), JSON.stringify({ files: audio }));
+// 音声は「キー: 中身のハッシュ」。端末は音声をずっとキャッシュするので、差しかえを版で見分ける
+const audioVer = (k) => createHash('sha256').update(readFileSync(join(audioDir, `${k}.mp3`))).digest('hex').slice(0, 8);
+writeFileSync(join(audioDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(audio.map((k) => [k, audioVer(k)])) }));
 const images = readdirSync(imageDir).filter((f) => /\.(png|svg)$/.test(f)).sort();
 writeFileSync(join(imageDir, 'index.json'), JSON.stringify({ files: images }));
 console.log(`音声 ${audio.length} 件、絵 ${images.length} 件を index.json に書いた`);

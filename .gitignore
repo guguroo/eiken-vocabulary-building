@@ -1,4 +1,6 @@
 tts-compare/
+image-compare/
+image-raw/
 node_modules/
 .env
 *-key.json
