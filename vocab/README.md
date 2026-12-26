@@ -11,6 +11,7 @@
 | tools/cefrj_levels.csv | 例文の語の難しさを判定するための、見出し語ごとの CEFR-J の級 |
 | tools/kanji_grade1-3.txt | 小学1〜3年の配当漢字 440 字（ルビ要否の判定用） |
 | tools/special_readings.txt, tools/fix_ruby.mjs | 小1〜3の漢字でも読みがとくべつな語の一覧と、それにまとめてルビを付けるスクリプト |
+| kakomon/ | 過去問から数えた語彙の出現頻度（派生データのみ）と MVP 500 語との突き合わせ。作り方は kakomon/README.md、スクリプトは tools/kakomon/ |
 
 ## 使い方
 
@@ -63,6 +64,7 @@ node tools/check_words.mjs words.csv --json words.json    # レビュー済み�
 - 次の語は外しています：複数語の表現とハイフンでつながった語（熟語は過去問から別に作る）、動詞の活用形の形容詞（used、given など）、子ども向けに合わない語、英国の制度語など。外した語は candidates.csv の exclude 列か、build_candidates.py の OFF_TARGET で分かります
 - freq_score は一般的な英語の頻度（wordfreq の Zipf 値を 0〜1 に換算）で、ニュース寄りの語（government、policy など）が上に来やすいです。過去問の頻度が手に入ったら差し替え、freq_source を kakomon にします
 - build_candidates.py が選んだ語のうち、子ども向けの例文が作れない 10 語を同じ帯・同じ品詞の候補と入れ替えています：soil（動詞）→ stretch、counter（動詞）→ announce、finance（動詞）→ volunteer、grant（動詞）→ forgive、function（動詞）→ compare、round（副詞）→ easily、vice → amazing、joint → environmental、mass → tiny、fifth → climate。stream・cycle・occasion・format は同じ帯の名詞に変えています。build_candidates.py で作り直すと元に戻るので注意
+- 2026-12-15、3級・準2級の過去問（各6回）のどちらにも一度も出ない 219 語（3級帯 71、準2級帯 148）を、過去問に出る語と入れ替えました。3級帯には3級の過去問に出た A2 の語、準2級帯には準2級の大問1の選択肢や複数回出た語を入れています（CEFR-J が A2 の語も含む）。入れ替えた語の一覧は kakomon/swap_2026-12-15.csv、新しい語の notes は「Claude下書き（方針v1・過去問で入れ替え 2026-12-15）」
 - CEFR-J の A1 の語（3級帯の基本語）は MVP に入れていません。初回診断で抜けている語が分かったら、candidates.csv から足します
 
 ## 出典とライセンス

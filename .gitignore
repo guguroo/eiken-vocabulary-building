@@ -1,0 +1,7 @@
+tts-compare/
+node_modules/
+.env
+*-key.json
+
+# 過去問PDF（著作物）はコミットしない
+books/
