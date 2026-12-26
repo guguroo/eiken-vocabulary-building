@@ -1,7 +1,7 @@
 // ことだまアイランド（仮）の Service Worker。
 // アプリ本体と語彙 JSON は先読みし、音声 mp3 は使ったときにキャッシュする。
 // VERSION と FILES は app/tools/build.mjs が書きかえる。
-const VERSION = '3e0960c882';
+const VERSION = '4c4d588819';
 const CACHE = 'kotodama-' + VERSION;
 const AUDIO_CACHE = 'kotodama-audio';
 const FILES = [
