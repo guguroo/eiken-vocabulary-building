@@ -30,8 +30,10 @@ const imageDir = 'app/images';
 for (const d of [audioDir, imageDir]) if (!existsSync(d)) mkdirSync(d);
 const audio = readdirSync(audioDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort();
 writeFileSync(join(audioDir, 'index.json'), JSON.stringify({ files: audio }));
-const images = readdirSync(imageDir).filter((f) => /\.(png|svg)$/.test(f)).sort();
-writeFileSync(join(imageDir, 'index.json'), JSON.stringify({ files: images }));
+// 絵は「ファイル名: 中身のハッシュ」
+const images = readdirSync(imageDir).filter((f) => /\.(webp|png|svg)$/.test(f)).sort();
+const imageVer = (f) => createHash('sha256').update(readFileSync(join(imageDir, f))).digest('hex').slice(0, 8);
+writeFileSync(join(imageDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(images.map((f) => [f, imageVer(f)])) }));
 console.log(`音声 ${audio.length} 件、絵 ${images.length} 件を index.json に書いた`);
 
 // キャッシュ名＝アプリのファイルの中身のハッシュ。中身が変わったときだけ端末側で更新が入る
@@ -45,7 +47,9 @@ const files = walk('app').filter((p) => !p.includes('tools') && !p.endsWith('sw.
 const h = createHash('sha256');
 for (const f of files) h.update(relative('app', f)).update(readFileSync(f));
 const version = h.digest('hex').slice(0, 10);
-const precache = files.filter((f) => !f.endsWith('.mp3')).map((f) => './' + relative('app', f).replace(/\\/g, '/'));
+// 音声と絵は数が多いので先読みに入れない（別のキャッシュに入れる）
+const isImage = (f) => !relative(imageDir, f).startsWith('..') && !f.endsWith('index.json');
+const precache = files.filter((f) => !f.endsWith('.mp3') && !isImage(f)).map((f) => './' + relative('app', f).replace(/\\/g, '/'));
 let sw = readFileSync('app/sw.js', 'utf8');
 sw = sw.replace(/const VERSION = '[^']*';/, `const VERSION = '${version}';`);
 sw = sw.replace(/const FILES = \[[\s\S]*?\];/, `const FILES = [\n  './',\n${precache.map((f) => `  '${f}',`).join('\n')}\n];`);

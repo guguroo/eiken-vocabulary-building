@@ -26,6 +26,7 @@ async function boot() {
   await audio.init();
   audio.setRate(S.settings.audioRate || 1);
   await M.initImages();
+  M.cacheImages();
   if (S.meta.persisted === null && navigator.storage && navigator.storage.persist) {
     try { S.meta.persisted = await navigator.storage.persist(); } catch { S.meta.persisted = false; }
     await srs.saveMeta();

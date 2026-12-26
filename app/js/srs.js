@@ -167,7 +167,7 @@ export function insertLater(queue, idx, item, n) {
 export function fastMs() { return state.meta.fastMs || 8000; }
 
 // 結果：'egg' | 'fast' | 'slow' | 'wrong'
-export async function record(w, mode, { correct, ms, chosenId, choiceIds }) {
+export async function record(w, mode, { correct, ms, chosenId, choiceIds, hint = false }) {
   const p = { ...prog(w.id) };
   const d = today();
   const before = p.stage;
@@ -188,7 +188,7 @@ export async function record(w, mode, { correct, ms, chosenId, choiceIds }) {
     if (p.stage > 0) p.due = addDays(d, 1);
     p.maint = 0;
     result = 'wrong';
-  } else if (ms <= fastMs()) {
+  } else if (ms <= fastMs() && !hint) {   // ヒントを見た正解は「ゆっくり正解」と同じ（ステージ据え置き）
     p.streak = (p.streak || 0) + 1;
     if (p.stage >= 5) {
       p.due = addDays(d, MAINT[Math.min(p.maint || 0, MAINT.length - 1)]);
@@ -206,7 +206,7 @@ export async function record(w, mode, { correct, ms, chosenId, choiceIds }) {
   if (mode !== 'egg') p.checked = true;
   p.lastAt = Date.now();
   await saveProg(p);
-  await db.add('answers', { wordId: w.id, mode, choiceIds, chosenId, correct, ms, at: Date.now() });
+  await db.add('answers', { wordId: w.id, mode, choiceIds, chosenId, correct, ms, hint, at: Date.now() });
   if (!correct && chosenId && chosenId !== w.id) {
     const key = `${w.id}|${chosenId}`;
     const c = (await db.get('confusions', key)) || { key, wordId: w.id, chosenId, count: 0 };
@@ -218,7 +218,7 @@ export async function record(w, mode, { correct, ms, chosenId, choiceIds }) {
 
 // 回答時間から「すらすら」の基準を本人に合わせる（中央値の1.5倍、5〜15秒）
 export async function tuneFastMs() {
-  const a = (await db.getAll('answers')).filter((x) => x.correct && x.mode !== 'egg').slice(-60).map((x) => x.ms);
+  const a = (await db.getAll('answers')).filter((x) => x.correct && x.mode !== 'egg' && !x.hint).slice(-60).map((x) => x.ms);
   if (a.length < 20) return;
   state.meta.fastMs = Math.round(Math.min(15000, Math.max(5000, median(a) * 1.5)));
   await saveMeta();

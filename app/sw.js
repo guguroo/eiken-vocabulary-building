@@ -1,9 +1,11 @@
 // ことだまアイランド（仮）の Service Worker。
 // アプリ本体と語彙 JSON は先読みし、音声 mp3 は使ったときにキャッシュする。
+// 単語の絵は、アプリを開いたあとに modes.js の cacheImages() が IMAGE_CACHE へ入れる。
 // VERSION と FILES は app/tools/build.mjs が書きかえる。
-const VERSION = '4c4d588819';
+const VERSION = 'c6c8731631';
 const CACHE = 'kotodama-' + VERSION;
 const AUDIO_CACHE = 'kotodama-audio';
+const IMAGE_CACHE = 'kotodama-images';
 const FILES = [
   './',
   './audio/index.json',
@@ -31,7 +33,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('kotodama-') && k !== CACHE && k !== AUDIO_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith('kotodama-') && k !== CACHE && k !== AUDIO_CACHE && k !== IMAGE_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -51,6 +53,11 @@ self.addEventListener('fetch', (event) => {
         return res;
       })))
     );
+    return;
+  }
+  if (url.pathname.includes('/images/') && url.search) {
+    // ?v= まで一致したものだけを使う（差しかえる前の絵を出さない）
+    event.respondWith(caches.open(IMAGE_CACHE).then((c) => c.match(req.url)).then((hit) => hit || fetch(req)));
     return;
   }
   event.respondWith(caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req)));

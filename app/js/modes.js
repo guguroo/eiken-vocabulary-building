@@ -5,20 +5,33 @@ import * as audio from './audio.js';
 import * as K from './kotodama.js';
 import { distractors, sentenceWithBlank, prog, fastMs } from './srs.js';
 
-let images = new Set();
+let images = new Map(); // 語の絵のキー → URL（?v= は中身の版。差しかえたら変わる）
 export async function initImages() {
   try {
     const r = await fetch('images/index.json', { cache: 'no-cache' });
-    if (r.ok) images = new Set((await r.json()).files || []);
+    if (r.ok) images = new Map(Object.entries((await r.json()).files || {}).map(([f, v]) => [f.replace(/\.\w+$/, ''), `images/${f}?v=${v}`]));
   } catch { /* 絵なし */ }
 }
 
-// 絵：images/<imageKey>.svg|png があればそれ、無ければ仮の絵（ことだま＋日本語の意味）
-function picture(w, withLabel = true) {
-  const k = w.imageKey || w.id;
-  if (images.has(k + '.png')) return `<img class="pic" src="images/${esc(k)}.png" alt="">`;
-  if (images.has(k + '.svg')) return `<img class="pic" src="images/${esc(k)}.svg" alt="">`;
-  return `<div class="pic temp">${K.svg(w, Math.max(1, prog(w.id).stage))}${withLabel ? `<span class="pic-label">${ruby(w.jaMeaning.split('、')[0])}</span>` : ''}</div>`;
+// 絵をすべて端末に入れておく（オフライン用）。画面を待たせないよう、うしろで少しずつ取る
+export async function cacheImages() {
+  if (!('caches' in window) || !images.size) return;
+  try {
+    const cache = await caches.open('kotodama-images');
+    const want = new Set([...images.values()].map((u) => new URL(u, location.href).href));
+    const have = new Set((await cache.keys()).map((r) => r.url));
+    for (const u of have) if (!want.has(u)) await cache.delete(u);
+    for (const u of want) if (!have.has(u)) await cache.add(u);
+  } catch { /* 通信が切れたら、次に開いたときに続きから取る */ }
+}
+
+const imageUrl = (w) => images.get(w.imageKey || w.id);
+
+// 絵：images/ にあればそれ、無ければ仮の絵（ことだま）
+function picture(w) {
+  const url = imageUrl(w);
+  if (url) return `<img class="pic" src="${esc(url)}" alt="">`;
+  return `<div class="pic temp">${K.svg(w, Math.max(1, prog(w.id).stage))}</div>`;
 }
 
 function highlight(sentence, w) {
@@ -95,7 +108,7 @@ export async function egg(stage, w) {
   await sleep(500);
   const ex = w.examples[0];
   q.querySelector('.egg-area').outerHTML = `<div class="meet">
-    <div class="meet-pic">${picture(w, false)}</div>
+    <div class="meet-pic">${picture(w)}</div>
     <div class="meet-text">
       <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
       <div class="ex">${highlight(ex.en, w)} ${speakBtn(w.id + '_ex1', ex.en)}</div>
@@ -112,7 +125,7 @@ export async function egg(stage, w) {
   // 意味と訳をかくしてから聞く（見くらべではなく、思い出して答えるように）
   q.querySelector('.got').remove();
   q.querySelector('.meet').outerHTML = `<div class="meet recall">
-    <div class="meet-pic">${picture(w, false)}</div>
+    <div class="meet-pic">${picture(w)}</div>
     <div class="meet-text"><div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div></div></div>`;
   wireSpeak(q);
   q.querySelector('.q-title').textContent = `${w.headword} の いみは どっちだった？`;
@@ -146,8 +159,21 @@ export async function picture_(stage, w) {
   const q = frame(stage, 'この ことばに あう 絵は どれ？', `<div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`);
   wireSpeak(q);
   audio.play(w.id, w.headword);
-  const opts = shuffle([w, ...ds]).map((x) => ({ id: x.id, html: picture(x) }));
-  const r = await choose(q, opts, w.id, { cls: 'pics' });
+  const opts = shuffle([w, ...ds]).map((x) => ({ id: x.id, html: `${picture(x)}<span class="pic-label">${ruby(x.jaMeaning.split('、')[0])}</span>` }));
+  const answer = choose(q, opts, w.id, { cls: 'pics' });
+  // 答える前は絵だけを見せ、「ヒント」で日本語を出す。仮の絵がまじるときや絵が読めないときは、はじめから日本語を出す
+  const box = q.querySelector('.choices');
+  let hint = false;
+  if ([w, ...ds].every(imageUrl)) {
+    box.classList.add('no-label');
+    const btn = el('<button class="btn hint-btn">💡 ヒント</button>');
+    const show = () => { box.classList.remove('no-label'); btn.remove(); };
+    btn.addEventListener('click', () => { hint = true; show(); });
+    box.querySelectorAll('img.pic').forEach((img) => img.addEventListener('error', show));
+    box.after(btn);
+    answer.then(show);
+  }
+  const r = { ...(await answer), hint };
   await feedback(q, w, r);
   return r;
 }
