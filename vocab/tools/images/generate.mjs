@@ -12,6 +12,8 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync, renameSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { createInterface } from 'node:readline';
+import { Readable } from 'node:stream';
 
 if (existsSync('.env')) {
   for (const line of readFileSync('.env', 'utf8').split(/\r?\n/)) {
@@ -156,9 +158,11 @@ if (mode === 'fetch') {
   if (state !== 'SUCCEEDED') { console.log(`まだです（${state || '状態不明'}）`); process.exit(0); }
   const result = job.response?.responsesFile || job.dest?.fileName || job.metadata?.output?.responsesFile;
   if (!result) die(`結果ファイルの場所が分かりません。応答の項目: ${Object.keys(job).join(', ')}`);
-  const text = await (await api(`${host}/download/v1beta/${result}:download?alt=media`)).text();
+  // 結果は数百MBになり、1つの文字列には入らない。1行（1枚）ずつ読んで保存する
+  const res = await api(`${host}/download/v1beta/${result}:download?alt=media`);
   const left = new Set(ids); let made = 0;
-  for (const line of text.split('\n').filter(Boolean)) {
+  for await (const line of createInterface({ input: Readable.fromWeb(res.body), crlfDelay: Infinity })) {
+    if (!line) continue;
     const r = JSON.parse(line);
     try {
       if (!left.has(r.key)) throw new Error('注文に無い key です');
