@@ -50,19 +50,22 @@ const scenes = new Map(readFileSync('vocab/image_scenes.csv', 'utf8').replace(/^
   const i = l.indexOf(',');
   return [l.slice(0, i), l.slice(i + 1).replace(/^"(.*)"$/, '$1').replace(/""/g, '"')];
 }));
+// ことだまと主人公の絵。画風までふくむ全文を id ごとに書く。--words で指定したときだけ作る
+const ART = 'vocab/art_prompts.json';
+const art = new Map(existsSync(ART) ? Object.entries(JSON.parse(readFileSync(ART, 'utf8'))) : []);
 const existing = (id) => Object.values(EXT).map((x) => join(OUT, `${id}.${x}`)).find((f) => existsSync(f));
 
 function targets() {
   const i = argv.indexOf('--words');
   const ids = i >= 0 ? (argv[i + 1] || '').split(',').filter(Boolean) : [...scenes.keys()];
   if (!ids.length) die('--words に語の id を指定してください');
-  const bad = ids.filter((id) => !scenes.has(id));
-  if (bad.length) die(`image_scenes.csv に無い id です: ${bad.join(', ')}`);
+  const bad = ids.filter((id) => !scenes.has(id) && !art.has(id));
+  if (bad.length) die(`image_scenes.csv にも art_prompts.json にも無い id です: ${bad.join(', ')}`);
   return argv.includes('--force') ? ids : ids.filter((id) => !existing(id));
 }
 
 const request = (id) => ({
-  contents: [{ role: 'user', parts: [{ text: `${STYLE} Scene: ${scenes.get(id)}. ${COMMON}` }] }],
+  contents: [{ role: 'user', parts: [{ text: art.get(id) || `${STYLE} Scene: ${scenes.get(id)}. ${COMMON}` }] }],
   generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: '1:1', imageSize: '1K' } },
 });
 
