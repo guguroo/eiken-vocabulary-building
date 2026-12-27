@@ -220,7 +220,7 @@ w_castle,a stone castle with towers on a hill
 w_noisy,a classroom of children banging drums and shouting while one child covers the ears
 w_nervous,a child waiting behind a stage curtain with shaking knees and sweat drops
 w_fresh,"just-picked shiny vegetables with water drops in a basket, still with green leaves"
-w_convenient,"the same child shown twice side by side with a clear empty gap between, on the left smaller, tired and sweating while sweeping a dusty floor with a broom, on the right larger and brighter, standing relaxed and smiling with both empty hands open in delight while a small plain round robot vacuum on the floor in front sucks up the dust by itself, all feet flat on the floor"
+w_convenient,"the same child shown twice side by side, on the left tired and sweating while sweeping a dusty floor with a broom, on the right smiling with both empty hands open in delight while a small plain round robot vacuum sucks up the dust by itself, the right side larger and brighter"
 w_sweater,a cozy red knitted sweater
 w_accident,"two toy-like cars that have bumped into each other with a small dent and smoke, drivers unhurt and surprised"
 w_remind,a child tapping a friend's shoulder and pointing to a forgotten lunch box
@@ -260,7 +260,7 @@ w_reduce,a big pile of paper shrinking to a small pile with a downward arrow
 w_honest,"a child confessing to a parent about a broken vase, holding the pieces, the parent listening kindly"
 w_recommend,"a child in a library happily holding out a favorite book to a friend, who looks interested"
 w_affect,heavy snow falling on railway tracks and a train that has to stop because of it
-w_attend,"a smiling child in a formal navy jacket with a big soft red paper flower pinned on the chest, sitting upright with both hands on the knees on a folding chair in the front, large, two other formally dressed children with the same red flower seated on folding chairs beside this child, a plain curtain with wide vertical red and white stripes behind them, all feet flat on the floor"
+w_attend,"a smiling boy in a formal navy jacket with a big red ribbon flower on his chest, sitting upright on a folding chair in the front, large, two other formally dressed children seated on folding chairs beside him, a red and white striped ceremony curtain behind them, all feet flat on the floor"
 w_deliver,a delivery person on a bicycle handing a pizza box to a child at the door
 w_service,a hotel worker politely carrying a guest's bags with a smile
 w_season,"one tree split into four parts: spring blossoms, green summer, red autumn leaves and snowy winter"
@@ -275,7 +275,7 @@ w_department,"a store building cut open to show each floor with different goods,
 w_rest,a tired child sitting under a tree drinking water with a towel around the neck
 w_term,"a school year ribbon divided into three colored sections with a school building, the first section highlighted with cherry blossoms"
 w_worth,a balance scale with one shining book on one side weighing the same as a pile of gold coins
-w_relationship,"a simple picture diagram of people: one smiling child's face in a large circle in the center, joined by three thick plain orange lines to three slightly smaller circles placed well apart, showing the smiling faces of a teacher with glasses and a necktie, a friend of the same age and a gray-haired grandmother, each face filling its circle, all circles filled with the same pale yellow and drawn with the same plain dark outline, never touching or overlapping, no arrows, no hearts"
+w_relationship,"a simple picture diagram of people: one smiling boy's face in a large circle in the center, joined by three thick plain orange lines to three smaller circles showing a smiling grandmother, a teacher with glasses and a friend of his age, all circles with the same plain dark outline, separate and not overlapping, no arrows, no hearts"
 w_tax,"townspeople dropping coins into a box on the left, one straight arrow to a small school, a fire engine and a straight road on the right, no curved or looping road"
 w_amount,"three identical bottles in a row with little, medium and lots of water"
 w_various,"a shop shelf with many different kinds of bread, each a different shape"
