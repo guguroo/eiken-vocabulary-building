@@ -76,18 +76,21 @@ export function svg(word, stage = 1, opts = {}) {
 }
 
 // たまご
-export function egg(cracked = false) {
-  return `<svg viewBox="0 0 120 120" class="kd egg ${cracked ? 'cracked' : ''}" aria-hidden="true">
+// cracks：0＝ひびなし、1〜3＝ひびが広がる
+export function egg(cracks = 0) {
+  return `<svg viewBox="0 0 120 120" class="kd egg ${cracks ? 'cracked' : ''}" aria-hidden="true">
     <path d="M60 12 Q96 40 94 76 Q90 108 60 108 Q30 108 26 76 Q24 40 60 12Z" fill="#fff8e1" stroke="#ffb300" stroke-width="4"/>
     <circle cx="48" cy="56" r="7" fill="#ffe082"/><circle cx="74" cy="78" r="9" fill="#ffe082"/><circle cx="70" cy="40" r="5" fill="#ffe082"/>
-    ${cracked ? '<path d="M28 66 L44 58 L52 70 L64 56 L74 68 L92 60" stroke="#6d4c41" stroke-width="4" fill="none"/>' : ''}
+    ${cracks ? `<path d="${['M52 70 L64 56 L74 68', 'M44 58 L52 70 L64 56 L74 68 L84 62', 'M28 66 L44 58 L52 70 L64 56 L74 68 L92 60 M64 56 L58 40 L66 28 M52 70 L48 86'][Math.min(3, cracks) - 1]}" stroke="#6d4c41" stroke-width="4" fill="none"/>` : ''}
   </svg>`;
 }
 
-// いみバトルの相手（もやもや）
-export function monster(hpRatio = 1) {
+// いみバトルの相手（もやもや）。n は何びき目か（色が変わる）
+const FOE = [['#7e57c2', '#4527a0'], ['#5c6bc0', '#283593'], ['#8d6e63', '#4e342e'], ['#26a69a', '#00695c']];
+export function monster(hpRatio = 1, n = 0) {
+  const [fill, line] = FOE[n % FOE.length];
   return `<svg viewBox="0 0 120 120" class="kd monster" aria-label="もやもや">
-    <path d="M20 80 Q12 50 34 40 Q40 18 62 24 Q86 14 94 38 Q114 48 104 76 Q108 100 80 98 Q60 108 40 98 Q16 100 20 80Z" fill="#7e57c2" opacity="${0.45 + 0.55 * hpRatio}" stroke="#4527a0" stroke-width="4"/>
+    <path d="M20 80 Q12 50 34 40 Q40 18 62 24 Q86 14 94 38 Q114 48 104 76 Q108 100 80 98 Q60 108 40 98 Q16 100 20 80Z" fill="${fill}" opacity="${0.45 + 0.55 * hpRatio}" stroke="${line}" stroke-width="4"/>
     <path d="M42 56 L54 62 M78 56 L66 62" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
     <circle cx="48" cy="66" r="5" fill="#fff"/><circle cx="72" cy="66" r="5" fill="#fff"/>
     <path d="M48 84 Q60 78 72 84" stroke="#fff" stroke-width="3" fill="none"/>
