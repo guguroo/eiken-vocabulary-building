@@ -66,6 +66,7 @@ function wireSpeak(root) {
 function choose(root, options, correctId, { cls = '' } = {}) {
   const box = root.querySelector('.choices');
   box.className = `choices ${cls} n${options.length}`;
+  if (cls !== 'diag') root.classList.add('quiz');   // 上に「せいかい！」を出す場所をあけておく
   box.innerHTML = options.map((o) => `<button class="choice" data-id="${esc(o.id)}">${o.html}</button>`).join('');
   const t0 = performance.now();
   return new Promise((resolve) => {
@@ -94,10 +95,11 @@ async function feedback(root, w, r, { battle = false } = {}) {
   const crit = battle && r.correct && r.ms <= fastMs() / 2;
   const regained = r.correct && run.retry;
   audio.sfx(r.correct ? 'ok' : 'ng', { level: combo });
-  const fb = el(`<div class="feedback ${r.correct ? 'ok' : 'ng'}" role="status"><span class="mark">${r.correct ? '○' : '×'}</span>
-    <span class="msg">${r.correct ? (regained ? (run.stolen.has(w.id) ? 'とりかえした！' : 'こんどは できた！') : crit ? 'クリティカル！' : 'せいかい！') : 'ざんねん'}</span>
-    ${combo >= 3 ? `<span class="combo">${combo}れんぞく</span>` : ''}</div>`);
-  if (crit) fb.classList.add('crit');
+  const msg = r.correct ? (regained ? (run.stolen.has(w.id) ? 'とりかえした！' : 'こんどは できた！') : crit ? 'クリティカル！' : 'せいかい！') : 'ざんねん';
+  // 単語の上に大きく出す。1文字ずつ跳ねる
+  const fb = el(`<div class="feedback ${r.correct ? 'ok' : 'ng'} ${crit ? 'crit' : ''}" role="status" aria-label="${msg}"><span class="mark">${r.correct ? '○' : '×'}</span>
+    <span class="msg" aria-hidden="true">${[...msg].map((c, i) => `<i style="animation-delay:${i * 40}ms">${c}</i>`).join('')}</span>
+    ${combo >= 3 ? fx.comboBadge(combo) : ''}</div>`);
   root.appendChild(fb);
   if (r.correct) {
     const right = root.querySelector('.choice.right');

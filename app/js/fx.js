@@ -29,6 +29,12 @@ export function burst(target, n = 8, spread = 110) {
   }
 }
 
+// 「〇れんぞく」。うしろで光が回り、文字の上を光が走り、まわりがきらきらする。5問、10問で色が豪華になる
+export function comboBadge(n) {
+  const lv = n >= 10 ? 3 : n >= 5 ? 2 : 1;
+  return `<span class="combo lv${lv}"><i class="rays"></i>${[1, 2, 3, 4, 5].map((k) => `<i class="twinkle t${k}"></i>`).join('')}<span class="combo-body"><b>${n}</b>れんぞく</span></span>`;
+}
+
 // 光の輪が広がる（5問れんぞくなど）
 export function ring(target) {
   if (!target || reduced()) return;
@@ -79,8 +85,8 @@ export function monsterIntro() {
 }
 
 export function monsterCleared(n) {
-  const p = scene(`<div class="sky"><i class="sun"></i><div class="cleared-foe">${K.monster(0.4, n)}</div></div>
-    <div class="scene-title">もやもやが 晴れた！</div>`, 2400, 'clear');
+  const p = scene(`<div class="sky">${K.sun()}<div class="cleared-foe">${K.monster(0.4, n)}</div></div>
+    <div class="scene-title">もやもやが 晴れた！</div>`, 3400, 'clear');
   setTimeout(() => burst(document.querySelector('.scene .sky'), 16, 200), 500);
   return p;
 }

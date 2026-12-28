@@ -96,3 +96,15 @@ export function monster(hpRatio = 1, n = 0) {
     <path d="M48 84 Q60 78 72 84" stroke="#fff" stroke-width="3" fill="none"/>
   </svg>`;
 }
+
+// もやもやが晴れたときの太陽。のぼってから、目をあけて、にっこり笑う（動きは style.css の .sun）
+export function sun() {
+  const rays = [...Array(12)].map((_, i) => `<path d="M100 8 L110 36 L90 36Z" transform="rotate(${i * 30} 100 100)"/>`).join('');
+  return `<svg viewBox="0 0 200 200" class="sun" aria-hidden="true">
+    <g class="sun-rays" fill="#ffb300">${rays}</g>
+    <g class="sun-face"><circle cx="100" cy="100" r="58" fill="#ffd54f" stroke="#ffa000" stroke-width="4"/>
+      <circle cx="66" cy="112" r="9" fill="#ff8a65" opacity=".7"/><circle cx="134" cy="112" r="9" fill="#ff8a65" opacity=".7"/>
+      <g class="sun-eyes" fill="#5d4037"><ellipse cx="80" cy="92" rx="6.5" ry="9"/><ellipse cx="120" cy="92" rx="6.5" ry="9"/><circle cx="82.5" cy="88" r="2.5" fill="#fff"/><circle cx="122.5" cy="88" r="2.5" fill="#fff"/></g>
+      <g class="sun-mouth"><path d="M78 110 Q100 116 122 110 Q118 138 100 138 Q82 138 78 110Z" fill="#8d2f23" stroke="#5d4037" stroke-width="3" stroke-linejoin="round"/><path d="M88 131 Q100 122 112 131 Q107 136.5 100 136.5 Q93 136.5 88 131Z" fill="#ff8a80"/></g>
+    </g></svg>`;
+}
