@@ -2,6 +2,7 @@
 // どれも Promise を返し、答えが決まると { correct, chosenId, choiceIds, ms } で解決する。
 import { esc, ruby, shuffle, el, sleep, inflectLike } from './util.js';
 import * as audio from './audio.js';
+import * as bgm from './bgm.js';
 import * as K from './kotodama.js';
 import * as kd from './kd.js';
 import * as fx from './fx.js';
@@ -308,6 +309,7 @@ export async function kikitori(stage, w) {
   const q = frame(stage, 'よく聞いて、いみを えらんでね',
     `<div class="listen"><button class="big-speak" aria-label="もう一度聞く">🔊</button><div class="plays">あと <b>2</b> 回 聞けるよ</div></div>`);
   let left = 2;
+  bgm.quiet(true);   // 聞きとりのじゃまをしない
   const btn = q.querySelector('.big-speak');
   const playOnce = () => {
     if (left <= 0) return;
@@ -320,6 +322,7 @@ export async function kikitori(stage, w) {
   playOnce();
   const opts = shuffle([w, ...ds]).map((x) => ({ id: x.id, html: ruby(x.jaMeaning.split('、')[0]) }));
   const r = await choose(q, opts, w.id);
+  bgm.quiet(false);
   q.querySelector('.listen').innerHTML = `<div class="prompt">${esc(w.headword)}</div>`;
   await feedback(q, w, r);
   return r;

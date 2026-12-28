@@ -31,7 +31,10 @@ for (const d of [audioDir, imageDir]) if (!existsSync(d)) mkdirSync(d);
 const audio = readdirSync(audioDir).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort();
 // 音声は「キー: 中身のハッシュ」。端末は音声をずっとキャッシュするので、差しかえを版で見分ける
 const audioVer = (k) => createHash('sha256').update(readFileSync(join(audioDir, `${k}.mp3`))).digest('hex').slice(0, 8);
-writeFileSync(join(audioDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(audio.map((k) => [k, audioVer(k)])) }));
+// BGM は「曲名: 中身のハッシュと、1周の長さ（秒）」。曲は tools/bgm.py で作る
+const laps = JSON.parse(readFileSync('app/bgm/tracks.json', 'utf8'));
+const bgm = Object.fromEntries(Object.entries(laps).map(([k, lap]) => [k, { v: createHash('sha256').update(readFileSync(`app/bgm/${k}.mp3`)).digest('hex').slice(0, 8), lap }]));
+writeFileSync(join(audioDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(audio.map((k) => [k, audioVer(k)])), bgm }));
 // 絵は「ファイル名: 中身のハッシュ」。ex2 は、絵が2つ目の例文に合う語（vocab/image_fit.csv）
 const images = readdirSync(imageDir).filter((f) => /\.(webp|png|svg)$/.test(f)).sort();
 const ex2 = readFileSync('vocab/image_fit.csv', 'utf8').split(/\r?\n/).slice(1).map((l) => l.split(','))

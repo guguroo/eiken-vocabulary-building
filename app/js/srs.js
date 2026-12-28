@@ -17,7 +17,7 @@ export const state = {
 };
 
 export const DEFAULT_SETTINGS = {
-  dailyQuestions: 30, newWordCap: 7, allowedFrom: 0, allowedTo: 24, includeDrafts: false, audioRate: 1, sfxVol: 1, pinHash: null,
+  dailyQuestions: 30, newWordCap: 7, allowedFrom: 0, allowedTo: 24, includeDrafts: false, audioRate: 1, sfxVol: 1, bgmVol: 1, pinHash: null,
 };
 export const DEFAULT_META = { diagnosticDone: false, g3Accuracy: null, bandRatio: [3, 2], fastMs: 8000, lastBackupAt: null, persisted: null };
 

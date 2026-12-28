@@ -2,6 +2,7 @@
 import * as db from './db.js';
 import * as srs from './srs.js';
 import * as audio from './audio.js';
+import * as bgm from './bgm.js';
 import { esc, ruby, today, addDays, el, daysBetween } from './util.js';
 
 const S = srs.state;
@@ -106,6 +107,7 @@ function settings(body, app, back) {
       <select name="allowedTo">${[...Array(25).keys()].map((n) => `<option ${n === s.allowedTo ? 'selected' : ''}>${n}</option>`).join('')}</select> 時</label>
     <label class="row">音声の速さ <select name="audioRate"><option value="1" ${s.audioRate === 1 ? 'selected' : ''}>ふつう</option><option value="0.85" ${s.audioRate < 1 ? 'selected' : ''}>ゆっくり</option></select></label>
     <label class="row">効果音の大きさ <select name="sfxVol">${[[1, 'ふつう'], [0.5, '小さい'], [0, 'なし']].map(([v, t]) => `<option value="${v}" ${s.sfxVol === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    <label class="row">BGM の大きさ <select name="bgmVol">${[[1, 'ふつう'], [0.5, '小さい'], [0, 'なし']].map(([v, t]) => `<option value="${v}" ${s.bgmVol === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
     <label class="row"><input type="checkbox" name="includeDrafts" ${s.includeDrafts ? 'checked' : ''}> 未レビューの下書きの語も出す（レビュー済み ${reviewed} / ${S.allWords.length} 語）</label>
     <p class="small">試作のあいだは、レビュー済みの語が少ないので下書きも出しています。全語のレビューが終わったら外してください。</p>
     <h3>やり直し</h3>
@@ -115,6 +117,7 @@ function settings(body, app, back) {
     s[x.name] = v;
     if (x.name === 'includeDrafts') srs.applyWordFilter();
     if (x.name === 'audioRate') audio.setRate(v);
+    if (x.name === 'bgmVol') bgm.setVolume(v);
     if (x.name === 'sfxVol') { audio.setSfxVolume(v); audio.unlock(); audio.sfx('ok'); }
     await srs.saveSettings();
   }));

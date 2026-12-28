@@ -2,6 +2,7 @@
 import * as db from './db.js';
 import * as srs from './srs.js';
 import * as audio from './audio.js';
+import * as bgm from './bgm.js';
 import * as M from './modes.js';
 import * as K from './kotodama.js';
 import * as kd from './kd.js';
@@ -29,8 +30,9 @@ async function boot() {
   // 音声は0.8倍速で作ってあるので、「ゆっくり」は0.85（以前の設定値 0.8 も 0.85 にそろえる）
   audio.setRate(S.settings.audioRate < 1 ? 0.85 : 1);
   audio.setSfxVolume(S.settings.sfxVol);
+  bgm.setVolume(S.settings.bgmVol);
   await M.initImages();
-  M.cacheImages();
+  bgm.save().then(() => M.cacheImages());
   if (S.meta.persisted === null && navigator.storage && navigator.storage.persist) {
     try { S.meta.persisted = await navigator.storage.persist(); } catch { S.meta.persisted = false; }
     await srs.saveMeta();
@@ -40,8 +42,13 @@ async function boot() {
   document.addEventListener('click', (e) => {
     if (e.target.closest('.btn:not(.go), .tab, button.kcard') && !e.target.closest('.parent-screen')) { audio.unlock(); audio.sfx('tap'); }
   });
+  // 音は、どこかを1回タップするまで鳴らせない（ブラウザの決まり）。どこを押しても BGM が始まるようにする
+  document.addEventListener('click', () => audio.unlock(), { capture: true });
   // 画面を消したり、ほかのアプリに移ったりしたら音を止める
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.stop(); audio.stopSfx(); } });
+  document.addEventListener('visibilitychange', () => {
+    bgm.setAway(document.hidden);
+    if (document.hidden) { audio.stop(); audio.stopSfx(); }
+  });
   if (!S.meta.diagnosticDone) showDiagnosticIntro();
   else showHome();
 }
@@ -75,6 +82,7 @@ function onBack() {
 
 // ---------- 初回診断 ----------
 function showDiagnosticIntro() {
+  bgm.play('home');
   app.innerHTML = `<div class="screen center intro">
     <div class="intro-pics">${K.egg()}${K.egg()}${K.egg()}</div>
     <h1>ことだまアイランドへ ようこそ！</h1>
@@ -87,6 +95,7 @@ function showDiagnosticIntro() {
 }
 
 async function runDiagnostic() {
+  bgm.play('magic');
   const ws = srs.diagnosticWords();
   const results = [];
   const stage = stageEl();
@@ -96,6 +105,7 @@ async function runDiagnostic() {
     await db.add('answers', { wordId: ws[i].id, mode: 'diagnostic', choiceIds: r.choiceIds, chosenId: r.chosenId, correct: r.correct, ms: r.ms, at: Date.now() });
   }
   await srs.finishDiagnostic(results);
+  bgm.play('home');
   const known = results.filter((r) => r.correct).length;
   app.innerHTML = `<div class="screen center">
     <h1>ちからだめし おしまい！</h1>
@@ -127,6 +137,8 @@ function recommendedIsland() {
 
 async function showHome() {
   inRound = false;
+  bgm.quiet(false);
+  bgm.play('home');
   const sessions = await db.getAll('sessions');
   const todayS = sessions.find((s) => s.date === today());
   const doneToday = todayS && todayS.done;
@@ -192,6 +204,7 @@ async function runAdventure(island, extraOnly) {
     return;
   }
   inRound = true;
+  bgm.play(bgm.forIsland(island));
   history.pushState({ r: 1 }, '');
   const queue = plan.queue;
   const limit = queue.length + plan.news.length + 10;   // 取りかえし（再出題）を入れても、ここまでで終わる
@@ -213,10 +226,20 @@ async function runAdventure(island, extraOnly) {
 
   const pause = () => new Promise((resolve) => {
     const ov = el(`<div class="overlay"><div class="panel"><h2>いちじていし</h2>
-      <button class="btn primary cont">つづける</button><button class="btn snd"></button><button class="btn quit">ホームへ もどる</button></div></div>`);
+      <button class="btn primary cont">つづける</button><button class="btn mus"></button><button class="btn snd"></button><button class="btn quit">ホームへ もどる</button></div></div>`);
     const snd = ov.querySelector('.snd');
-    const label = () => { snd.textContent = S.settings.sfxVol ? '🔔 こうかおん：あり' : '🔕 こうかおん：なし'; };
+    const mus = ov.querySelector('.mus');
+    const label = () => {
+      mus.textContent = S.settings.bgmVol ? '🎵 おんがく：あり' : '🔇 おんがく：なし';
+      snd.textContent = S.settings.sfxVol ? '🔔 こうかおん：あり' : '🔕 こうかおん：なし';
+    };
     label();
+    mus.addEventListener('click', () => {
+      S.settings.bgmVol = S.settings.bgmVol ? 0 : 1;
+      bgm.setVolume(S.settings.bgmVol);
+      label();
+      srs.saveSettings();
+    });
     snd.addEventListener('click', () => {
       S.settings.sfxVol = S.settings.sfxVol ? 0 : 1;
       audio.setSfxVolume(S.settings.sfxVol);
@@ -326,7 +349,9 @@ async function showResult(sum, met, evolved) {
     ${met.length ? `<h2>なかまに なった ことだま</h2><div class="cards">${met.map((w) => card(w, 1)).join('')}</div>` : ''}
     ${evolved.length ? `<h2>しんかした ことだま</h2><div class="cards">${evolved.map((e) => card(e.w, e.stage)).join('')}</div>` : ''}
     <div class="res-btns"><button class="btn primary home-btn">おしまい</button></div></div>`;
+  bgm.play(null);
   audio.sfx(sum.extraOnly ? 'fan' : 'stamp');
+  setTimeout(() => { if (app.querySelector('.result')) bgm.play('result'); }, 1500);   // スタンプの音のあとに流す
   setTimeout(() => fx.burst(app.querySelector('.slam') || app.querySelector('.result h1'), 24, 200), sum.extraOnly ? 0 : 400);
   app.querySelector('.home-btn').addEventListener('click', showHome);
 }

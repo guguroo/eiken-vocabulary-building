@@ -2,6 +2,8 @@
 // キーの決まり：見出し語は語の id（w_safe）、例文は id に _ex1 / _ex2 を付ける（w_safe_ex1）。
 // TTS サービスが決まったら mp3 を audio/ に置き、node app/tools/build.mjs を実行すると audio/index.json に一覧が入る。
 
+import * as bgm from './bgm.js';
+
 let files = new Map(); // キー → 中身の版（差しかえたら変わる）
 let enVoice = null;
 let ctx = null;
@@ -11,7 +13,11 @@ let rate = 1;
 export async function init() {
   try {
     const r = await fetch('audio/index.json', { cache: 'no-cache' });
-    if (r.ok) files = new Map(Object.entries((await r.json()).files || {}));
+    if (r.ok) {
+      const j = await r.json();
+      files = new Map(Object.entries(j.files || {}));
+      bgm.init(j.bgm);
+    }
   } catch { /* オフラインでキャッシュも無いときは mp3 なし扱い */ }
   pickVoice();
   if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = pickVoice;
@@ -30,6 +36,7 @@ export function unlock() {
   try {
     ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
     if (ctx.state === 'suspended') ctx.resume();
+    bgm.start(ctx);
   } catch { /* 効果音なしで続ける */ }
 }
 
@@ -44,6 +51,7 @@ export function status() { return { files: files.size, tts: enVoice ? enVoice.na
 export function stop() {
   if (current) { current.pause(); current = null; }
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  bgm.hold('voice', false);
 }
 
 // text は読み上げ用（mp3 が無いとき）
@@ -54,13 +62,18 @@ export function play(key, text) {
     const a = new Audio(`audio/${key}.mp3?v=${files.get(key)}`);
     a.playbackRate = rate;
     current = a;
-    return a.play().then(() => true).catch(() => false);
+    const free = () => { if (current === a) bgm.hold('voice', false); };
+    a.addEventListener('ended', free);
+    bgm.hold('voice', true);
+    return a.play().then(() => true).catch(() => { free(); return false; });
   }
   if (src === 'tts' && text) {
     const u = new SpeechSynthesisUtterance(text);
     u.voice = enVoice;
     u.lang = enVoice.lang;
     u.rate = 0.9 * rate;
+    u.onend = u.onerror = () => bgm.hold('voice', false);
+    bgm.hold('voice', true);
     speechSynthesis.speak(u);
     return Promise.resolve(true);
   }
@@ -124,11 +137,14 @@ const SOUNDS = {
 let sfxOut = null;
 let sfxVol = 1;     // 0＝なし、0.5＝小さい、1＝ふつう
 let noiseBuf = null;
+let sfxTimer = 0;
 
 export function setSfxVolume(v) { sfxVol = v; if (!v) stopSfx(); }
 
 // 鳴っている効果音をやめる（場面をタップで飛ばしたとき）
 export function stopSfx() {
+  clearTimeout(sfxTimer);
+  bgm.hold('sfx', false);
   if (!sfxOut) return;
   sfxOut.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
   sfxOut = null;
@@ -142,7 +158,15 @@ export function sfx(kind, opts = {}) {
   if (!sfxOut) { sfxOut = ctx.createGain(); sfxOut.connect(ctx.destination); }
   sfxOut.gain.value = sfxVol;
   const t0 = ctx.currentTime;
-  for (const [type, freq, at, dur, vol, to, attack] of SOUNDS[kind](opts)) {
+  const notes = SOUNDS[kind](opts);
+  // 節目の長い音（メロディーのあるもの）は、BGM とぶつからないように、鳴り終わるまで BGM を下げる
+  const len = Math.max(...notes.map((n) => n[2] + n[3]));
+  if (len > 0.9) {
+    clearTimeout(sfxTimer);
+    bgm.hold('sfx', true);
+    sfxTimer = setTimeout(() => bgm.hold('sfx', false), len * 1000);
+  }
+  for (const [type, freq, at, dur, vol, to, attack] of notes) {
     const t = t0 + at;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
