@@ -1,4 +1,4 @@
-// 5つのモード（ことばのたまご、ピクチャーマッチ、いみバトル、あなうめパズル、ききとりクイズ）の1問分の画面。
+// 4つのモード（ことばのたまご、いみバトル、あなうめパズル、ききとりクイズ）の1問分の画面。
 // どれも Promise を返し、答えが決まると { correct, chosenId, choiceIds, ms } で解決する。
 import { esc, ruby, shuffle, el, sleep, inflectLike } from './util.js';
 import * as audio from './audio.js';
@@ -27,11 +27,10 @@ export async function cacheImages() {
 
 const imageUrl = (w) => images.get(w.imageKey || w.id);
 
-// 絵：images/ にあればそれ、無ければ仮の絵（ことだま）
+// 例文に添える絵。まだ無い語と、読みこめなかったときは何も出さない
 function picture(w) {
   const url = imageUrl(w);
-  if (url) return `<img class="pic" src="${esc(url)}" alt="">`;
-  return `<div class="pic temp">${K.svg(w, Math.max(1, prog(w.id).stage))}</div>`;
+  return url ? `<img class="pic" src="${esc(url)}" alt="" onerror="this.remove()">` : '';
 }
 
 function highlight(sentence, w) {
@@ -86,6 +85,7 @@ async function feedback(root, w, r, { battle = false } = {}) {
   const more = el(`<div class="answer-card">
     <div class="ac-word">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
     <div class="ac-ja">${ruby(w.jaMeaning)}</div>
+    ${picture(w)}
     <div class="ac-ex">${highlight(ex.en, w)} ${speakBtn(w.id + '_ex1', ex.en)}<br><span class="ja">${ruby(ex.ja)}</span></div>
     ${battle ? '<div class="note">もやもやがことばを持っていった！あとで取りかえそう</div>' : '<div class="note">あとでもう一度出てくるよ</div>'}
     <button class="btn primary next">つぎへ</button></div>`);
@@ -125,7 +125,6 @@ export async function egg(stage, w) {
   // 意味と訳をかくしてから聞く（見くらべではなく、思い出して答えるように）
   q.querySelector('.got').remove();
   q.querySelector('.meet').outerHTML = `<div class="meet recall">
-    <div class="meet-pic">${picture(w)}</div>
     <div class="meet-text"><div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div></div></div>`;
   wireSpeak(q);
   q.querySelector('.q-title').textContent = `${w.headword} の いみは どっちだった？`;
@@ -144,6 +143,7 @@ export async function sayIt(stage, w, joined = false) {
     ${joined ? `<div class="joined">${K.svg(w, 1)}<div><b>${esc(w.headword)}</b> のことだまが なかまになった！</div></div>` : ''}
     <div class="q-title">声に出して言ってみよう</div>
     <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
+    ${picture(w)}
     <div class="ex">${highlight(ex.en, w)} ${speakBtn(w.id + '_ex1', ex.en)}</div>
     <button class="btn primary said">いえた！</button></div>`;
   wireSpeak(stage);
@@ -151,37 +151,10 @@ export async function sayIt(stage, w, joined = false) {
   await new Promise((res) => stage.querySelector('.said').addEventListener('click', res, { once: true }));
 }
 
-// ---------- ピクチャーマッチ（英語を聞いて絵をえらぶ） ----------
-export async function picture_(stage, w) {
-  const s = prog(w.id).stage;
-  const n = s <= 1 ? 3 : 4;
-  const ds = await distractors(w, n, s, true);
-  const q = frame(stage, 'この ことばに あう 絵は どれ？', `<div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`);
-  wireSpeak(q);
-  audio.play(w.id, w.headword);
-  const opts = shuffle([w, ...ds]).map((x) => ({ id: x.id, html: `${picture(x)}<span class="pic-label">${ruby(x.jaMeaning.split('、')[0])}</span>` }));
-  const answer = choose(q, opts, w.id, { cls: 'pics' });
-  // 答える前は絵だけを見せ、「ヒント」で日本語を出す。仮の絵がまじるときや絵が読めないときは、はじめから日本語を出す
-  const box = q.querySelector('.choices');
-  let hint = false;
-  if ([w, ...ds].every(imageUrl)) {
-    box.classList.add('no-label');
-    const btn = el('<button class="btn hint-btn">💡 ヒント</button>');
-    const show = () => { box.classList.remove('no-label'); btn.remove(); };
-    btn.addEventListener('click', () => { hint = true; show(); });
-    box.querySelectorAll('img.pic').forEach((img) => img.addEventListener('error', show));
-    box.after(btn);
-    answer.then(show);
-  }
-  const r = { ...(await answer), hint };
-  await feedback(q, w, r);
-  return r;
-}
-
-// ---------- いみバトル（英語→日本語。ステージ3は日本語→英語） ----------
+// ---------- いみバトル（英語→日本語。ステージ1は3択、ステージ3は日本語→英語） ----------
 export async function imi(stage, w, battle, reverse = false) {
   const s = prog(w.id).stage;
-  const ds = await distractors(w, 4, s);
+  const ds = await distractors(w, s <= 1 ? 3 : 4, s);
   const hp = battle.hp / battle.max;
   const prompt = reverse
     ? `<div class="prompt ja-prompt">${ruby(w.jaMeaning)}</div>`

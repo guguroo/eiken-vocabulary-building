@@ -72,8 +72,7 @@ b { color: var(--main-d); }
 .speak.off { opacity: .3; }
 
 .choices { display: grid; gap: 16px; width: 100%; max-width: 860px; grid-template-columns: 1fr 1fr; }
-.choices.pics, .choices.n3 { grid-template-columns: repeat(3, 1fr); }
-.choices.pics.n4 { grid-template-columns: repeat(4, 1fr); }
+.choices.n3 { grid-template-columns: repeat(3, 1fr); }
 .choices.diag { grid-template-columns: 1fr 1fr; }
 .choices.chips { grid-template-columns: repeat(4, 1fr); }
 .choice { min-height: 72px; padding: 8px 12px; border-radius: 16px; border: 3px solid var(--line); background: var(--card); font-size: 22px; cursor: pointer; box-shadow: 0 4px 0 var(--line); touch-action: none; }
@@ -86,18 +85,12 @@ b { color: var(--main-d); }
 .ghost { position: fixed; pointer-events: none; transform: translate(-50%, -50%) scale(1.05); z-index: 50; opacity: .9; }
 
 .pic { width: 100%; max-height: 150px; object-fit: contain; }
-.pic.temp { display: flex; flex-direction: column; align-items: center; }
-.pic.temp .kd { width: 90px; height: 90px; }
-.pic-label { display: block; font-size: 18px; }
-.choices.pics .pic:not(.temp) { max-height: 190px; }
-.no-label .pic-label { display: none; }
 .kd { width: 120px; height: 120px; }
 
 .egg-area { cursor: pointer; display: flex; flex-direction: column; align-items: center; }
 .egg-area .kd { width: 180px; height: 180px; animation: wobble 1.2s infinite; }
 .egg-area .hint { color: var(--sub); }
 .meet { display: flex; gap: 24px; align-items: center; text-align: left; max-width: 900px; }
-.meet-pic .kd { width: 150px; height: 150px; }
 .meet-text { display: flex; flex-direction: column; gap: 6px; }
 .meaning { font-size: 24px; }
 .concept { font-size: 18px; background: #fffde7; border-radius: 10px; padding: 4px 10px; }
@@ -184,7 +177,7 @@ label.btn { display: inline-flex; align-items: center; }
 
 /* 縦向き・せまい画面 */
 @media (max-width: 760px) {
-  .choices, .choices.chips, .choices.pics.n4 { grid-template-columns: 1fr 1fr; }
+  .choices, .choices.chips { grid-template-columns: 1fr 1fr; }
   .meet { flex-direction: column; text-align: center; }
   .stamps .st { display: none; }
   .prompt { font-size: 36px; }
@@ -193,15 +186,13 @@ label.btn { display: inline-flex; align-items: center; }
   .q { gap: 6px; }
   .choice { min-height: 64px; font-size: 20px; }
   .egg-area .kd { width: 140px; height: 140px; }
-  .meet-pic .kd { width: 120px; height: 120px; }
   .headword { font-size: 34px; }
   .ex { font-size: 22px; }
-  .pic.temp .kd { width: 70px; height: 70px; }
 }
 .meet-pic { width: 200px; flex: none; }
-.meet-pic .pic:not(.temp) { max-height: 200px; }
-.meet-pic .pic.temp .kd { width: 150px; height: 150px; }
+.meet-pic:empty { display: none; }
+.meet-pic .pic { max-height: 200px; }
 /* まちがえたときのカードは、選択肢の上にかさねて出す（画面の高さが低くてもはみ出さない） */
 .answer-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); width: min(760px, 92%); }
 /* ルビが上の行と重ならないように行の高さをとる */
-.screen p, .ja, .meaning, .concept, .pic-label, .choice, .ac-ja, .words-inline { line-height: 1.9; }
+.screen p, .ja, .meaning, .concept, .choice, .ac-ja, .words-inline { line-height: 1.9; }

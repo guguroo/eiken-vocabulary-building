@@ -48,24 +48,16 @@ export function primaryTheme(w) { return (w.themes && w.themes[0]) || 'general';
 // ---------- モードと選択肢 ----------
 
 export function modeFor(stage) {
-  return ['egg', 'picture', 'imi', 'imiRev', 'anaume', 'anaume'][stage] || 'imi';
+  return ['egg', 'imi', 'imi', 'imiRev', 'anaume', 'anaume'][stage] || 'imi';
 }
 
 function sameMeaning(a, b) { return plain(a.jaMeaning).split('、')[0] === plain(b.jaMeaning).split('、')[0]; }
 
-// 絵が似ていて見分けにくい語の組。絵をえらぶ問題では、同じ組の語を並べない（2026-12-26 の全枚点検の結果）
-const LOOKALIKES = [
-  'dangerous danger', 'probably likely', 'marry wedding', 'ad advertisement', 'state region',
-  'connect connection', 'member belong', 'secret private actually', 'fit quick', 'affect delay',
-  'rise degree', 'tent camping', 'occur strike', 'customer purchase', 'raise opinion',
-].map((s) => s.split(' ').map((x) => `w_${x}`));
-const looksAlike = (a, b) => LOOKALIKES.some((g) => g.includes(a.id) && g.includes(b.id));
-
-// 正解 w に対して、ほかの選択肢を n-1 個えらぶ。pics は絵をえらぶ問題のとき true
-export async function distractors(w, n, stage, pics = false) {
+// 正解 w に対して、ほかの選択肢を n-1 個えらぶ
+export async function distractors(w, n, stage) {
   const pool = state.words.filter((x) => x.id !== w.id && x.pos === w.pos && (!w.familyId || x.familyId !== w.familyId) && !sameMeaning(x, w));
   const picked = [];
-  const take = (x) => { if (x && !(pics && [w, ...picked].some((y) => looksAlike(x, y))) && !picked.includes(x) && picked.length < n - 1 && pool.includes(x)) picked.push(x); };
+  const take = (x) => { if (x && !picked.includes(x) && picked.length < n - 1 && pool.includes(x)) picked.push(x); };
   if (stage >= 3) {
     // 過去に取り違えた語と、紛らわしい語を先に
     const conf = (await db.getAll('confusions')).filter((c) => c.wordId === w.id).sort((a, b) => b.count - a.count);
@@ -142,7 +134,7 @@ export async function buildSession(island, extraOnly = false) {
   if (firsts[0]) push(firsts[0], 'review');
   if (rest[0]) push(rest.shift(), 'review');
   if (firsts[1]) push(firsts[1], 'review');
-  // 新出語はラウンド2あたりから。たまごのあとに 3〜5問あけてピクチャーマッチで確認
+  // 新出語はラウンド2あたりから。たまごのあとに 3〜5問あけて、いみバトル（3択）で確認
   const mid = [...rest];
   news.forEach((w, i) => {
     const at = Math.min(mid.length, 5 + i * 2);
@@ -175,7 +167,7 @@ export function insertLater(queue, idx, item, n) {
 export function fastMs() { return state.meta.fastMs || 8000; }
 
 // 結果：'egg' | 'fast' | 'slow' | 'wrong'
-export async function record(w, mode, { correct, ms, chosenId, choiceIds, hint = false }) {
+export async function record(w, mode, { correct, ms, chosenId, choiceIds }) {
   const p = { ...prog(w.id) };
   const d = today();
   const before = p.stage;
@@ -196,7 +188,7 @@ export async function record(w, mode, { correct, ms, chosenId, choiceIds, hint =
     if (p.stage > 0) p.due = addDays(d, 1);
     p.maint = 0;
     result = 'wrong';
-  } else if (ms <= fastMs() && !hint) {   // ヒントを見た正解は「ゆっくり正解」と同じ（ステージ据え置き）
+  } else if (ms <= fastMs()) {
     p.streak = (p.streak || 0) + 1;
     if (p.stage >= 5) {
       p.due = addDays(d, MAINT[Math.min(p.maint || 0, MAINT.length - 1)]);
@@ -214,7 +206,7 @@ export async function record(w, mode, { correct, ms, chosenId, choiceIds, hint =
   if (mode !== 'egg') p.checked = true;
   p.lastAt = Date.now();
   await saveProg(p);
-  await db.add('answers', { wordId: w.id, mode, choiceIds, chosenId, correct, ms, hint, at: Date.now() });
+  await db.add('answers', { wordId: w.id, mode, choiceIds, chosenId, correct, ms, at: Date.now() });
   if (!correct && chosenId && chosenId !== w.id) {
     const key = `${w.id}|${chosenId}`;
     const c = (await db.get('confusions', key)) || { key, wordId: w.id, chosenId, count: 0 };
@@ -226,7 +218,7 @@ export async function record(w, mode, { correct, ms, chosenId, choiceIds, hint =
 
 // 回答時間から「すらすら」の基準を本人に合わせる（中央値の1.5倍、5〜15秒）
 export async function tuneFastMs() {
-  const a = (await db.getAll('answers')).filter((x) => x.correct && x.mode !== 'egg' && !x.hint).slice(-60).map((x) => x.ms);
+  const a = (await db.getAll('answers')).filter((x) => x.correct && x.mode !== 'egg').slice(-60).map((x) => x.ms);
   if (a.length < 20) return;
   state.meta.fastMs = Math.round(Math.min(15000, Math.max(5000, median(a) * 1.5)));
   await saveMeta();

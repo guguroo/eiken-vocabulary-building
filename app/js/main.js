@@ -220,7 +220,6 @@ async function runAdventure(island, extraOnly) {
     if (mode === 'kikitori' && !audio.canPlay(w.id)) mode = 'imi';
     let r;
     if (mode === 'egg') r = await M.egg(stage, w);
-    else if (mode === 'picture') r = await M.picture_(stage, w);
     else if (mode === 'imi') r = await M.imi(stage, w, battle);
     else if (mode === 'imiRev') r = await M.imi(stage, w, battle, true);
     else if (mode === 'anaume') r = await M.anaume(stage, w);
@@ -235,7 +234,7 @@ async function runAdventure(island, extraOnly) {
     if (mode === 'egg') {
       sum.newWords++;
       met.push(w);
-      srs.insertLater(queue, i + 1, { w, kind: 'check', mode: 'picture' }, 3 + Math.floor(Math.random() * 3));
+      srs.insertLater(queue, i + 1, { w, kind: 'check', mode: 'imi' }, 3 + Math.floor(Math.random() * 3));
     } else if (!r.correct && !retried.has(w.id)) {
       retried.add(w.id);
       srs.insertLater(queue, i + 1, { w, kind: 'retry', mode: srs.modeFor(Math.max(1, rec.after)) }, 3 + Math.floor(Math.random() * 3));
