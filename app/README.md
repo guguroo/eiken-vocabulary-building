@@ -20,15 +20,17 @@
 | 演出 | 正解（ことだまの体当たり、星、れんぞく正解で高くなる音）、不正解（もやもやがことばを持っていく）、取りかえし、もやもやが晴れる（意味を選ぶ問題5問の正解で1ぴき）、たまご（3回タップ）、仲間入り、進化、ラウンドの道、島がひらく、スタンプ、ホームの動き。「動きを減らす」設定では動きを止める。BGM はまだ無い |
 | 書体 | 見出し・ボタン・かけ声は Mochiy Pop One、読む日本語と英語は M PLUS Rounded 1c（どちらも SIL OFL 1.1）。使う文字だけにして fonts/ に同梱し、オフラインでも出る。作り直しは `python3 app/tools/fonts.py` |
 | 効果音 | 音声ファイルを使わず audio.js の SOUNDS で作る。英語の音声とは重ねない。いちじていしの画面でオン・オフ、保護者画面で大きさを選ぶ |
+| ことだま | 39体（13テーマ×3段階）を部品に分けて動かす。絵は kd/、動きは js/puppet.js、画面への組みこみは js/kd.js。作り直しは `python3 app/tools/kotodama.py` |
+| インストール | manifest.webmanifest と PNG のアイコン（192・512・まわりを切りぬかれてもよい maskable）。Chrome などで「アプリをインストール」ができる。Silk はインストールに対応していない（docs/design.md） |
 | オフライン | Service Worker がアプリ本体と語彙 JSON を先読み。新しい版はホームの「こうしん」ボタンで切りかえ（ラウンド中は切りかえない） |
 
 ## 仮のところ
 
 | 項目 | いまの扱い | 決まったら |
 | --- | --- | --- |
-| 音声 | `audio/<キー>.mp3` を再生（全500語の単語と例文2つ、計1,500個）。無ければ端末の英語読み上げ、どちらも無ければ鳴らさない | Amazon Polly Generative の Ruth、0.8倍速で作成済み。作り直しは `node vocab/tools/tts/generate.mjs`（`.env` の AWS キーが必要）→ `app/audio/` にコピー → `node app/tools/build.mjs` |
+| 音声 | `audio/<キー>.mp3` を再生（全795語の単語と例文2つ、計2,385個）。無ければ端末の英語読み上げ、どちらも無ければ鳴らさない | Amazon Polly Generative の Ruth、0.8倍速で作成済み。作り直しは `node vocab/tools/tts/generate.mjs`（`.env` の AWS キーが必要）→ `app/audio/` にコピー → `node app/tools/build.mjs` |
 | 絵 | `images/<語のid>.webp`（png、svg も可）を表示し、アプリを開いたあとに全部を端末へ保存する。絵は1つ目の例文を見せる所にだけ添え、問題には使わない（1枚の絵では語の意味が伝わりにくいため）。絵の無い語には何も出さない | `node vocab/tools/images/generate.mjs` で作り、`node vocab/tools/images/shrink.mjs` で縮小して `app/images/` に入れ、build.mjs を実行 |
-| ことだま・もやもやの絵 | kotodama.js の svg()・egg()・monster() が返す仮の絵。演出もすべてこの3つを通して絵を出す | 本番の絵ができたら、この3つの中身だけを差しかえる |
+| もやもや・たまごの絵 | kotodama.js の monster()・egg() が返す仮の絵 | 本番の絵ができたら、この中身だけを差しかえる |
 | 語彙 | 795語（500語＋過去問の基本語295語）。500語はレビュー済み（2026-12-26、過去問の頻度で入れ替え後に Claude が確認）。保護者画面の「下書きの語も出す」は初期値オフ | 語を足したら `reviewed` を false で入れ、確認後に true |
 | 名前 | 「ことだまアイランド」は仮称 | |
 
@@ -55,7 +57,7 @@ build.mjs は語彙のチェックでエラーがあると止まります。sw.j
 | js/parent.js | 保護者画面 |
 | js/db.js | IndexedDB とバックアップ |
 | js/audio.js | 音声（mp3 → 端末の読み上げ）と効果音 |
-| js/kotodama.js | ことだま・たまご・もやもやの仮の絵、島の名前 |
+| js/kotodama.js | たまご・もやもや・太陽の絵、ゲージ、島の名前 |
 | sw.js | Service Worker |
 | data/words.json | 語彙（vocab/words.csv から build.mjs で作る） |
 | tools/build.mjs | 上の生成をまとめて行う |
