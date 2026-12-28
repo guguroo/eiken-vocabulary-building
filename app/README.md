@@ -20,6 +20,7 @@
 | 書体 | 見出し・ボタン・かけ声は Mochiy Pop One、読む日本語と英語は M PLUS Rounded 1c（どちらも SIL OFL 1.1）。使う文字だけにして fonts/ に同梱し、オフラインでも出る。作り直しは `python3 app/tools/fonts.py` |
 | 効果音 | 音声ファイルを使わず audio.js の SOUNDS で作る。英語の音声とは重ねない。いちじていしの画面でオン・オフ、保護者画面で大きさを選ぶ |
 | ことだま | 39体（13テーマ×3段階）を部品に分けて動かす。絵は kd/、動きは js/puppet.js、画面への組みこみは js/kd.js。作り直しは `python3 app/tools/kotodama.py` |
+| インストール | manifest.webmanifest と PNG のアイコン（192・512・まわりを切りぬかれてもよい maskable）。Chrome などで「アプリをインストール」ができる。Silk はインストールに対応していない（docs/design.md） |
 | オフライン | Service Worker がアプリ本体と語彙 JSON を先読み。新しい版はホームの「こうしん」ボタンで切りかえ（ラウンド中は切りかえない） |
 
 ## 仮のところ

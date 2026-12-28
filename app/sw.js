@@ -2,7 +2,7 @@
 // アプリ本体と語彙 JSON は先読みし、音声 mp3 は使ったときにキャッシュする。
 // 単語の絵は、アプリを開いたあとに modes.js の cacheImages() が IMAGE_CACHE へ入れる。
 // VERSION と FILES は app/tools/build.mjs が書きかえる。
-const VERSION = '217a041bfc';
+const VERSION = '99e9da3584';
 const CACHE = 'kotodama-' + VERSION;
 const AUDIO_CACHE = 'kotodama-audio';
 const IMAGE_CACHE = 'kotodama-images';
@@ -15,7 +15,9 @@ const FILES = [
   './fonts/mochiy-pop-one.woff2',
   './fonts/mplus-rounded-500.woff2',
   './fonts/mplus-rounded-800.woff2',
-  './icon.svg',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
   './images/index.json',
   './index.html',
   './js/audio.js',
