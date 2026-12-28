@@ -1,6 +1,6 @@
 {
- "generatedAt": "2026-12-28T13:29:08.109Z",
- "count": 500,
+ "generatedAt": "2026-12-28T13:44:13.311Z",
+ "count": 795,
  "words": [
   {
    "id": "w_understand",
@@ -15255,6 +15255,9302 @@
    "confusables": [],
    "imageKey": "w_tournament",
    "reviewed": true
+  },
+  {
+   "id": "w_also",
+   "kind": "word",
+   "headword": "also",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.774,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "〜もまた",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I like dogs. I also like cats.",
+     "ja": "犬がすき。ねこもすき。"
+    },
+    {
+     "en": "Aya plays tennis, and she also swims.",
+     "ja": "アヤはテニスをするし、水えいもする。"
+    }
+   ],
+   "collocations": [
+    "not only ~ but also ..."
+   ],
+   "familyId": "f_also",
+   "confusables": [],
+   "imageKey": "w_also",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_because",
+   "kind": "word",
+   "headword": "because",
+   "pos": "conjunction",
+   "band": "g3",
+   "freqScore": 0.754,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜だから、なぜなら",
+   "jaConcept": "理由を言うときに使うことば",
+   "examples": [
+    {
+     "en": "I stayed home because I was sick.",
+     "ja": "ぐあいが悪かったので、家にいた。"
+    },
+    {
+     "en": "I like Emma because she is kind.",
+     "ja": "エマはやさしいからすきだ。"
+    }
+   ],
+   "collocations": [
+    "because of ~"
+   ],
+   "familyId": "f_because",
+   "confusables": [
+    "w_although"
+   ],
+   "imageKey": "w_because",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_still",
+   "kind": "word",
+   "headword": "still",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.74,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "まだ、今でも",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My brother is still sleeping.",
+     "ja": "弟はまだねている。"
+    },
+    {
+     "en": "It is still raining outside.",
+     "ja": "外はまだ雨がふっている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_still",
+   "confusables": [
+    "w_already"
+   ],
+   "imageKey": "w_still",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_never",
+   "kind": "word",
+   "headword": "never",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.739,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{決|けっ}して〜ない",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My father never eats natto.",
+     "ja": "父は{決|けっ}してなっとうを食べない。"
+    },
+    {
+     "en": "I have never been to Hokkaido.",
+     "ja": "{北海道|ほっかいどう}に行ったことが一度もない。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_never",
+   "confusables": [
+    "w_ever"
+   ],
+   "imageKey": "w_never",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_life",
+   "kind": "word",
+   "headword": "life",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.736,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "生活、{命|いのち}",
+   "jaConcept": "生きていること。毎日のくらし",
+   "examples": [
+    {
+     "en": "I enjoy my school life.",
+     "ja": "学校生活を楽しんでいる。"
+    },
+    {
+     "en": "The doctor saved my dog's life.",
+     "ja": "医者がうちの犬の{命|いのち}を{救|すく}ってくれた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_life",
+   "confusables": [],
+   "imageKey": "w_life",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_through",
+   "kind": "word",
+   "headword": "through",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.734,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "通りぬけて",
+   "jaConcept": "こちらから入って、むこうへ出るようす",
+   "examples": [
+    {
+     "en": "The gate opened, and we walked through.",
+     "ja": "門が開いて、わたしたちは通りぬけた。"
+    },
+    {
+     "en": "The hole is small, but the cat can get through.",
+     "ja": "あなは小さいけれど、ねこは通りぬけられる。"
+    }
+   ],
+   "collocations": [
+    "go through ~"
+   ],
+   "familyId": "f_through",
+   "confusables": [
+    "w_though"
+   ],
+   "imageKey": "w_through",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_while",
+   "kind": "word",
+   "headword": "while",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.733,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "しばらくの間",
+   "jaConcept": "少し長い時間",
+   "examples": [
+    {
+     "en": "Let's rest here for a while.",
+     "ja": "ここでしばらく休もう。"
+    },
+    {
+     "en": "After a while, the rain stopped.",
+     "ja": "しばらくして、雨がやんだ。"
+    }
+   ],
+   "collocations": [
+    "for a while"
+   ],
+   "familyId": "f_while",
+   "confusables": [
+    "w_during"
+   ],
+   "imageKey": "w_while",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_such",
+   "kind": "word",
+   "headword": "such",
+   "pos": "determiner",
+   "band": "g3",
+   "freqScore": 0.73,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "そのような、こんなに",
+   "jaConcept": "「それほどの」と強く言うことば",
+   "examples": [
+    {
+     "en": "I have never seen such a big fish.",
+     "ja": "こんなに大きな魚は見たことがない。"
+    },
+    {
+     "en": "It was such a beautiful day.",
+     "ja": "とてもすばらしい天気の日だった。"
+    }
+   ],
+   "collocations": [
+    "such as ~"
+   ],
+   "familyId": "f_such",
+   "confusables": [],
+   "imageKey": "w_such",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_something",
+   "kind": "word",
+   "headword": "something",
+   "pos": "pronoun",
+   "band": "g3",
+   "freqScore": 0.726,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "何か",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I want something to drink.",
+     "ja": "何か飲む物がほしい。"
+    },
+    {
+     "en": "There is something under the bed.",
+     "ja": "ベッドの下に何かある。"
+    }
+   ],
+   "collocations": [
+    "something to ~"
+   ],
+   "familyId": "f_something",
+   "confusables": [],
+   "imageKey": "w_something",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_same",
+   "kind": "word",
+   "headword": "same",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.725,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "同じ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We go to the same school.",
+     "ja": "わたしたちは同じ学校に通っている。"
+    },
+    {
+     "en": "Your bag is the same as mine.",
+     "ja": "きみのかばんはわたしのと同じだ。"
+    }
+   ],
+   "collocations": [
+    "the same as ~"
+   ],
+   "familyId": "f_same",
+   "confusables": [
+    "w_different"
+   ],
+   "imageKey": "w_same",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_both",
+   "kind": "word",
+   "headword": "both",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.724,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{両方|りょうほう}とも",
+   "jaConcept": "二つのどちらも",
+   "examples": [
+    {
+     "en": "Both of my parents like music.",
+     "ja": "{両親|りょうしん}は{二人|ふたり}とも音楽がすきだ。"
+    },
+    {
+     "en": "I like both summer and winter.",
+     "ja": "夏も冬も{両方|りょうほう}すきだ。"
+    }
+   ],
+   "collocations": [
+    "both ~ and ..."
+   ],
+   "familyId": "f_both",
+   "confusables": [],
+   "imageKey": "w_both",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_between",
+   "kind": "word",
+   "headword": "between",
+   "pos": "preposition",
+   "band": "g3",
+   "freqScore": 0.721,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（二つ）の間に",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The bank is between the school and the park.",
+     "ja": "銀行は学校と公園の間にある。"
+    },
+    {
+     "en": "Sit between Ken and me.",
+     "ja": "ケンとわたしの間にすわって。"
+    }
+   ],
+   "collocations": [
+    "between ~ and ..."
+   ],
+   "familyId": "f_between",
+   "confusables": [
+    "w_among"
+   ],
+   "imageKey": "w_between",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_since",
+   "kind": "word",
+   "headword": "since",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.719,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "それからずっと",
+   "jaConcept": "前のある時から今までずっと",
+   "examples": [
+    {
+     "en": "Tom left in May, and I haven't seen him since.",
+     "ja": "トムは5月に行ってしまい、それからずっと会っていない。"
+    },
+    {
+     "en": "I got this watch at ten and have used it ever since.",
+     "ja": "10才でこの{時計|とけい}をもらい、それからずっと使っている。"
+    }
+   ],
+   "collocations": [
+    "ever since"
+   ],
+   "familyId": "f_since",
+   "confusables": [],
+   "imageKey": "w_since",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_another",
+   "kind": "word",
+   "headword": "another",
+   "pos": "determiner",
+   "band": "g3",
+   "freqScore": 0.718,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "もう一つの、{別|べつ}の",
+   "jaConcept": "今あるのとはちがう、もう一つ",
+   "examples": [
+    {
+     "en": "Can I have another cookie?",
+     "ja": "クッキーをもう一つもらえる？"
+    },
+    {
+     "en": "This shirt is small. Please show me another one.",
+     "ja": "このシャツは小さいです。{別|べつ}のを見せてください。"
+    }
+   ],
+   "collocations": [
+    "one another"
+   ],
+   "familyId": "f_another",
+   "confusables": [],
+   "imageKey": "w_another",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_own",
+   "kind": "word",
+   "headword": "own",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.718,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "自分の",
+   "jaConcept": "ほかの人のではなく、自分のものであるようす",
+   "examples": [
+    {
+     "en": "I want my own room.",
+     "ja": "自分の{部屋|へや}がほしい。"
+    },
+    {
+     "en": "Aya made this cake in her own way.",
+     "ja": "アヤはこのケーキを自分のやり方で作った。"
+    }
+   ],
+   "collocations": [
+    "of one's own"
+   ],
+   "familyId": "f_own",
+   "confusables": [],
+   "imageKey": "w_own",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_during",
+   "kind": "word",
+   "headword": "during",
+   "pos": "preposition",
+   "band": "g3",
+   "freqScore": 0.715,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜の間に",
+   "jaConcept": "あることがつづいている時間の中で",
+   "examples": [
+    {
+     "en": "I visited my uncle during the summer vacation.",
+     "ja": "夏休みの間に、おじをたずねた。"
+    },
+    {
+     "en": "Don't talk during the test.",
+     "ja": "テストの間は話をしないで。"
+    }
+   ],
+   "collocations": [
+    "during the vacation"
+   ],
+   "familyId": "f_during",
+   "confusables": [
+    "w_while"
+   ],
+   "imageKey": "w_during",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_each",
+   "kind": "word",
+   "headword": "each",
+   "pos": "determiner",
+   "band": "g3",
+   "freqScore": 0.711,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "それぞれの",
+   "jaConcept": "{一人一人|ひとりひとり}、一つ一つの",
+   "examples": [
+    {
+     "en": "Each student has a computer.",
+     "ja": "{生徒|せいと}はそれぞれコンピューターを持っている。"
+    },
+    {
+     "en": "Each room has a different color.",
+     "ja": "{部屋|へや}ごとに色がちがう。"
+    }
+   ],
+   "collocations": [
+    "each other"
+   ],
+   "familyId": "f_each",
+   "confusables": [],
+   "imageKey": "w_each",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_without",
+   "kind": "word",
+   "headword": "without",
+   "pos": "preposition",
+   "band": "g3",
+   "freqScore": 0.711,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜なしで",
+   "jaConcept": "それがないままで",
+   "examples": [
+    {
+     "en": "I drink tea without sugar.",
+     "ja": "さとうなしでお茶を飲む。"
+    },
+    {
+     "en": "Don't go out without your coat.",
+     "ja": "コートを着ないで出かけてはいけないよ。"
+    }
+   ],
+   "collocations": [
+    "without ~ing"
+   ],
+   "familyId": "f_without",
+   "confusables": [],
+   "imageKey": "w_without",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_against",
+   "kind": "word",
+   "headword": "against",
+   "pos": "preposition",
+   "band": "g3",
+   "freqScore": 0.71,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜に{対|たい}して、〜に{反対|はんたい}して",
+   "jaConcept": "何かとぶつかる向きや、「いやだ」という考え",
+   "examples": [
+    {
+     "en": "We played against a strong team.",
+     "ja": "強いチームと{試合|しあい}をした。"
+    },
+    {
+     "en": "Everyone was against my idea.",
+     "ja": "みんながわたしの考えに{反対|はんたい}した。"
+    }
+   ],
+   "collocations": [
+    "play against ~"
+   ],
+   "familyId": "f_against",
+   "confusables": [],
+   "imageKey": "w_against",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_feel",
+   "kind": "word",
+   "headword": "feel",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.709,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{感|かん}じる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I feel happy today.",
+     "ja": "{今日|きょう}はうれしい気分だ。"
+    },
+    {
+     "en": "Do you feel cold?",
+     "ja": "寒く{感|かん}じる？"
+    }
+   ],
+   "collocations": [
+    "feel like ~ing"
+   ],
+   "familyId": "f_feel",
+   "confusables": [],
+   "imageKey": "w_feel",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_sure",
+   "kind": "word",
+   "headword": "sure",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.709,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "たしかで、{自信|じしん}があって",
+   "jaConcept": "まちがいないと思っているようす",
+   "examples": [
+    {
+     "en": "I'm sure you can do it.",
+     "ja": "きみならきっとできるよ。"
+    },
+    {
+     "en": "Are you sure about the time?",
+     "ja": "時間はたしかなの？"
+    }
+   ],
+   "collocations": [
+    "be sure to ~",
+    "make sure"
+   ],
+   "familyId": "f_sure",
+   "confusables": [],
+   "imageKey": "w_sure",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_keep",
+   "kind": "word",
+   "headword": "keep",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.708,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜のままにする、とっておく",
+   "jaConcept": "そのままつづけること",
+   "examples": [
+    {
+     "en": "Please keep the door open.",
+     "ja": "ドアを開けたままにしてください。"
+    },
+    {
+     "en": "You can keep this book.",
+     "ja": "この本は、もらっていいよ。"
+    }
+   ],
+   "collocations": [
+    "keep ~ing"
+   ],
+   "familyId": "f_keep",
+   "confusables": [],
+   "imageKey": "w_keep",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_away",
+   "kind": "word",
+   "headword": "away",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.703,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "はなれて、あちらへ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The bird flew away.",
+     "ja": "鳥はとんでいってしまった。"
+    },
+    {
+     "en": "The sea is five kilometers away.",
+     "ja": "海は5キロはなれたところにある。"
+    }
+   ],
+   "collocations": [
+    "go away",
+    "far away"
+   ],
+   "familyId": "f_away",
+   "confusables": [],
+   "imageKey": "w_away",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_until",
+   "kind": "word",
+   "headword": "until",
+   "pos": "preposition",
+   "band": "g3",
+   "freqScore": 0.701,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜まで（ずっと）",
+   "jaConcept": "その時が来るまで、つづいていること",
+   "examples": [
+    {
+     "en": "I waited until five o'clock.",
+     "ja": "5時まで{待|ま}った。"
+    },
+    {
+     "en": "The shop is open until nine.",
+     "ja": "その店は9時まで開いている。"
+    }
+   ],
+   "collocations": [
+    "not ~ until ..."
+   ],
+   "familyId": "f_until",
+   "confusables": [],
+   "imageKey": "w_until",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_few",
+   "kind": "word",
+   "headword": "few",
+   "pos": "determiner",
+   "band": "g3",
+   "freqScore": 0.7,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "少しの、ほとんどない",
+   "jaConcept": "a few は「少しある」、few は「ほとんどない」",
+   "examples": [
+    {
+     "en": "I have a few friends in Canada.",
+     "ja": "カナダに友だちが少しいる。"
+    },
+    {
+     "en": "Few people know this place.",
+     "ja": "この場所を知っている人はほとんどいない。"
+    }
+   ],
+   "collocations": [
+    "a few ~"
+   ],
+   "familyId": "f_few",
+   "confusables": [
+    "w_several"
+   ],
+   "imageKey": "w_few",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_different",
+   "kind": "word",
+   "headword": "different",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.699,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ちがう、いろいろな",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My shoes are different from yours.",
+     "ja": "わたしのくつはきみのとちがう。"
+    },
+    {
+     "en": "We tried many different foods.",
+     "ja": "いろいろな食べ物をためした。"
+    }
+   ],
+   "collocations": [
+    "be different from ~"
+   ],
+   "familyId": "f_different",
+   "confusables": [
+    "w_same"
+   ],
+   "imageKey": "w_different",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_business",
+   "kind": "word",
+   "headword": "business",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.695,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{仕事|しごと}、{商売|しょうばい}",
+   "jaConcept": "物を売ったり、人の役に立ったりしてお金をもらうこと",
+   "examples": [
+    {
+     "en": "My father went to Osaka on business.",
+     "ja": "父は{仕事|しごと}で{大阪|おおさか}へ行った。"
+    },
+    {
+     "en": "Aya's family has a small flower business.",
+     "ja": "アヤの家は小さな花屋をしている。"
+    }
+   ],
+   "collocations": [
+    "on business"
+   ],
+   "familyId": "f_business",
+   "confusables": [],
+   "imageKey": "w_business",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_care",
+   "kind": "word",
+   "headword": "care",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.695,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "世話、{注意|ちゅうい}",
+   "jaConcept": "大事に思って、めんどうを見ること",
+   "examples": [
+    {
+     "en": "I take care of my dog.",
+     "ja": "わたしは犬の世話をする。"
+    },
+    {
+     "en": "Carry the glass with care.",
+     "ja": "コップを気をつけて{運|はこ}んで。"
+    }
+   ],
+   "collocations": [
+    "take care of ~"
+   ],
+   "familyId": "f_care",
+   "confusables": [],
+   "imageKey": "w_care",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_already",
+   "kind": "word",
+   "headword": "already",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.694,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "もう、すでに",
+   "jaConcept": "思ったより早く、おわっているようす",
+   "examples": [
+    {
+     "en": "I have already eaten lunch.",
+     "ja": "昼ごはんはもう食べた。"
+    },
+    {
+     "en": "The bus has already left.",
+     "ja": "バスはもう行ってしまった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_already",
+   "confusables": [
+    "w_yet"
+   ],
+   "imageKey": "w_already",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_anything",
+   "kind": "word",
+   "headword": "anything",
+   "pos": "pronoun",
+   "band": "g3",
+   "freqScore": 0.694,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "何か、何でも",
+   "jaConcept": "「何でもいいから一つ」という意味",
+   "examples": [
+    {
+     "en": "Is there anything in the box?",
+     "ja": "{箱|はこ}の中に何か入っている？"
+    },
+    {
+     "en": "I didn't eat anything this morning.",
+     "ja": "{今朝|けさ}は何も食べなかった。"
+    }
+   ],
+   "collocations": [
+    "anything else"
+   ],
+   "familyId": "f_anything",
+   "confusables": [],
+   "imageKey": "w_anything",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_case",
+   "kind": "word",
+   "headword": "case",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.694,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "場合、{箱|はこ}",
+   "jaConcept": "「もしこうなったら」という一つ一つのこと",
+   "examples": [
+    {
+     "en": "In that case, let's go by bus.",
+     "ja": "その場合は、バスで行こう。"
+    },
+    {
+     "en": "Put your pens in this case.",
+     "ja": "ペンをこの{箱|はこ}に入れて。"
+    }
+   ],
+   "collocations": [
+    "in that case",
+    "in case of ~"
+   ],
+   "familyId": "f_case",
+   "confusables": [],
+   "imageKey": "w_case",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_nothing",
+   "kind": "word",
+   "headword": "nothing",
+   "pos": "pronoun",
+   "band": "g3",
+   "freqScore": 0.694,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "何も〜ない",
+   "jaConcept": "一つもないこと",
+   "examples": [
+    {
+     "en": "There is nothing in the box.",
+     "ja": "{箱|はこ}の中には何もない。"
+    },
+    {
+     "en": "I had nothing to do yesterday.",
+     "ja": "{昨日|きのう}は何もすることがなかった。"
+    }
+   ],
+   "collocations": [
+    "nothing to ~"
+   ],
+   "familyId": "f_nothing",
+   "confusables": [],
+   "imageKey": "w_nothing",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_everything",
+   "kind": "word",
+   "headword": "everything",
+   "pos": "pronoun",
+   "band": "g3",
+   "freqScore": 0.693,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "何でも、すべてのこと",
+   "jaConcept": "一つものこさず全部",
+   "examples": [
+    {
+     "en": "I packed everything in my bag.",
+     "ja": "全部かばんにつめた。"
+    },
+    {
+     "en": "Thank you for everything.",
+     "ja": "いろいろと全部ありがとう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_everything",
+   "confusables": [],
+   "imageKey": "w_everything",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_yet",
+   "kind": "word",
+   "headword": "yet",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.693,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "まだ（〜ない）、もう",
+   "jaConcept": "「まだおわっていない」と言うときや、「もうした？」と聞くときに使う",
+   "examples": [
+    {
+     "en": "I haven't finished my homework yet.",
+     "ja": "まだ{宿題|しゅくだい}がおわっていない。"
+    },
+    {
+     "en": "Have you had lunch yet?",
+     "ja": "もうお昼ごはんを食べた？"
+    }
+   ],
+   "collocations": [
+    "not ~ yet"
+   ],
+   "familyId": "f_yet",
+   "confusables": [
+    "w_already"
+   ],
+   "imageKey": "w_yet",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_mean",
+   "kind": "word",
+   "headword": "mean",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.691,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{意味|いみ}する",
+   "jaConcept": "「〜ということだ」とつたえること",
+   "examples": [
+    {
+     "en": "What does this word mean?",
+     "ja": "このことばはどんな{意味|いみ}？"
+    },
+    {
+     "en": "A red light means \"stop.\"",
+     "ja": "赤い{信号|しんごう}は「止まれ」という{意味|いみ}だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_mean",
+   "confusables": [],
+   "imageKey": "w_mean",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_once",
+   "kind": "word",
+   "headword": "once",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.691,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "一度、前に",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I have been to Kyoto once.",
+     "ja": "{京都|きょうと}に一度行ったことがある。"
+    },
+    {
+     "en": "We have a piano lesson once a week.",
+     "ja": "週に一回、ピアノのレッスンがある。"
+    }
+   ],
+   "collocations": [
+    "once a week",
+    "at once"
+   ],
+   "familyId": "f_once",
+   "confusables": [
+    "w_twice"
+   ],
+   "imageKey": "w_once",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_believe",
+   "kind": "word",
+   "headword": "believe",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.689,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{信|しん}じる",
+   "jaConcept": "本当だと思うこと",
+   "examples": [
+    {
+     "en": "I believe your story.",
+     "ja": "きみの話を{信|しん}じるよ。"
+    },
+    {
+     "en": "I can't believe it!",
+     "ja": "{信|しん}じられない！"
+    }
+   ],
+   "collocations": [
+    "believe in ~"
+   ],
+   "familyId": "f_believe",
+   "confusables": [
+    "w_trust"
+   ],
+   "imageKey": "w_believe",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_though",
+   "kind": "word",
+   "headword": "though",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.688,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "でも、〜だけれど",
+   "jaConcept": "文のさいごにつけて、「でもね」とたすことば",
+   "examples": [
+    {
+     "en": "The soup was hot. It was good, though.",
+     "ja": "スープはあつかった。でも、おいしかったよ。"
+    },
+    {
+     "en": "I'm tired. I had fun, though.",
+     "ja": "つかれたよ。でも、楽しかった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_though",
+   "confusables": [
+    "w_through"
+   ],
+   "imageKey": "w_though",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_later",
+   "kind": "word",
+   "headword": "later",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.686,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "後で",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "See you later!",
+     "ja": "また後でね！"
+    },
+    {
+     "en": "I'll call you later.",
+     "ja": "後で電話するね。"
+    }
+   ],
+   "collocations": [
+    "~ later"
+   ],
+   "familyId": "f_later",
+   "confusables": [],
+   "imageKey": "w_later",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_order",
+   "kind": "word",
+   "headword": "order",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.686,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{注文|ちゅうもん}する",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I ordered a hamburger and milk.",
+     "ja": "ハンバーガーと牛にゅうを{注文|ちゅうもん}した。"
+    },
+    {
+     "en": "Are you ready to order?",
+     "ja": "ご{注文|ちゅうもん}はお{決|き}まりですか？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_order",
+   "confusables": [],
+   "imageKey": "w_order",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_kind",
+   "kind": "word",
+   "headword": "kind",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.681,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{種類|しゅるい}",
+   "jaConcept": "同じところがある物のなかま",
+   "examples": [
+    {
+     "en": "What kind of music do you like?",
+     "ja": "どんな{種類|しゅるい}の音楽がすき？"
+    },
+    {
+     "en": "There are many kinds of birds here.",
+     "ja": "ここにはたくさんの{種類|しゅるい}の鳥がいる。"
+    }
+   ],
+   "collocations": [
+    "a kind of ~"
+   ],
+   "familyId": "f_kind",
+   "confusables": [],
+   "imageKey": "w_kind",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_maybe",
+   "kind": "word",
+   "headword": "maybe",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.681,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "もしかすると、たぶん",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Maybe it will snow tomorrow.",
+     "ja": "もしかすると、{明日|あした}は雪かもしれない。"
+    },
+    {
+     "en": "Maybe Aya knows the answer.",
+     "ja": "たぶんアヤは答えを知っているよ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_maybe",
+   "confusables": [
+    "w_probably"
+   ],
+   "imageKey": "w_maybe",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hope",
+   "kind": "word",
+   "headword": "hope",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.68,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "のぞむ、〜だといいと思う",
+   "jaConcept": "そうなってほしいと思うこと",
+   "examples": [
+    {
+     "en": "I hope it will be sunny tomorrow.",
+     "ja": "{明日|あした}、晴れるといいな。"
+    },
+    {
+     "en": "We hope to see you again.",
+     "ja": "また会えるといいな。"
+    }
+   ],
+   "collocations": [
+    "hope to ~"
+   ],
+   "familyId": "f_hope",
+   "confusables": [],
+   "imageKey": "w_hope",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_important",
+   "kind": "word",
+   "headword": "important",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.68,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "大切な",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Sleep is important for children.",
+     "ja": "子どもにはすいみんが大切だ。"
+    },
+    {
+     "en": "I have an important meeting today.",
+     "ja": "{今日|きょう}は大切な会がある。"
+    }
+   ],
+   "collocations": [
+    "be important for ~"
+   ],
+   "familyId": "f_important",
+   "confusables": [],
+   "imageKey": "w_important",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_least",
+   "kind": "word",
+   "headword": "least",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.68,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "いちばん〜でなく",
+   "jaConcept": "ていどがいちばん少ないようす",
+   "examples": [
+    {
+     "en": "I like math least of all.",
+     "ja": "すべての中で算数がいちばんすきではない。"
+    },
+    {
+     "en": "This is the least expensive bag here.",
+     "ja": "これはここでいちばん安いかばんだ。"
+    }
+   ],
+   "collocations": [
+    "at least"
+   ],
+   "familyId": "f_least",
+   "confusables": [],
+   "imageKey": "w_least",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_information",
+   "kind": "word",
+   "headword": "information",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.679,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "じょうほう",
+   "jaConcept": "知りたいことについてのお知らせやデータ",
+   "examples": [
+    {
+     "en": "I need information about the zoo.",
+     "ja": "動物園についてのじょうほうがほしい。"
+    },
+    {
+     "en": "You can get information on the Internet.",
+     "ja": "インターネットでじょうほうを{得|え}られる。"
+    }
+   ],
+   "collocations": [
+    "for more information"
+   ],
+   "familyId": "f_information",
+   "confusables": [],
+   "imageKey": "w_information",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_ago",
+   "kind": "word",
+   "headword": "ago",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.677,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（今から）〜前に",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I came to this town two years ago.",
+     "ja": "2年前にこの町に来た。"
+    },
+    {
+     "en": "Aya left home ten minutes ago.",
+     "ja": "アヤは10分前に家を出た。"
+    }
+   ],
+   "collocations": [
+    "long ago"
+   ],
+   "familyId": "f_ago",
+   "confusables": [],
+   "imageKey": "w_ago",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_half",
+   "kind": "word",
+   "headword": "half",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.676,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "半分",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I ate half of the pizza.",
+     "ja": "ピザを半分食べた。"
+    },
+    {
+     "en": "Half of the students walk to school.",
+     "ja": "{生徒|せいと}の半分は歩いて学校に来る。"
+    }
+   ],
+   "collocations": [
+    "half of ~"
+   ],
+   "familyId": "f_half",
+   "confusables": [],
+   "imageKey": "w_half",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_mind",
+   "kind": "word",
+   "headword": "mind",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.676,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "気にする、いやだと思う",
+   "jaConcept": "「それはこまるな」と{感|かん}じること",
+   "examples": [
+    {
+     "en": "Do you mind if I open the window?",
+     "ja": "まどを開けてもいいですか？"
+    },
+    {
+     "en": "I don't mind the cold.",
+     "ja": "わたしは寒さは気にならない。"
+    }
+   ],
+   "collocations": [
+    "Never mind.",
+    "Would you mind ~ing?"
+   ],
+   "familyId": "f_mind",
+   "confusables": [],
+   "imageKey": "w_mind",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_often",
+   "kind": "word",
+   "headword": "often",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.676,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "よく、しばしば",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I often play in this park.",
+     "ja": "この公園でよく遊ぶ。"
+    },
+    {
+     "en": "How often do you wash your shoes?",
+     "ja": "どのくらいよくくつをあらうの？"
+    }
+   ],
+   "collocations": [
+    "how often"
+   ],
+   "familyId": "f_often",
+   "confusables": [
+    "w_sometimes"
+   ],
+   "imageKey": "w_often",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_become",
+   "kind": "word",
+   "headword": "become",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.675,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜になる",
+   "jaConcept": "前とちがうものにかわること",
+   "examples": [
+    {
+     "en": "I want to become a doctor.",
+     "ja": "医者になりたい。"
+    },
+    {
+     "en": "It became cold at night.",
+     "ja": "夜になると寒くなった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_become",
+   "confusables": [],
+   "imageKey": "w_become",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_pay",
+   "kind": "word",
+   "headword": "pay",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.675,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（お金を）はらう",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I paid 500 yen for this book.",
+     "ja": "この本に500円はらった。"
+    },
+    {
+     "en": "Can I pay by card?",
+     "ja": "カードではらえますか？"
+    }
+   ],
+   "collocations": [
+    "pay for ~"
+   ],
+   "familyId": "f_pay",
+   "confusables": [],
+   "imageKey": "w_pay",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_problem",
+   "kind": "word",
+   "headword": "problem",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.675,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "問題、こまったこと",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We have a problem. The door won't open.",
+     "ja": "問題が起きた。ドアが開かない。"
+    },
+    {
+     "en": "I solved a difficult math problem.",
+     "ja": "むずかしい算数の問題をといた。"
+    }
+   ],
+   "collocations": [
+    "No problem."
+   ],
+   "familyId": "f_problem",
+   "confusables": [],
+   "imageKey": "w_problem",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_true",
+   "kind": "word",
+   "headword": "true",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.675,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "本当の",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Is that story true?",
+     "ja": "その話は本当？"
+    },
+    {
+     "en": "My dream came true.",
+     "ja": "わたしのゆめが本当になった。"
+    }
+   ],
+   "collocations": [
+    "come true"
+   ],
+   "familyId": "f_true",
+   "confusables": [],
+   "imageKey": "w_true",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_almost",
+   "kind": "word",
+   "headword": "almost",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.674,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "ほとんど、もう少しで",
+   "jaConcept": "あとちょっとで全部になるようす",
+   "examples": [
+    {
+     "en": "My homework is almost finished.",
+     "ja": "{宿題|しゅくだい}はほとんどおわった。"
+    },
+    {
+     "en": "It is almost ten o'clock.",
+     "ja": "もうすぐ10時だ。"
+    }
+   ],
+   "collocations": [
+    "almost all"
+   ],
+   "familyId": "f_almost",
+   "confusables": [
+    "w_nearly"
+   ],
+   "imageKey": "w_almost",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_history",
+   "kind": "word",
+   "headword": "history",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.674,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{歴史|れきし}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I like Japanese history.",
+     "ja": "日本の{歴史|れきし}がすきだ。"
+    },
+    {
+     "en": "This town has a long history.",
+     "ja": "この町には長い{歴史|れきし}がある。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_history",
+   "confusables": [],
+   "imageKey": "w_history",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_large",
+   "kind": "word",
+   "headword": "large",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.674,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "大きい、広い",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "They live in a large house.",
+     "ja": "とても大きな家に住んでいる。"
+    },
+    {
+     "en": "A large number of people came to the park.",
+     "ja": "とても多くの人が公園に来た。"
+    }
+   ],
+   "collocations": [
+    "a large number of ~"
+   ],
+   "familyId": "f_large",
+   "confusables": [],
+   "imageKey": "w_large",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_several",
+   "kind": "word",
+   "headword": "several",
+   "pos": "determiner",
+   "band": "pre2",
+   "freqScore": 0.674,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "いくつかの",
+   "jaConcept": "二つより多いけれど、たくさんではない",
+   "examples": [
+    {
+     "en": "I have read this book several times.",
+     "ja": "この本を何回か読んだことがある。"
+    },
+    {
+     "en": "Several people were waiting for the bus.",
+     "ja": "何人かの人がバスを{待|ま}っていた。"
+    }
+   ],
+   "collocations": [
+    "several times"
+   ],
+   "familyId": "f_several",
+   "confusables": [
+    "w_few"
+   ],
+   "imageKey": "w_several",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_win",
+   "kind": "word",
+   "headword": "win",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.674,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{勝|か}つ、（{賞|しょう}を）とる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Our team won the game.",
+     "ja": "わたしたちのチームが{試合|しあい}に{勝|か}った。"
+    },
+    {
+     "en": "I want to win first prize.",
+     "ja": "一等{賞|しょう}をとりたい。"
+    }
+   ],
+   "collocations": [
+    "win a prize"
+   ],
+   "familyId": "f_win",
+   "confusables": [
+    "w_lose"
+   ],
+   "imageKey": "w_win",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wrong",
+   "kind": "word",
+   "headword": "wrong",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.674,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "まちがった",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "You have the wrong number.",
+     "ja": "番号をおまちがえですよ。"
+    },
+    {
+     "en": "My answer was wrong.",
+     "ja": "わたしの答えはまちがっていた。"
+    }
+   ],
+   "collocations": [
+    "What's wrong?"
+   ],
+   "familyId": "f_wrong",
+   "confusables": [],
+   "imageKey": "w_wrong",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_along",
+   "kind": "word",
+   "headword": "along",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.672,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "〜にそって",
+   "jaConcept": "道や川からはなれず、同じ向きに",
+   "examples": [
+    {
+     "en": "We walked along the river.",
+     "ja": "川にそって歩いた。"
+    },
+    {
+     "en": "There are trees along the road.",
+     "ja": "道にそって木がならんでいる。"
+    }
+   ],
+   "collocations": [
+    "walk along ~"
+   ],
+   "familyId": "f_along",
+   "confusables": [],
+   "imageKey": "w_along",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_anyone",
+   "kind": "word",
+   "headword": "anyone",
+   "pos": "pronoun",
+   "band": "g3",
+   "freqScore": 0.672,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "だれか、だれでも",
+   "jaConcept": "「だれでもいいから{一人|ひとり}」という意味",
+   "examples": [
+    {
+     "en": "Does anyone have a pen?",
+     "ja": "だれかペンを持っている？"
+    },
+    {
+     "en": "Anyone can join this game.",
+     "ja": "だれでもこのゲームに入れる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_anyone",
+   "confusables": [],
+   "imageKey": "w_anyone",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_else",
+   "kind": "word",
+   "headword": "else",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.672,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "ほかに",
+   "jaConcept": "今言ったもののほかに",
+   "examples": [
+    {
+     "en": "What else do you want?",
+     "ja": "ほかに何がほしい？"
+    },
+    {
+     "en": "Someone else took my umbrella.",
+     "ja": "だれかほかの人がわたしのかさを持っていった。"
+    }
+   ],
+   "collocations": [
+    "anything else"
+   ],
+   "familyId": "f_else",
+   "confusables": [],
+   "imageKey": "w_else",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_matter",
+   "kind": "word",
+   "headword": "matter",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.672,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "大切である、問題である",
+   "jaConcept": "「それは大事なことだ」という意味",
+   "examples": [
+    {
+     "en": "Your health matters to us.",
+     "ja": "きみのけんこうは、わたしたちに大切だ。"
+    },
+    {
+     "en": "It doesn't matter if you are late.",
+     "ja": "おくれても{大丈夫|だいじょうぶ}だよ。"
+    }
+   ],
+   "collocations": [
+    "What's the matter?"
+   ],
+   "familyId": "f_matter",
+   "confusables": [],
+   "imageKey": "w_matter",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_remember",
+   "kind": "word",
+   "headword": "remember",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.672,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "おぼえている、思い出す",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Do you remember my name?",
+     "ja": "わたしの名前をおぼえている？"
+    },
+    {
+     "en": "Remember to lock the door.",
+     "ja": "ドアのかぎをわすれずにかけてね。"
+    }
+   ],
+   "collocations": [
+    "remember to ~"
+   ],
+   "familyId": "f_remember",
+   "confusables": [
+    "w_forget"
+   ],
+   "imageKey": "w_remember",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_past",
+   "kind": "word",
+   "headword": "past",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.67,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{過去|かこ}の、これまでの",
+   "jaConcept": "もうすぎた時間の",
+   "examples": [
+    {
+     "en": "It has been hot for the past week.",
+     "ja": "この一週間、ずっと暑い。"
+    },
+    {
+     "en": "We learned about past events in our town.",
+     "ja": "町で{過去|かこ}にあったことを習った。"
+    }
+   ],
+   "collocations": [
+    "for the past ~"
+   ],
+   "familyId": "f_past",
+   "confusables": [],
+   "imageKey": "w_past",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_due",
+   "kind": "word",
+   "headword": "due",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.669,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "しめ切りの、{予定|よてい}の",
+   "jaConcept": "「この日までに」と決まっていること",
+   "examples": [
+    {
+     "en": "The homework is due on Friday.",
+     "ja": "{宿題|しゅくだい}は金曜日がしめ切りだ。"
+    },
+    {
+     "en": "My library books are due today.",
+     "ja": "図書館の本は{今日|きょう}が返す日だ。"
+    }
+   ],
+   "collocations": [
+    "be due to ~",
+    "due to ~"
+   ],
+   "familyId": "f_due",
+   "confusables": [],
+   "imageKey": "w_due",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_move",
+   "kind": "word",
+   "headword": "move",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.669,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "動く、引っこす",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The robot can move its arms.",
+     "ja": "そのロボットはうでを動かせる。"
+    },
+    {
+     "en": "We moved to Yokohama last year.",
+     "ja": "去年、{横浜|よこはま}に引っこした。"
+    }
+   ],
+   "collocations": [
+    "move to ~"
+   ],
+   "familyId": "f_movement",
+   "confusables": [],
+   "imageKey": "w_move",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_leave",
+   "kind": "word",
+   "headword": "leave",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.667,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "出発する、のこしていく",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The train leaves at eight.",
+     "ja": "電車は8時に出発する。"
+    },
+    {
+     "en": "I left my bag on the bus.",
+     "ja": "バスにかばんをわすれてきた。"
+    }
+   ],
+   "collocations": [
+    "leave for ~"
+   ],
+   "familyId": "f_leave",
+   "confusables": [
+    "w_arrive"
+   ],
+   "imageKey": "w_leave",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_either",
+   "kind": "word",
+   "headword": "either",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.666,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "〜もまた（…ない）",
+   "jaConcept": "「〜ない」という文で、「わたしも」と言うことば",
+   "examples": [
+    {
+     "en": "I don't like coffee, either.",
+     "ja": "わたしもコーヒーはすきではない。"
+    },
+    {
+     "en": "Ken can't swim, and I can't, either.",
+     "ja": "ケンは{泳|およ}げないし、わたしも{泳|およ}げない。"
+    }
+   ],
+   "collocations": [
+    "either ~ or ..."
+   ],
+   "familyId": "f_either",
+   "confusables": [
+    "w_also"
+   ],
+   "imageKey": "w_either",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_future",
+   "kind": "word",
+   "headword": "future",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.666,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{将来|しょうらい}、{未来|みらい}",
+   "jaConcept": "これから先の時間",
+   "examples": [
+    {
+     "en": "I want to be a pilot in the future.",
+     "ja": "{将来|しょうらい}、パイロットになりたい。"
+    },
+    {
+     "en": "Let's talk about the future of our town.",
+     "ja": "町の{未来|みらい}について話そう。"
+    }
+   ],
+   "collocations": [
+    "in the future"
+   ],
+   "familyId": "f_future",
+   "confusables": [
+    "w_past"
+   ],
+   "imageKey": "w_future",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_stay",
+   "kind": "word",
+   "headword": "stay",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.666,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "とまる、いる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We stayed at a hotel by the sea.",
+     "ja": "海の近くのホテルにとまった。"
+    },
+    {
+     "en": "Stay here until I come back.",
+     "ja": "わたしがもどるまでここにいて。"
+    }
+   ],
+   "collocations": [
+    "stay at ~",
+    "stay with ~"
+   ],
+   "familyId": "f_stay",
+   "confusables": [],
+   "imageKey": "w_stay",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_reason",
+   "kind": "word",
+   "headword": "reason",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.665,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{理由|りゆう}、わけ",
+   "jaConcept": "どうしてそうなったかということ",
+   "examples": [
+    {
+     "en": "Tell me the reason for your tears.",
+     "ja": "なみだのわけを教えて。"
+    },
+    {
+     "en": "There are two reasons for my answer.",
+     "ja": "わたしの答えには{理由|りゆう}が二つある。"
+    }
+   ],
+   "collocations": [
+    "the reason for ~"
+   ],
+   "familyId": "f_reason",
+   "confusables": [],
+   "imageKey": "w_reason",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_soon",
+   "kind": "word",
+   "headword": "soon",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.665,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "もうすぐ、すぐに",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Dinner will be ready soon.",
+     "ja": "もうすぐ夕食ができるよ。"
+    },
+    {
+     "en": "Get well soon.",
+     "ja": "早く元気になってね。"
+    }
+   ],
+   "collocations": [
+    "as soon as ~"
+   ],
+   "familyId": "f_soon",
+   "confusables": [],
+   "imageKey": "w_soon",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_turn",
+   "kind": "word",
+   "headword": "turn",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.665,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "まがる、回す",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Turn right at the bank.",
+     "ja": "銀行で右にまがってください。"
+    },
+    {
+     "en": "Turn the key slowly.",
+     "ja": "かぎをゆっくり回して。"
+    }
+   ],
+   "collocations": [
+    "turn on ~",
+    "turn off ~"
+   ],
+   "familyId": "f_turn",
+   "confusables": [],
+   "imageKey": "w_turn",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_whether",
+   "kind": "word",
+   "headword": "whether",
+   "pos": "conjunction",
+   "band": "pre2",
+   "freqScore": 0.665,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "〜かどうか",
+   "jaConcept": "「そうか、ちがうか」とまよっていることを言うことば",
+   "examples": [
+    {
+     "en": "I don't know whether Tom will come.",
+     "ja": "トムが来るかどうかわからない。"
+    },
+    {
+     "en": "Ask Aya whether she likes fish.",
+     "ja": "アヤに、魚がすきかどうか聞いて。"
+    }
+   ],
+   "collocations": [
+    "whether ~ or not"
+   ],
+   "familyId": "f_whether",
+   "confusables": [
+    "w_weather"
+   ],
+   "imageKey": "w_whether",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_among",
+   "kind": "word",
+   "headword": "among",
+   "pos": "preposition",
+   "band": "g3",
+   "freqScore": 0.664,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "（三つより多い物）の間に",
+   "jaConcept": "たくさんの人や物の中で",
+   "examples": [
+    {
+     "en": "This song is popular among children.",
+     "ja": "この歌は子どもたちの間で人気がある。"
+    },
+    {
+     "en": "I found my friend among the people.",
+     "ja": "人々の中に友だちを見つけた。"
+    }
+   ],
+   "collocations": [
+    "popular among ~"
+   ],
+   "familyId": "f_among",
+   "confusables": [
+    "w_between"
+   ],
+   "imageKey": "w_among",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_although",
+   "kind": "word",
+   "headword": "although",
+   "pos": "conjunction",
+   "band": "pre2",
+   "freqScore": 0.662,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "〜だけれども",
+   "jaConcept": "前の話から思うこととはちがう話をつなぐことば",
+   "examples": [
+    {
+     "en": "Although it was raining, we played outside.",
+     "ja": "雨だったけれど、外で遊んだ。"
+    },
+    {
+     "en": "Although Ken was tired, he finished his homework.",
+     "ja": "ケンはつかれていたけれど、{宿題|しゅくだい}をおわらせた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_although",
+   "confusables": [
+    "w_because"
+   ],
+   "imageKey": "w_although",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_behind",
+   "kind": "word",
+   "headword": "behind",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.661,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "後ろに、後ろから",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Someone is walking behind.",
+     "ja": "だれかが後ろを歩いている。"
+    },
+    {
+     "en": "The cat is hiding behind the door.",
+     "ja": "ねこがドアの後ろにかくれている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_behind",
+   "confusables": [
+    "w_front"
+   ],
+   "imageKey": "w_behind",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_front",
+   "kind": "word",
+   "headword": "front",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.66,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "前、正面",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Let's meet in front of the station.",
+     "ja": "駅の前で会おう。"
+    },
+    {
+     "en": "I sat at the front of the bus.",
+     "ja": "バスの前の方にすわった。"
+    }
+   ],
+   "collocations": [
+    "in front of ~"
+   ],
+   "familyId": "f_front",
+   "confusables": [
+    "w_behind"
+   ],
+   "imageKey": "w_front",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_bring",
+   "kind": "word",
+   "headword": "bring",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.659,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "持ってくる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Please bring your lunch tomorrow.",
+     "ja": "{明日|あした}、おべんとうを持ってきてください。"
+    },
+    {
+     "en": "Ken brought his dog to the park.",
+     "ja": "ケンは公園に犬をつれてきた。"
+    }
+   ],
+   "collocations": [
+    "bring ~ to ..."
+   ],
+   "familyId": "f_bring",
+   "confusables": [],
+   "imageKey": "w_bring",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_college",
+   "kind": "word",
+   "headword": "college",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.659,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "大学",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My sister goes to college.",
+     "ja": "姉は大学に通っている。"
+    },
+    {
+     "en": "Ken wants to study music in college.",
+     "ja": "ケンは大学で音楽を勉強したい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_college",
+   "confusables": [],
+   "imageKey": "w_college",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_example",
+   "kind": "word",
+   "headword": "example",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.659,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{例|れい}",
+   "jaConcept": "わかりやすくするために見せるもの",
+   "examples": [
+    {
+     "en": "The teacher gave us a good example.",
+     "ja": "先生がいい{例|れい}を出してくれた。"
+    },
+    {
+     "en": "I like sports, for example, tennis.",
+     "ja": "スポーツがすきだ。{例|たと}えばテニスだ。"
+    }
+   ],
+   "collocations": [
+    "for example"
+   ],
+   "familyId": "f_example",
+   "confusables": [],
+   "imageKey": "w_example",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_field",
+   "kind": "word",
+   "headword": "field",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.655,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "野原、畑",
+   "jaConcept": "広くて平らな土地",
+   "examples": [
+    {
+     "en": "Horses are running in the field.",
+     "ja": "馬が野原を走っている。"
+    },
+    {
+     "en": "The farmer works in the field.",
+     "ja": "農家の人が畑ではたらいている。"
+    }
+   ],
+   "collocations": [
+    "field trip"
+   ],
+   "familyId": "f_field",
+   "confusables": [],
+   "imageKey": "w_field",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_moment",
+   "kind": "word",
+   "headword": "moment",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.655,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "少しの間、{瞬間|しゅんかん}",
+   "jaConcept": "とても短い時間",
+   "examples": [
+    {
+     "en": "Wait a moment, please.",
+     "ja": "少しお{待|ま}ちください。"
+    },
+    {
+     "en": "At that moment, the phone rang.",
+     "ja": "その{瞬間|しゅんかん}、電話が鳴った。"
+    }
+   ],
+   "collocations": [
+    "for a moment"
+   ],
+   "familyId": "f_moment",
+   "confusables": [],
+   "imageKey": "w_moment",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hear",
+   "kind": "word",
+   "headword": "hear",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.654,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "聞こえる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I hear a bird outside.",
+     "ja": "外で鳥の声が聞こえる。"
+    },
+    {
+     "en": "Can you hear me?",
+     "ja": "わたしの声が聞こえる？"
+    }
+   ],
+   "collocations": [
+    "hear from ~",
+    "hear about ~"
+   ],
+   "familyId": "f_hear",
+   "confusables": [],
+   "imageKey": "w_hear",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_price",
+   "kind": "word",
+   "headword": "price",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.654,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ねだん",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The price of this bike is too high.",
+     "ja": "この自転車のねだんは高すぎる。"
+    },
+    {
+     "en": "The shop sells toys at low prices.",
+     "ja": "その店はおもちゃを安いねだんで売っている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_price",
+   "confusables": [
+    "w_prize"
+   ],
+   "imageKey": "w_price",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wife",
+   "kind": "word",
+   "headword": "wife",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.654,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{妻|つま}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Mr. Kato and his wife have two sons.",
+     "ja": "カトウさんと{妻|つま}には、むすこが{二人|ふたり}いる。"
+    },
+    {
+     "en": "My uncle met his wife in Canada.",
+     "ja": "おじは{妻|つま}とカナダで出会った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_wife",
+   "confusables": [
+    "w_husband"
+   ],
+   "imageKey": "w_wife",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_miss",
+   "kind": "word",
+   "headword": "miss",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.652,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "のがす、いなくてさびしい",
+   "jaConcept": "まに合わないこと。会えなくてさびしいこと",
+   "examples": [
+    {
+     "en": "I missed the last bus.",
+     "ja": "{最後|さいご}のバスに乗りおくれた。"
+    },
+    {
+     "en": "I will miss you, Emma.",
+     "ja": "エマ、会えなくなるとさびしいよ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_miss",
+   "confusables": [],
+   "imageKey": "w_miss",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_site",
+   "kind": "word",
+   "headword": "site",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.652,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "場所、サイト",
+   "jaConcept": "何かがある所。インターネットのページ",
+   "examples": [
+    {
+     "en": "This is a good site for camping.",
+     "ja": "ここはキャンプをするのにいい場所だ。"
+    },
+    {
+     "en": "I found this site on the Internet.",
+     "ja": "インターネットでこのサイトを見つけた。"
+    }
+   ],
+   "collocations": [
+    "web site"
+   ],
+   "familyId": "f_site",
+   "confusables": [],
+   "imageKey": "w_site",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_above",
+   "kind": "word",
+   "headword": "above",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.65,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "上に、上の方に",
+   "jaConcept": "ある物より高いところ",
+   "examples": [
+    {
+     "en": "Look at the stars above.",
+     "ja": "上の星を見て。"
+    },
+    {
+     "en": "The birds are flying in the sky above.",
+     "ja": "鳥が上の空をとんでいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_above",
+   "confusables": [],
+   "imageKey": "w_above",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_share",
+   "kind": "word",
+   "headword": "share",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.65,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "分け合う",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I shared my lunch with Tom.",
+     "ja": "トムとお昼ごはんを分け合った。"
+    },
+    {
+     "en": "Aya shares a room with her sister.",
+     "ja": "アヤは妹と同じ{部屋|へや}を使っている。"
+    }
+   ],
+   "collocations": [
+    "share ~ with ..."
+   ],
+   "familyId": "f_share",
+   "confusables": [
+    "w_shape"
+   ],
+   "imageKey": "w_share",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_happen",
+   "kind": "word",
+   "headword": "happen",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.649,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "起こる",
+   "jaConcept": "思っていなかったことなどが、おきること",
+   "examples": [
+    {
+     "en": "What happened to your bike?",
+     "ja": "自転車、どうしたの？"
+    },
+    {
+     "en": "A funny thing happened at school today.",
+     "ja": "{今日|きょう}、学校でおもしろいことがあった。"
+    }
+   ],
+   "collocations": [
+    "happen to ~"
+   ],
+   "familyId": "f_happen",
+   "confusables": [],
+   "imageKey": "w_happen",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hold",
+   "kind": "word",
+   "headword": "hold",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.649,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "持つ、（会などを）開く",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Please hold my hand.",
+     "ja": "手をにぎっていてね。"
+    },
+    {
+     "en": "They hold a festival every summer.",
+     "ja": "毎年、夏に祭りを開く。"
+    }
+   ],
+   "collocations": [
+    "hold on"
+   ],
+   "familyId": "f_hold",
+   "confusables": [],
+   "imageKey": "w_hold",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_break",
+   "kind": "word",
+   "headword": "break",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.647,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "こわす、わる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Don't break the window.",
+     "ja": "まどをわらないで。"
+    },
+    {
+     "en": "I broke my brother's toy.",
+     "ja": "弟のおもちゃをこわしてしまった。"
+    }
+   ],
+   "collocations": [
+    "take a break"
+   ],
+   "familyId": "f_break",
+   "confusables": [],
+   "imageKey": "w_break",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_result",
+   "kind": "word",
+   "headword": "result",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.647,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{結果|けっか}",
+   "jaConcept": "何かをして、さいごにどうなったかということ",
+   "examples": [
+    {
+     "en": "The result of the test was good.",
+     "ja": "テストの{結果|けっか}はよかった。"
+    },
+    {
+     "en": "Show me the results of the game.",
+     "ja": "{試合|しあい}の{結果|けっか}を見せて。"
+    }
+   ],
+   "collocations": [
+    "as a result"
+   ],
+   "familyId": "f_result",
+   "confusables": [],
+   "imageKey": "w_result",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wish",
+   "kind": "word",
+   "headword": "wish",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.647,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "ねがう、〜ならいいのにと思う",
+   "jaConcept": "本当になってほしいと、心の中で思うこと",
+   "examples": [
+    {
+     "en": "I wish I could fly.",
+     "ja": "空をとべたらいいのにな。"
+    },
+    {
+     "en": "We wish you a happy New Year.",
+     "ja": "よいお年をおむかえください。"
+    }
+   ],
+   "collocations": [
+    "make a wish"
+   ],
+   "familyId": "f_wish",
+   "confusables": [],
+   "imageKey": "w_wish",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_guess",
+   "kind": "word",
+   "headword": "guess",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.646,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{推測|すいそく}する、当てる",
+   "jaConcept": "はっきり知らないで、こうだろうと考えること",
+   "examples": [
+    {
+     "en": "Guess what is in my hand.",
+     "ja": "手の中に何があるか当ててみて。"
+    },
+    {
+     "en": "I guess Ken is at home.",
+     "ja": "ケンは家にいると思うよ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_guess",
+   "confusables": [],
+   "imageKey": "w_guess",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_alone",
+   "kind": "word",
+   "headword": "alone",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.645,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{一人|ひとり}で",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My grandfather lives alone.",
+     "ja": "{祖父|そふ}は{一人|ひとり}でくらしている。"
+    },
+    {
+     "en": "Can you go to the station alone?",
+     "ja": "{一人|ひとり}で駅まで行ける？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_alone",
+   "confusables": [],
+   "imageKey": "w_alone",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_role",
+   "kind": "word",
+   "headword": "role",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.645,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{役|やく}、{役割|やくわり}",
+   "jaConcept": "げきやグループの中で、その人が受け持つこと",
+   "examples": [
+    {
+     "en": "I played the role of a king.",
+     "ja": "わたしは王様の{役|やく}をした。"
+    },
+    {
+     "en": "Everyone has an important role in the team.",
+     "ja": "チームではみんなに大切な{役割|やくわり}がある。"
+    }
+   ],
+   "collocations": [
+    "play a role"
+   ],
+   "familyId": "f_role",
+   "confusables": [],
+   "imageKey": "w_role",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_ground",
+   "kind": "word",
+   "headword": "ground",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.644,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "地面",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The ground is wet after the rain.",
+     "ja": "雨の後で、地面がぬれている。"
+    },
+    {
+     "en": "Many leaves fell on the ground.",
+     "ja": "たくさんの葉が地面に落ちた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_ground",
+   "confusables": [],
+   "imageKey": "w_ground",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_usually",
+   "kind": "word",
+   "headword": "usually",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.644,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ふつうは、たいてい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I usually get up at six.",
+     "ja": "ふつうは6時に起きる。"
+    },
+    {
+     "en": "We usually have lunch at noon.",
+     "ja": "たいていお昼の12時に昼食をとる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_usual",
+   "confusables": [
+    "w_sometimes"
+   ],
+   "imageKey": "w_usually",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_save",
+   "kind": "word",
+   "headword": "save",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.642,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{救|すく}う、ためる",
+   "jaConcept": "あぶない所から助けること。お金などをとっておくこと",
+   "examples": [
+    {
+     "en": "The boy saved a cat from the river.",
+     "ja": "男の子が川からねこを{救|すく}った。"
+    },
+    {
+     "en": "I'm saving money to buy a bike.",
+     "ja": "自転車を買うためにお金をためている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_save",
+   "confusables": [
+    "w_safe"
+   ],
+   "imageKey": "w_save",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_character",
+   "kind": "word",
+   "headword": "character",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.639,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "登場人物、{性格|せいかく}",
+   "jaConcept": "話に出てくる人。また、その人らしさ",
+   "examples": [
+    {
+     "en": "This cat is a character in the story.",
+     "ja": "このねこは、その話の登場人物だ。"
+    },
+    {
+     "en": "My favorite character is the brave girl.",
+     "ja": "いちばんすきな登場人物は、{勇気|ゆうき}のある女の子だ。"
+    }
+   ],
+   "collocations": [
+    "main character"
+   ],
+   "familyId": "f_character",
+   "confusables": [],
+   "imageKey": "w_character",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hate",
+   "kind": "word",
+   "headword": "hate",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.639,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "大きらいだ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My brother hates carrots.",
+     "ja": "弟はにんじんが大きらいだ。"
+    },
+    {
+     "en": "I hate getting up early.",
+     "ja": "早く起きるのは大きらいだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_hate",
+   "confusables": [],
+   "imageKey": "w_hate",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_language",
+   "kind": "word",
+   "headword": "language",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.637,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "ことば、{言語|げんご}",
+   "jaConcept": "{英語|えいご}や日本語など、人が話すことば",
+   "examples": [
+    {
+     "en": "My aunt can speak three languages.",
+     "ja": "おばは三つの{言語|げんご}を話せる。"
+    },
+    {
+     "en": "English is an important language.",
+     "ja": "{英語|えいご}は大切なことばだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_language",
+   "confusables": [],
+   "imageKey": "w_language",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_add",
+   "kind": "word",
+   "headword": "add",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.636,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "くわえる、足す",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Add some sugar to the milk.",
+     "ja": "牛にゅうに、さとうを少しくわえて。"
+    },
+    {
+     "en": "Please add my name to the list.",
+     "ja": "リストにわたしの名前を足してください。"
+    }
+   ],
+   "collocations": [
+    "add ~ to ..."
+   ],
+   "familyId": "f_add",
+   "confusables": [],
+   "imageKey": "w_add",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_article",
+   "kind": "word",
+   "headword": "article",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.636,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "記事",
+   "jaConcept": "新聞やざっしにのっている一つの文章",
+   "examples": [
+    {
+     "en": "I read an article about pandas.",
+     "ja": "パンダの記事を読んだ。"
+    },
+    {
+     "en": "There is a long article in the newspaper.",
+     "ja": "新聞に長い記事がのっている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_article",
+   "confusables": [],
+   "imageKey": "w_article",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_poor",
+   "kind": "word",
+   "headword": "poor",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.636,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "まずしい、かわいそうな",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The story is about a poor farmer.",
+     "ja": "それは、まずしい農家の人の話だ。"
+    },
+    {
+     "en": "The poor dog was wet and cold.",
+     "ja": "かわいそうな犬は、ぬれて寒そうだった。"
+    }
+   ],
+   "collocations": [
+    "be poor at ~"
+   ],
+   "familyId": "f_poor",
+   "confusables": [
+    "w_wealthy"
+   ],
+   "imageKey": "w_poor",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_technology",
+   "kind": "word",
+   "headword": "technology",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.636,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{技術|ぎじゅつ}、科学{技術|ぎじゅつ}",
+   "jaConcept": "科学を使って、{便利|べんり}な物を作る力",
+   "examples": [
+    {
+     "en": "New technology makes our lives easier.",
+     "ja": "新しい{技術|ぎじゅつ}は生活を楽にする。"
+    },
+    {
+     "en": "This car uses the newest technology.",
+     "ja": "この車はいちばん新しい{技術|ぎじゅつ}を使っている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_technology",
+   "confusables": [],
+   "imageKey": "w_technology",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_foreign",
+   "kind": "word",
+   "headword": "foreign",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.635,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "外国の",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I want to visit foreign countries.",
+     "ja": "外国に行きたい。"
+    },
+    {
+     "en": "Tom can speak two foreign languages.",
+     "ja": "トムは二つの外国語を話せる。"
+    }
+   ],
+   "collocations": [
+    "foreign country"
+   ],
+   "familyId": "f_foreign",
+   "confusables": [],
+   "imageKey": "w_foreign",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_pick",
+   "kind": "word",
+   "headword": "pick",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.635,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "つむ、えらぶ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We picked strawberries at the farm.",
+     "ja": "農園でイチゴをつんだ。"
+    },
+    {
+     "en": "Pick a card and don't show me.",
+     "ja": "カードを1まいえらんで、わたしに見せないで。"
+    }
+   ],
+   "collocations": [
+    "pick up ~"
+   ],
+   "familyId": "f_pick",
+   "confusables": [
+    "w_choose"
+   ],
+   "imageKey": "w_pick",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_sign",
+   "kind": "word",
+   "headword": "sign",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.635,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{看板|かんばん}、しるし",
+   "jaConcept": "何かを知らせるために立ててある物",
+   "examples": [
+    {
+     "en": "The sign says you can't swim here.",
+     "ja": "{看板|かんばん}に、ここで{泳|およ}いではいけないと書いてある。"
+    },
+    {
+     "en": "Dark clouds are a sign of rain.",
+     "ja": "黒い雲は雨がふるしるしだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_sign",
+   "confusables": [],
+   "imageKey": "w_sign",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_daughter",
+   "kind": "word",
+   "headword": "daughter",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.634,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "むすめ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "They have a son and a daughter.",
+     "ja": "その家には、むすことむすめがいる。"
+    },
+    {
+     "en": "Mr. Kato's daughter plays the piano.",
+     "ja": "カトウさんのむすめはピアノをひく。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_daughter",
+   "confusables": [],
+   "imageKey": "w_daughter",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_difficult",
+   "kind": "word",
+   "headword": "difficult",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.634,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "むずかしい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This question is difficult.",
+     "ja": "この問題はむずかしい。"
+    },
+    {
+     "en": "It is difficult to get up early.",
+     "ja": "早く起きるのはむずかしい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_difficult",
+   "confusables": [],
+   "imageKey": "w_difficult",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_forget",
+   "kind": "word",
+   "headword": "forget",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.632,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "わすれる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Don't forget your umbrella.",
+     "ja": "かさをわすれないで。"
+    },
+    {
+     "en": "I forgot to do my homework.",
+     "ja": "{宿題|しゅくだい}をするのをわすれた。"
+    }
+   ],
+   "collocations": [
+    "forget to ~"
+   ],
+   "familyId": "f_forget",
+   "confusables": [
+    "w_remember"
+   ],
+   "imageKey": "w_forget",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_practice",
+   "kind": "word",
+   "headword": "practice",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.632,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "練習する",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I practice the piano every day.",
+     "ja": "毎日ピアノを練習する。"
+    },
+    {
+     "en": "We practiced hard for the game.",
+     "ja": "{試合|しあい}のために、いっしょうけんめい練習した。"
+    }
+   ],
+   "collocations": [
+    "practice ~ing"
+   ],
+   "familyId": "f_practice",
+   "confusables": [],
+   "imageKey": "w_practice",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_build",
+   "kind": "word",
+   "headword": "build",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.63,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{建|た}てる、作る",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "They are building a new house.",
+     "ja": "新しい家を{建|た}てている。"
+    },
+    {
+     "en": "We built a big castle in the sand.",
+     "ja": "すなで大きなお{城|しろ}を作った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_build",
+   "confusables": [
+    "w_break"
+   ],
+   "imageKey": "w_build",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_straight",
+   "kind": "word",
+   "headword": "straight",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.63,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "まっすぐに",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Go straight and turn left.",
+     "ja": "まっすぐ行って、左にまがってください。"
+    },
+    {
+     "en": "Aya went straight home after school.",
+     "ja": "アヤは{放課後|ほうかご}、まっすぐ家に帰った。"
+    }
+   ],
+   "collocations": [
+    "go straight"
+   ],
+   "familyId": "f_straight",
+   "confusables": [],
+   "imageKey": "w_straight",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_officer",
+   "kind": "word",
+   "headword": "officer",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.629,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{役人|やくにん}、{警官|けいかん}",
+   "jaConcept": "国や町のために{働|はたら}く、{責任|せきにん}のある人",
+   "examples": [
+    {
+     "en": "I asked a police officer the way.",
+     "ja": "{警官|けいかん}に道を聞いた。"
+    },
+    {
+     "en": "The officer helped the lost child.",
+     "ja": "{警官|けいかん}がまい子を助けた。"
+    }
+   ],
+   "collocations": [
+    "police officer"
+   ],
+   "familyId": "f_officer",
+   "confusables": [],
+   "imageKey": "w_officer",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_husband",
+   "kind": "word",
+   "headword": "husband",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.625,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{夫|おっと}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My aunt and her husband have a cat.",
+     "ja": "おばと{夫|おっと}はねこをかっている。"
+    },
+    {
+     "en": "Ms. Kato's husband is a teacher.",
+     "ja": "カトウさんの{夫|おっと}は先生だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_husband",
+   "confusables": [
+    "w_wife"
+   ],
+   "imageKey": "w_husband",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_join",
+   "kind": "word",
+   "headword": "join",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.625,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "くわわる、{参加|さんか}する",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I joined the tennis club.",
+     "ja": "テニス部に入った。"
+    },
+    {
+     "en": "Will you join us for lunch?",
+     "ja": "いっしょにお昼を食べない？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_join",
+   "confusables": [],
+   "imageKey": "w_join",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_quickly",
+   "kind": "word",
+   "headword": "quickly",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.625,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "すばやく、急いで",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Ken ate his breakfast quickly.",
+     "ja": "ケンは朝食を急いで食べた。"
+    },
+    {
+     "en": "Please come here quickly!",
+     "ja": "急いでここに来て！"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_quick",
+   "confusables": [
+    "w_quite"
+   ],
+   "imageKey": "w_quickly",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_section",
+   "kind": "word",
+   "headword": "section",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.625,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "部分、売り場",
+   "jaConcept": "大きな物を分けた一つ分",
+   "examples": [
+    {
+     "en": "The toy section is on the second floor.",
+     "ja": "おもちゃ売り場は2階にある。"
+    },
+    {
+     "en": "Read the first section of this book.",
+     "ja": "この本のはじめの部分を読みなさい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_section",
+   "confusables": [],
+   "imageKey": "w_section",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_drop",
+   "kind": "word",
+   "headword": "drop",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.624,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "落とす、落ちる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Don't drop the eggs!",
+     "ja": "たまごを落とさないで！"
+    },
+    {
+     "en": "I dropped my wallet on the bus.",
+     "ja": "バスでさいふを落とした。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_drop",
+   "confusables": [],
+   "imageKey": "w_drop",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_sale",
+   "kind": "word",
+   "headword": "sale",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.624,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{販売|はんばい}、{特売|とくばい}",
+   "jaConcept": "物を売ること。また、安く売ること",
+   "examples": [
+    {
+     "en": "These shoes were on sale.",
+     "ja": "このくつは安売りしていた。"
+    },
+    {
+     "en": "This house is for sale.",
+     "ja": "この家は売りに出ている。"
+    }
+   ],
+   "collocations": [
+    "for sale",
+    "on sale"
+   ],
+   "familyId": "f_sell",
+   "confusables": [],
+   "imageKey": "w_sale",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_sell",
+   "kind": "word",
+   "headword": "sell",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.623,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "売る",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "That shop sells fresh fish.",
+     "ja": "あの店は{新鮮|しんせん}な魚を売っている。"
+    },
+    {
+     "en": "My uncle sold his old car.",
+     "ja": "おじは古い車を売った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_sell",
+   "confusables": [],
+   "imageKey": "w_sell",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_agree",
+   "kind": "word",
+   "headword": "agree",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.621,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{賛成|さんせい}する",
+   "jaConcept": "「わたしも同じ考えだ」と思うこと",
+   "examples": [
+    {
+     "en": "I agree with you.",
+     "ja": "きみに{賛成|さんせい}だ。"
+    },
+    {
+     "en": "Tom agreed with my plan.",
+     "ja": "トムはわたしの計画に{賛成|さんせい}した。"
+    }
+   ],
+   "collocations": [
+    "agree with ~"
+   ],
+   "familyId": "f_agree",
+   "confusables": [
+    "w_refuse"
+   ],
+   "imageKey": "w_agree",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_spend",
+   "kind": "word",
+   "headword": "spend",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.621,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（お金や時間を）使う、すごす",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I spent 1,000 yen on a present.",
+     "ja": "プレゼントに1,000円使った。"
+    },
+    {
+     "en": "We spent the weekend at the beach.",
+     "ja": "{週末|しゅうまつ}をはまべですごした。"
+    }
+   ],
+   "collocations": [
+    "spend ~ on ..."
+   ],
+   "familyId": "f_spend",
+   "confusables": [],
+   "imageKey": "w_spend",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_heavy",
+   "kind": "word",
+   "headword": "heavy",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.62,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "重い",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This bag is too heavy.",
+     "ja": "このかばんは重すぎる。"
+    },
+    {
+     "en": "The desk is heavy, so please help me.",
+     "ja": "つくえが重いので、手つだってください。"
+    }
+   ],
+   "collocations": [
+    "heavy rain"
+   ],
+   "familyId": "f_heavy",
+   "confusables": [],
+   "imageKey": "w_heavy",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_subject",
+   "kind": "word",
+   "headword": "subject",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.62,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "教科",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My favorite subject is science.",
+     "ja": "いちばんすきな教科は理科だ。"
+    },
+    {
+     "en": "We study five subjects today.",
+     "ja": "{今日|きょう}は五つの教科を勉強する。"
+    }
+   ],
+   "collocations": [
+    "favorite subject"
+   ],
+   "familyId": "f_subject",
+   "confusables": [],
+   "imageKey": "w_subject",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_interested",
+   "kind": "word",
+   "headword": "interested",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.619,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{興味|きょうみ}がある",
+   "jaConcept": "もっと知りたいと思うようす",
+   "examples": [
+    {
+     "en": "I am interested in space.",
+     "ja": "わたしは{宇宙|うちゅう}に{興味|きょうみ}がある。"
+    },
+    {
+     "en": "Emma is interested in Japanese food.",
+     "ja": "エマは日本の食べ物に{興味|きょうみ}がある。"
+    }
+   ],
+   "collocations": [
+    "be interested in ~"
+   ],
+   "familyId": "f_interest",
+   "confusables": [],
+   "imageKey": "w_interested",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_nobody",
+   "kind": "word",
+   "headword": "nobody",
+   "pos": "pronoun",
+   "band": "g3",
+   "freqScore": 0.619,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "だれも〜ない",
+   "jaConcept": "{一人|ひとり}もいないこと",
+   "examples": [
+    {
+     "en": "Nobody was in the classroom.",
+     "ja": "教室にはだれもいなかった。"
+    },
+    {
+     "en": "Nobody knows the answer.",
+     "ja": "だれも答えを知らない。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_nobody",
+   "confusables": [],
+   "imageKey": "w_nobody",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_anymore",
+   "kind": "word",
+   "headword": "anymore",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.618,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "もう（〜ない）",
+   "jaConcept": "前はそうだったけれど、今はちがう",
+   "examples": [
+    {
+     "en": "I don't use this bag anymore.",
+     "ja": "このかばんはもう使わない。"
+    },
+    {
+     "en": "Tom doesn't live here anymore.",
+     "ja": "トムはもうここに住んでいない。"
+    }
+   ],
+   "collocations": [
+    "not ~ anymore"
+   ],
+   "familyId": "f_anymore",
+   "confusables": [],
+   "imageKey": "w_anymore",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_floor",
+   "kind": "word",
+   "headword": "floor",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.618,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ゆか、階",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My cat is sleeping on the floor.",
+     "ja": "ねこがゆかでねている。"
+    },
+    {
+     "en": "The toy shop is on the third floor.",
+     "ja": "おもちゃ屋は3階にある。"
+    }
+   ],
+   "collocations": [
+    "on the first floor"
+   ],
+   "familyId": "f_floor",
+   "confusables": [],
+   "imageKey": "w_floor",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hurt",
+   "kind": "word",
+   "headword": "hurt",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.618,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "いたむ、きずつける",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My leg hurts.",
+     "ja": "足がいたい。"
+    },
+    {
+     "en": "I hurt my finger while playing basketball.",
+     "ja": "バスケットボールをしていて、指をけがした。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_hurt",
+   "confusables": [
+    "w_injure"
+   ],
+   "imageKey": "w_hurt",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wear",
+   "kind": "word",
+   "headword": "wear",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.615,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "着ている、身につけている",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Ken is wearing a red cap.",
+     "ja": "ケンは赤いぼうしをかぶっている。"
+    },
+    {
+     "en": "We wear uniforms at school.",
+     "ja": "学校では{制服|せいふく}を着る。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_wear",
+   "confusables": [],
+   "imageKey": "w_wear",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_address",
+   "kind": "word",
+   "headword": "address",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.614,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "住所",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I wrote my address on the card.",
+     "ja": "カードに住所を書いた。"
+    },
+    {
+     "en": "What is your new address?",
+     "ja": "きみの新しい住所はどこ？"
+    }
+   ],
+   "collocations": [
+    "e-mail address"
+   ],
+   "familyId": "f_address",
+   "confusables": [],
+   "imageKey": "w_address",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_anyway",
+   "kind": "word",
+   "headword": "anyway",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.614,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "とにかく",
+   "jaConcept": "「それはそれとして」と話を進めることば",
+   "examples": [
+    {
+     "en": "It was raining, but we went out anyway.",
+     "ja": "雨だったけれど、とにかく出かけた。"
+    },
+    {
+     "en": "Anyway, let's start the game.",
+     "ja": "とにかく、ゲームを始めよう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_anyway",
+   "confusables": [],
+   "imageKey": "w_anyway",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_choose",
+   "kind": "word",
+   "headword": "choose",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.614,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "えらぶ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "You can choose one cake.",
+     "ja": "ケーキを一つえらんでいいよ。"
+    },
+    {
+     "en": "I chose the blue shirt.",
+     "ja": "青いシャツをえらんだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_choose",
+   "confusables": [
+    "w_pick"
+   ],
+   "imageKey": "w_choose",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_glad",
+   "kind": "word",
+   "headword": "glad",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.613,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "うれしい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I'm glad to see you.",
+     "ja": "会えてうれしいよ。"
+    },
+    {
+     "en": "We are glad that you can come.",
+     "ja": "きみが来られてうれしい。"
+    }
+   ],
+   "collocations": [
+    "be glad to ~"
+   ],
+   "familyId": "f_glad",
+   "confusables": [],
+   "imageKey": "w_glad",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_grow",
+   "kind": "word",
+   "headword": "grow",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.613,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "育つ、育てる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Tomatoes grow well in summer.",
+     "ja": "トマトは夏によく育つ。"
+    },
+    {
+     "en": "My aunt grows roses in her garden.",
+     "ja": "おばは庭でバラを育てている。"
+    }
+   ],
+   "collocations": [
+    "grow up"
+   ],
+   "familyId": "f_grow",
+   "confusables": [],
+   "imageKey": "w_grow",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_machine",
+   "kind": "word",
+   "headword": "machine",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.613,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{機械|きかい}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This machine makes ice.",
+     "ja": "この{機械|きかい}は{氷|こおり}を作る。"
+    },
+    {
+     "en": "How do you use this washing machine?",
+     "ja": "このせんたく{機|き}はどう使うの？"
+    }
+   ],
+   "collocations": [
+    "washing machine"
+   ],
+   "familyId": "f_machine",
+   "confusables": [],
+   "imageKey": "w_machine",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_trip",
+   "kind": "word",
+   "headword": "trip",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.613,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "旅行",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We went on a trip to Okinawa.",
+     "ja": "{沖縄|おきなわ}へ旅行に行った。"
+    },
+    {
+     "en": "How was your school trip?",
+     "ja": "学校の旅行はどうだった？"
+    }
+   ],
+   "collocations": [
+    "go on a trip",
+    "school trip"
+   ],
+   "familyId": "f_trip",
+   "confusables": [],
+   "imageKey": "w_trip",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_carry",
+   "kind": "word",
+   "headword": "carry",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.611,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{運|はこ}ぶ、持ち歩く",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I carried a heavy box upstairs.",
+     "ja": "重い{箱|はこ}を上の階へ{運|はこ}んだ。"
+    },
+    {
+     "en": "Can you carry this bag for me?",
+     "ja": "このかばんを{運|はこ}んでくれる？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_carry",
+   "confusables": [],
+   "imageKey": "w_carry",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_weather",
+   "kind": "word",
+   "headword": "weather",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.609,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "天気",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The weather is nice today.",
+     "ja": "{今日|きょう}は天気がいい。"
+    },
+    {
+     "en": "How is the weather in London?",
+     "ja": "ロンドンの天気はどう？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_weather",
+   "confusables": [
+    "w_whether"
+   ],
+   "imageKey": "w_weather",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_activity",
+   "kind": "word",
+   "headword": "activity",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.608,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "活動",
+   "jaConcept": "みんなでしたり、楽しんだりすること",
+   "examples": [
+    {
+     "en": "We enjoyed outdoor activities at camp.",
+     "ja": "キャンプで外の活動を楽しんだ。"
+    },
+    {
+     "en": "What is your favorite club activity?",
+     "ja": "いちばんすきなクラブ活動は何？"
+    }
+   ],
+   "collocations": [
+    "club activity"
+   ],
+   "familyId": "f_act",
+   "confusables": [],
+   "imageKey": "w_activity",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wonderful",
+   "kind": "word",
+   "headword": "wonderful",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.606,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "すばらしい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We had a wonderful time at the party.",
+     "ja": "パーティーですばらしい時間をすごした。"
+    },
+    {
+     "en": "What a wonderful idea!",
+     "ja": "なんてすばらしい考えだろう！"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_wonderful",
+   "confusables": [],
+   "imageKey": "w_wonderful",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_airport",
+   "kind": "word",
+   "headword": "airport",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.605,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "空港",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We took a bus to the airport.",
+     "ja": "バスに乗って空港へ行った。"
+    },
+    {
+     "en": "There are many shops in the airport.",
+     "ja": "空港にはたくさんの店がある。"
+    }
+   ],
+   "collocations": [
+    "at the airport"
+   ],
+   "familyId": "f_airport",
+   "confusables": [
+    "w_flight"
+   ],
+   "imageKey": "w_airport",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_begin",
+   "kind": "word",
+   "headword": "begin",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.605,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "始まる、始める",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The class begins at nine.",
+     "ja": "{授業|じゅぎょう}は9時に始まる。"
+    },
+    {
+     "en": "It began to rain.",
+     "ja": "雨がふり始めた。"
+    }
+   ],
+   "collocations": [
+    "begin to ~"
+   ],
+   "familyId": "f_begin",
+   "confusables": [],
+   "imageKey": "w_begin",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_famous",
+   "kind": "word",
+   "headword": "famous",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.605,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "有名な",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This town is famous for its hot springs.",
+     "ja": "この町は{温泉|おんせん}で有名だ。"
+    },
+    {
+     "en": "I met a famous singer.",
+     "ja": "有名な歌手に会った。"
+    }
+   ],
+   "collocations": [
+    "be famous for ~"
+   ],
+   "familyId": "f_famous",
+   "confusables": [],
+   "imageKey": "w_famous",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_worry",
+   "kind": "word",
+   "headword": "worry",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.605,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{心配|しんぱい}する",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Don't worry. Everything will be OK.",
+     "ja": "{心配|しんぱい}しないで。全部うまくいくよ。"
+    },
+    {
+     "en": "My mother worries about my health.",
+     "ja": "母はわたしのけんこうを{心配|しんぱい}している。"
+    }
+   ],
+   "collocations": [
+    "worry about ~"
+   ],
+   "familyId": "f_worried",
+   "confusables": [],
+   "imageKey": "w_worry",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_owner",
+   "kind": "word",
+   "headword": "owner",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.604,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "持ち主",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The owner of this dog is my friend.",
+     "ja": "この犬のかい主はわたしの友だちだ。"
+    },
+    {
+     "en": "The owner of the shop is very kind.",
+     "ja": "その店の{主人|しゅじん}はとてもやさしい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_own",
+   "confusables": [],
+   "imageKey": "w_owner",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_throw",
+   "kind": "word",
+   "headword": "throw",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.604,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{投|な}げる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Throw the ball to me!",
+     "ja": "ボールをこっちに{投|な}げて！"
+    },
+    {
+     "en": "Don't throw your trash on the street.",
+     "ja": "道にごみをすてないで。"
+    }
+   ],
+   "collocations": [
+    "throw away ~"
+   ],
+   "familyId": "f_throw",
+   "confusables": [],
+   "imageKey": "w_throw",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_faith",
+   "kind": "word",
+   "headword": "faith",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.603,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "{信頼|しんらい}、{信仰|しんこう}",
+   "jaConcept": "うたがわずに、強く{信|しん}じる気持ち",
+   "examples": [
+    {
+     "en": "I have faith in my team.",
+     "ja": "わたしは自分のチームを{信|しん}じている。"
+    },
+    {
+     "en": "Don't lose faith in yourself.",
+     "ja": "自分を{信|しん}じる気持ちをなくさないで。"
+    }
+   ],
+   "collocations": [
+    "have faith in ~"
+   ],
+   "familyId": "f_faith",
+   "confusables": [],
+   "imageKey": "w_faith",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_seat",
+   "kind": "word",
+   "headword": "seat",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.603,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{席|せき}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Please take a seat.",
+     "ja": "{席|せき}におすわりください。"
+    },
+    {
+     "en": "I couldn't find a seat on the train.",
+     "ja": "電車で{席|せき}が見つからなかった。"
+    }
+   ],
+   "collocations": [
+    "have a seat"
+   ],
+   "familyId": "f_seat",
+   "confusables": [],
+   "imageKey": "w_seat",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_draw",
+   "kind": "word",
+   "headword": "draw",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.601,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（絵を）かく",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I like to draw animals.",
+     "ja": "動物の絵をかくのがすきだ。"
+    },
+    {
+     "en": "Aya drew a map to her house.",
+     "ja": "アヤは家までの地図をかいた。"
+    }
+   ],
+   "collocations": [
+    "draw a picture"
+   ],
+   "familyId": "f_draw",
+   "confusables": [],
+   "imageKey": "w_draw",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_grade",
+   "kind": "word",
+   "headword": "grade",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.6,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "学年、{成績|せいせき}",
+   "jaConcept": "学校で何年目かや、勉強のでき具合",
+   "examples": [
+    {
+     "en": "I'm in the sixth grade.",
+     "ja": "わたしは6年生だ。"
+    },
+    {
+     "en": "Emma got a good grade in science.",
+     "ja": "エマは理科でいい{成績|せいせき}をとった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_grade",
+   "confusables": [],
+   "imageKey": "w_grade",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_healthy",
+   "kind": "word",
+   "headword": "healthy",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.6,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "けんこうな、体にいい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Vegetables are healthy food.",
+     "ja": "野さいは体にいい食べ物だ。"
+    },
+    {
+     "en": "My grandmother is 80 and very healthy.",
+     "ja": "{祖母|そぼ}は80才で、とてもけんこうだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_healthy",
+   "confusables": [
+    "w_wealthy"
+   ],
+   "imageKey": "w_healthy",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_impossible",
+   "kind": "word",
+   "headword": "impossible",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.598,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{不可能|ふかのう}な",
+   "jaConcept": "どうやってもできないこと",
+   "examples": [
+    {
+     "en": "It is impossible to live without water.",
+     "ja": "水なしで生きるのは{不可能|ふかのう}だ。"
+    },
+    {
+     "en": "Nothing is impossible for this team.",
+     "ja": "このチームにできないことはない。"
+    }
+   ],
+   "collocations": [
+    "it is impossible to ~"
+   ],
+   "familyId": "f_possible",
+   "confusables": [],
+   "imageKey": "w_impossible",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_stick",
+   "kind": "word",
+   "headword": "stick",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.595,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "くっつく、はる",
+   "jaConcept": "はなれないようにぴったりつくこと",
+   "examples": [
+    {
+     "en": "I stuck a star on my notebook.",
+     "ja": "ノートに星のシールをはった。"
+    },
+    {
+     "en": "The rice sticks to my fingers.",
+     "ja": "ごはんがゆびにくっつく。"
+    }
+   ],
+   "collocations": [
+    "stick to ~"
+   ],
+   "familyId": "f_stick",
+   "confusables": [],
+   "imageKey": "w_stick",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wake",
+   "kind": "word",
+   "headword": "wake",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.595,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "目がさめる、起こす",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I wake up at seven every morning.",
+     "ja": "毎朝7時に目がさめる。"
+    },
+    {
+     "en": "Please wake me up early tomorrow.",
+     "ja": "{明日|あした}、早く起こしてください。"
+    }
+   ],
+   "collocations": [
+    "wake up"
+   ],
+   "familyId": "f_wake",
+   "confusables": [],
+   "imageKey": "w_wake",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_surprise",
+   "kind": "word",
+   "headword": "surprise",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.594,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "おどろかせる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Let's surprise Mom with a cake.",
+     "ja": "ケーキでお{母|かあ}さんをおどろかせよう。"
+    },
+    {
+     "en": "The loud sound surprised the baby.",
+     "ja": "大きな音が赤ちゃんをおどろかせた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_surprised",
+   "confusables": [],
+   "imageKey": "w_surprise",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_excited",
+   "kind": "word",
+   "headword": "excited",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.593,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "わくわくした",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I am excited about the trip.",
+     "ja": "旅行にわくわくしている。"
+    },
+    {
+     "en": "The children were excited to see the elephant.",
+     "ja": "子どもたちはゾウを見て、わくわくした。"
+    }
+   ],
+   "collocations": [
+    "be excited about ~"
+   ],
+   "familyId": "f_excite",
+   "confusables": [
+    "w_nervous"
+   ],
+   "imageKey": "w_excited",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_magazine",
+   "kind": "word",
+   "headword": "magazine",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.593,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ざっし",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I read a soccer magazine on the train.",
+     "ja": "電車でサッカーのざっしを読んだ。"
+    },
+    {
+     "en": "This magazine has many beautiful pictures.",
+     "ja": "このざっしにはきれいな写真がたくさんのっている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_magazine",
+   "confusables": [],
+   "imageKey": "w_magazine",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_somewhere",
+   "kind": "word",
+   "headword": "somewhere",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.593,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "どこかに",
+   "jaConcept": "どこかはわからないけれど、ある場所に",
+   "examples": [
+    {
+     "en": "I left my hat somewhere in the park.",
+     "ja": "公園のどこかにぼうしをおきわすれた。"
+    },
+    {
+     "en": "Let's go somewhere warm this winter.",
+     "ja": "この冬は、どこかあたたかい所へ行こう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_somewhere",
+   "confusables": [],
+   "imageKey": "w_somewhere",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_medicine",
+   "kind": "word",
+   "headword": "medicine",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.591,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "薬",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Take this medicine after dinner.",
+     "ja": "夕食の後にこの薬を飲みなさい。"
+    },
+    {
+     "en": "This medicine will help your cold.",
+     "ja": "この薬はかぜにきくよ。"
+    }
+   ],
+   "collocations": [
+    "take medicine"
+   ],
+   "familyId": "f_medicine",
+   "confusables": [],
+   "imageKey": "w_medicine",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_clothes",
+   "kind": "word",
+   "headword": "clothes",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.59,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{服|ふく}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I bought new clothes for the trip.",
+     "ja": "旅行のために新しい{服|ふく}を買った。"
+    },
+    {
+     "en": "Please wash these clothes.",
+     "ja": "この{服|ふく}をあらってください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_cloth",
+   "confusables": [],
+   "imageKey": "w_clothes",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_pair",
+   "kind": "word",
+   "headword": "pair",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.59,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "一組、二つで一つ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I bought a pair of shoes.",
+     "ja": "くつを一足買った。"
+    },
+    {
+     "en": "Work in pairs, please.",
+     "ja": "{二人|ふたり}一組でやってください。"
+    }
+   ],
+   "collocations": [
+    "a pair of ~"
+   ],
+   "familyId": "f_pair",
+   "confusables": [],
+   "imageKey": "w_pair",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_plenty",
+   "kind": "word",
+   "headword": "plenty",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.59,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "たくさん、{十分|じゅうぶん}",
+   "jaConcept": "足りなくならないほど多いこと",
+   "examples": [
+    {
+     "en": "We have plenty of food for the party.",
+     "ja": "パーティーの食べ物はたくさんある。"
+    },
+    {
+     "en": "Don't hurry. We have plenty of time.",
+     "ja": "急がないで。時間はたっぷりあるよ。"
+    }
+   ],
+   "collocations": [
+    "plenty of ~"
+   ],
+   "familyId": "f_plenty",
+   "confusables": [],
+   "imageKey": "w_plenty",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_anywhere",
+   "kind": "word",
+   "headword": "anywhere",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.589,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "どこにも、どこかに",
+   "jaConcept": "「どこでもいいから」という意味",
+   "examples": [
+    {
+     "en": "I can't find my key anywhere.",
+     "ja": "かぎがどこにも見つからない。"
+    },
+    {
+     "en": "Did you go anywhere last weekend?",
+     "ja": "{先週末|せんしゅうまつ}はどこかに行った？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_anywhere",
+   "confusables": [],
+   "imageKey": "w_anywhere",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_tired",
+   "kind": "word",
+   "headword": "tired",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.589,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "つかれた",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I'm tired after the long walk.",
+     "ja": "長く歩いてつかれた。"
+    },
+    {
+     "en": "You look tired. Go to bed early.",
+     "ja": "つかれているみたいだね。早くねなさい。"
+    }
+   ],
+   "collocations": [
+    "be tired of ~"
+   ],
+   "familyId": "f_tired",
+   "confusables": [],
+   "imageKey": "w_tired",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_afraid",
+   "kind": "word",
+   "headword": "afraid",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.588,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "こわがって",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My sister is afraid of dogs.",
+     "ja": "妹は犬をこわがる。"
+    },
+    {
+     "en": "Don't be afraid of making mistakes.",
+     "ja": "まちがえることをこわがらないで。"
+    }
+   ],
+   "collocations": [
+    "be afraid of ~"
+   ],
+   "familyId": "f_afraid",
+   "confusables": [],
+   "imageKey": "w_afraid",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_ocean",
+   "kind": "word",
+   "headword": "ocean",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.588,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "海、大きな海",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Whales live in the ocean.",
+     "ja": "クジラは海に住んでいる。"
+    },
+    {
+     "en": "We flew across the Pacific Ocean.",
+     "ja": "ひこうきで太平{洋|よう}をこえた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_ocean",
+   "confusables": [],
+   "imageKey": "w_ocean",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_expensive",
+   "kind": "word",
+   "headword": "expensive",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.586,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（ねだんが）高い",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This watch is too expensive.",
+     "ja": "このうで{時計|とけい}は高すぎる。"
+    },
+    {
+     "en": "Emma bought an expensive camera.",
+     "ja": "エマは高いカメラを買った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_expensive",
+   "confusables": [
+    "w_cheap"
+   ],
+   "imageKey": "w_expensive",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_exercise",
+   "kind": "word",
+   "headword": "exercise",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.585,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "運動する",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I exercise every morning.",
+     "ja": "毎朝、運動する。"
+    },
+    {
+     "en": "You should exercise more.",
+     "ja": "もっと運動したほうがいいよ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_exercise",
+   "confusables": [
+    "w_expensive"
+   ],
+   "imageKey": "w_exercise",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_feed",
+   "kind": "word",
+   "headword": "feed",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.584,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "えさをやる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I feed the fish every day.",
+     "ja": "毎日、魚にえさをやる。"
+    },
+    {
+     "en": "Please don't feed the birds.",
+     "ja": "鳥にえさをやらないでください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_feed",
+   "confusables": [],
+   "imageKey": "w_feed",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_angry",
+   "kind": "word",
+   "headword": "angry",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.583,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "おこった",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Mom was angry with me.",
+     "ja": "お{母|かあ}さんはわたしにおこっていた。"
+    },
+    {
+     "en": "Don't be angry about such a small thing.",
+     "ja": "そんな小さなことでおこらないで。"
+    }
+   ],
+   "collocations": [
+    "be angry with ~"
+   ],
+   "familyId": "f_angry",
+   "confusables": [],
+   "imageKey": "w_angry",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_discuss",
+   "kind": "word",
+   "headword": "discuss",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.583,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "話し合う",
+   "jaConcept": "みんなで考えを出し合うこと",
+   "examples": [
+    {
+     "en": "We discussed our class trip.",
+     "ja": "クラスの旅行について話し合った。"
+    },
+    {
+     "en": "Let's discuss the problem together.",
+     "ja": "その問題をいっしょに話し合おう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_discussion",
+   "confusables": [],
+   "imageKey": "w_discuss",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_everywhere",
+   "kind": "word",
+   "headword": "everywhere",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.583,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "どこでも、いたるところに",
+   "jaConcept": "どの場所にも",
+   "examples": [
+    {
+     "en": "There are flowers everywhere.",
+     "ja": "いたるところに花がある。"
+    },
+    {
+     "en": "My dog follows me everywhere.",
+     "ja": "うちの犬は、どこでもわたしについてくる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_everywhere",
+   "confusables": [],
+   "imageKey": "w_everywhere",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hole",
+   "kind": "word",
+   "headword": "hole",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.583,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "あな",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "There is a hole in my sock.",
+     "ja": "くつ下にあながあいている。"
+    },
+    {
+     "en": "The rabbit lives in a hole.",
+     "ja": "ウサギはあなに住んでいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_hole",
+   "confusables": [
+    "w_whole"
+   ],
+   "imageKey": "w_hole",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_laugh",
+   "kind": "word",
+   "headword": "laugh",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.583,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "わらう",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Everyone laughed at his joke.",
+     "ja": "みんながそのじょうだんにわらった。"
+    },
+    {
+     "en": "We laughed a lot at the movie.",
+     "ja": "そのえい画でたくさんわらった。"
+    }
+   ],
+   "collocations": [
+    "laugh at ~"
+   ],
+   "familyId": "f_laugh",
+   "confusables": [],
+   "imageKey": "w_laugh",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_actor",
+   "kind": "word",
+   "headword": "actor",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.581,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "はいゆう",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The actor is on the stage.",
+     "ja": "はいゆうがぶたいに立っている。"
+    },
+    {
+     "en": "Emma wants to be a famous actor.",
+     "ja": "エマは有名なはいゆうになりたい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_act",
+   "confusables": [],
+   "imageKey": "w_actor",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_quiet",
+   "kind": "word",
+   "headword": "quiet",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.581,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "しずかな",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Please be quiet in the library.",
+     "ja": "図書館ではしずかにしてください。"
+    },
+    {
+     "en": "My town is quiet at night.",
+     "ja": "わたしの町は夜はしずかだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_quiet",
+   "confusables": [
+    "w_loud"
+   ],
+   "imageKey": "w_quiet",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_fill",
+   "kind": "word",
+   "headword": "fill",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.58,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "いっぱいにする",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Please fill the glass with water.",
+     "ja": "コップを水でいっぱいにして。"
+    },
+    {
+     "en": "Aya filled her bag with books.",
+     "ja": "アヤはかばんを本でいっぱいにした。"
+    }
+   ],
+   "collocations": [
+    "fill in ~",
+    "be filled with ~"
+   ],
+   "familyId": "f_fill",
+   "confusables": [],
+   "imageKey": "w_fill",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_strange",
+   "kind": "word",
+   "headword": "strange",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.58,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{変|へん}な、ふしぎな",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I heard a strange sound last night.",
+     "ja": "{昨夜|さくや}、{変|へん}な音を聞いた。"
+    },
+    {
+     "en": "I had a strange dream.",
+     "ja": "ふしぎなゆめを見た。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_strange",
+   "confusables": [],
+   "imageKey": "w_strange",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_bright",
+   "kind": "word",
+   "headword": "bright",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.576,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "明るい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The moon is very bright tonight.",
+     "ja": "今夜は月がとても明るい。"
+    },
+    {
+     "en": "My room is bright in the morning.",
+     "ja": "わたしの{部屋|へや}は朝、明るい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_bright",
+   "confusables": [],
+   "imageKey": "w_bright",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_medium",
+   "kind": "word",
+   "headword": "medium",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.576,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "中くらいの",
+   "jaConcept": "大きくも小さくもないこと",
+   "examples": [
+    {
+     "en": "I'd like a medium pizza, please.",
+     "ja": "中くらいのピザをください。"
+    },
+    {
+     "en": "Do you have this shirt in a medium size?",
+     "ja": "このシャツのMサイズはありますか？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_medium",
+   "confusables": [],
+   "imageKey": "w_medium",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wing",
+   "kind": "word",
+   "headword": "wing",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.576,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "つばさ、羽",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The bird opened its wings.",
+     "ja": "鳥がつばさを広げた。"
+    },
+    {
+     "en": "This airplane has long wings.",
+     "ja": "このひこうきはつばさが長い。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_wing",
+   "confusables": [
+    "w_win"
+   ],
+   "imageKey": "w_wing",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_creative",
+   "kind": "word",
+   "headword": "creative",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.575,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{創造力|そうぞうりょく}のある",
+   "jaConcept": "新しいものを考えて作るのがとくいなようす",
+   "examples": [
+    {
+     "en": "Aya is creative and makes her own toys.",
+     "ja": "アヤは{創造力|そうぞうりょく}があり、自分でおもちゃを作る。"
+    },
+    {
+     "en": "We need creative ideas for the festival.",
+     "ja": "お祭りのために、新しくておもしろい考えがいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_create",
+   "confusables": [],
+   "imageKey": "w_creative",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_painting",
+   "kind": "word",
+   "headword": "painting",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.575,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（絵の具の）絵",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "There is a painting on the wall.",
+     "ja": "かべに絵がかかっている。"
+    },
+    {
+     "en": "This painting is 200 years old.",
+     "ja": "この絵は200年前のものだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_painting",
+   "confusables": [],
+   "imageKey": "w_painting",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_careful",
+   "kind": "word",
+   "headword": "careful",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.574,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{注意|ちゅうい}深い",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Be careful on the ice.",
+     "ja": "{氷|こおり}の上では気をつけて。"
+    },
+    {
+     "en": "Tom is a careful driver.",
+     "ja": "トムは{運転|うんてん}がしんちょうだ。"
+    }
+   ],
+   "collocations": [
+    "be careful with ~"
+   ],
+   "familyId": "f_care",
+   "confusables": [],
+   "imageKey": "w_careful",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_cry",
+   "kind": "word",
+   "headword": "cry",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.574,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{泣|な}く",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The baby is crying.",
+     "ja": "赤ちゃんが{泣|な}いている。"
+    },
+    {
+     "en": "I cried when I read the book.",
+     "ja": "その本を読んで{泣|な}いた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_cry",
+   "confusables": [],
+   "imageKey": "w_cry",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_item",
+   "kind": "word",
+   "headword": "item",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.571,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{品物|しなもの}、こう{目|もく}",
+   "jaConcept": "リストや店にある一つ一つの物",
+   "examples": [
+    {
+     "en": "There are ten items on the shopping list.",
+     "ja": "買い物リストには{品物|しなもの}が十こある。"
+    },
+    {
+     "en": "This item is very popular in our shop.",
+     "ja": "この{品物|しなもの}は、うちの店でとても人気がある。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_item",
+   "confusables": [],
+   "imageKey": "w_item",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_pleasure",
+   "kind": "word",
+   "headword": "pleasure",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.571,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "よろこび、楽しみ",
+   "jaConcept": "うれしい、楽しいと思う気持ち",
+   "examples": [
+    {
+     "en": "Reading is a great pleasure for me.",
+     "ja": "読書はわたしの大きな楽しみだ。"
+    },
+    {
+     "en": "It was a pleasure to meet you.",
+     "ja": "お会いできてうれしかったです。"
+    }
+   ],
+   "collocations": [
+    "My pleasure."
+   ],
+   "familyId": "f_pleasure",
+   "confusables": [],
+   "imageKey": "w_pleasure",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_yard",
+   "kind": "word",
+   "headword": "yard",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.571,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "庭",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The children are playing in the yard.",
+     "ja": "子どもたちが庭で遊んでいる。"
+    },
+    {
+     "en": "We have a big tree in our yard.",
+     "ja": "うちの庭には大きな木がある。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_yard",
+   "confusables": [],
+   "imageKey": "w_yard",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_consumer",
+   "kind": "word",
+   "headword": "consumer",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.57,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "{消費者|しょうひしゃ}",
+   "jaConcept": "物を買って、使う人",
+   "examples": [
+    {
+     "en": "Consumers want safe food.",
+     "ja": "{消費者|しょうひしゃ}は安全な食べ物をほしがる。"
+    },
+    {
+     "en": "This company listens to consumers.",
+     "ja": "この会社は{消費者|しょうひしゃ}の声を聞く。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_consumer",
+   "confusables": [],
+   "imageKey": "w_consumer",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_describe",
+   "kind": "word",
+   "headword": "describe",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.57,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "{説明|せつめい}する、言い{表|あらわ}す",
+   "jaConcept": "どんなようすか、ことばでつたえること",
+   "examples": [
+    {
+     "en": "Can you describe your bag?",
+     "ja": "どんなかばんか{説明|せつめい}できる？"
+    },
+    {
+     "en": "Ken described the animal in English.",
+     "ja": "ケンはその動物のことを{英語|えいご}で{説明|せつめい}した。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_describe",
+   "confusables": [],
+   "imageKey": "w_describe",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_excuse",
+   "kind": "word",
+   "headword": "excuse",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.57,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "言いわけ",
+   "jaConcept": "しかられないように言う理由",
+   "examples": [
+    {
+     "en": "That is not a good excuse.",
+     "ja": "それはいい言いわけではない。"
+    },
+    {
+     "en": "Tom always has an excuse for being late.",
+     "ja": "トムはおくれたとき、いつも言いわけをする。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_excuse",
+   "confusables": [],
+   "imageKey": "w_excuse",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_dirty",
+   "kind": "word",
+   "headword": "dirty",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.569,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "よごれた、きたない",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My hands are dirty.",
+     "ja": "手がよごれている。"
+    },
+    {
+     "en": "Don't sit on that dirty chair.",
+     "ja": "そのよごれたいすにすわらないで。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_dirty",
+   "confusables": [],
+   "imageKey": "w_dirty",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_electronic",
+   "kind": "word",
+   "headword": "electronic",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.569,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "電子の",
+   "jaConcept": "電気の力で細かく動くしくみの",
+   "examples": [
+    {
+     "en": "I got an electronic dictionary.",
+     "ja": "電子{辞書|じしょ}をもらった。"
+    },
+    {
+     "en": "Please turn off all electronic games.",
+     "ja": "電子ゲームは全部切ってください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_electric",
+   "confusables": [],
+   "imageKey": "w_electronic",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_nearby",
+   "kind": "word",
+   "headword": "nearby",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.569,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "近くに",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Is there a post office nearby?",
+     "ja": "近くにゆうびん局はありますか？"
+    },
+    {
+     "en": "My best friend lives nearby.",
+     "ja": "親友は近くに住んでいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_near",
+   "confusables": [],
+   "imageKey": "w_nearby",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_origin",
+   "kind": "word",
+   "headword": "origin",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.569,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "{起源|きげん}、始まり",
+   "jaConcept": "物ごとがどこから始まったかということ",
+   "examples": [
+    {
+     "en": "This book is about the origin of tea.",
+     "ja": "この本はお茶の{起源|きげん}についての本だ。"
+    },
+    {
+     "en": "Nobody knows the origin of this name.",
+     "ja": "この名前がどこから来たのか、だれも知らない。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_original",
+   "confusables": [],
+   "imageKey": "w_origin",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_plate",
+   "kind": "word",
+   "headword": "plate",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.569,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "皿",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "There are three cookies on the plate.",
+     "ja": "皿の上にクッキーが三つある。"
+    },
+    {
+     "en": "Put your plate on the table.",
+     "ja": "お皿をテーブルにおいて。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_plate",
+   "confusables": [
+    "w_plant"
+   ],
+   "imageKey": "w_plate",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_exciting",
+   "kind": "word",
+   "headword": "exciting",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.568,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "わくわくさせる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The soccer game was exciting.",
+     "ja": "サッカーの{試合|しあい}はわくわくした。"
+    },
+    {
+     "en": "This is an exciting story.",
+     "ja": "これはわくわくする話だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_excite",
+   "confusables": [],
+   "imageKey": "w_exciting",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hide",
+   "kind": "word",
+   "headword": "hide",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.568,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "かくれる、かくす",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The boy is hiding under the table.",
+     "ja": "男の子がテーブルの下にかくれている。"
+    },
+    {
+     "en": "I hid the present in my room.",
+     "ja": "プレゼントを{部屋|へや}にかくした。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_hide",
+   "confusables": [],
+   "imageKey": "w_hide",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_loud",
+   "kind": "word",
+   "headword": "loud",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.566,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "（音が）大きい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The music is too loud.",
+     "ja": "音楽の音が大きすぎる。"
+    },
+    {
+     "en": "Ken has a loud voice.",
+     "ja": "ケンは声が大きい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_loudly",
+   "confusables": [
+    "w_quiet"
+   ],
+   "imageKey": "w_loud",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_battery",
+   "kind": "word",
+   "headword": "battery",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.565,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "電池",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This clock needs a new battery.",
+     "ja": "この{時計|とけい}には新しい電池がいる。"
+    },
+    {
+     "en": "The battery in my phone is dead.",
+     "ja": "けいたい電話の電池が切れている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_battery",
+   "confusables": [],
+   "imageKey": "w_battery",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wealth",
+   "kind": "word",
+   "headword": "wealth",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.564,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "{富|とみ}、{財産|ざいさん}",
+   "jaConcept": "たくさんのお金や、ねうちのある物",
+   "examples": [
+    {
+     "en": "The king had great wealth.",
+     "ja": "その王様は、たくさんの{財産|ざいさん}を持っていた。"
+    },
+    {
+     "en": "Health is better than wealth.",
+     "ja": "けんこうは{財産|ざいさん}よりも大切だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_wealthy",
+   "confusables": [],
+   "imageKey": "w_wealth",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_engineer",
+   "kind": "word",
+   "headword": "engineer",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.562,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{技術者|ぎじゅつしゃ}",
+   "jaConcept": "{機械|きかい}や橋などを考えて作る仕事の人",
+   "examples": [
+    {
+     "en": "The engineer is making a robot.",
+     "ja": "{技術者|ぎじゅつしゃ}がロボットを作っている。"
+    },
+    {
+     "en": "My mother is a train engineer.",
+     "ja": "母は電車の{技術者|ぎじゅつしゃ}だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_engine",
+   "confusables": [],
+   "imageKey": "w_engineer",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_graduate",
+   "kind": "word",
+   "headword": "graduate",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.562,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{卒業|そつぎょう}する",
+   "jaConcept": "学校の勉強を全部おえて出ること",
+   "examples": [
+    {
+     "en": "My brother will graduate from high school.",
+     "ja": "兄は高校を{卒業|そつぎょう}する。"
+    },
+    {
+     "en": "Aya graduated from college last year.",
+     "ja": "アヤは去年、大学を{卒業|そつぎょう}した。"
+    }
+   ],
+   "collocations": [
+    "graduate from ~"
+   ],
+   "familyId": "f_graduate",
+   "confusables": [],
+   "imageKey": "w_graduate",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_monthly",
+   "kind": "word",
+   "headword": "monthly",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.562,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "毎月の",
+   "jaConcept": "一か月に一回あるようす",
+   "examples": [
+    {
+     "en": "We have a monthly meeting at school.",
+     "ja": "学校で毎月の会がある。"
+    },
+    {
+     "en": "My father reads a monthly magazine.",
+     "ja": "父は月に一回出るざっしを読んでいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_monthly",
+   "confusables": [],
+   "imageKey": "w_monthly",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_celebrate",
+   "kind": "word",
+   "headword": "celebrate",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.561,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{祝|いわ}う",
+   "jaConcept": "うれしいことを、みんなでよろこぶこと",
+   "examples": [
+    {
+     "en": "We celebrated my birthday at home.",
+     "ja": "家でたん生日を{祝|いわ}った。"
+    },
+    {
+     "en": "How do you celebrate New Year's Day?",
+     "ja": "お正月はどうやって{祝|いわ}うの？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_celebrate",
+   "confusables": [],
+   "imageKey": "w_celebrate",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_inch",
+   "kind": "word",
+   "headword": "inch",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.561,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "インチ",
+   "jaConcept": "長さのたんい。1インチは{約|やく}2.5センチ",
+   "examples": [
+    {
+     "en": "This pencil is seven inches long.",
+     "ja": "このえんぴつは長さが7インチだ。"
+    },
+    {
+     "en": "We had an inch of snow last night.",
+     "ja": "{昨夜|さくや}、雪が1インチつもった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_inch",
+   "confusables": [],
+   "imageKey": "w_inch",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_junior",
+   "kind": "word",
+   "headword": "junior",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.561,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "年下の、下の{級|きゅう}の",
+   "jaConcept": "年や学年が下のほうの",
+   "examples": [
+    {
+     "en": "My sister is a junior high school student.",
+     "ja": "姉は中学生だ。"
+    },
+    {
+     "en": "I play on the junior team.",
+     "ja": "わたしはジュニアチームに入っている。"
+    }
+   ],
+   "collocations": [
+    "junior high school"
+   ],
+   "familyId": "f_junior",
+   "confusables": [
+    "w_senior"
+   ],
+   "imageKey": "w_junior",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_smell",
+   "kind": "word",
+   "headword": "smell",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.561,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "においがする",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This soup smells good.",
+     "ja": "このスープはいいにおいがする。"
+    },
+    {
+     "en": "The flowers smell sweet.",
+     "ja": "その花はあまいにおいがする。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_smell",
+   "confusables": [],
+   "imageKey": "w_smell",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_meal",
+   "kind": "word",
+   "headword": "meal",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.56,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "食事",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We eat three meals a day.",
+     "ja": "わたしたちは一日に三回食事をする。"
+    },
+    {
+     "en": "Thank you for the wonderful meal.",
+     "ja": "すばらしい食事をありがとう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_meal",
+   "confusables": [],
+   "imageKey": "w_meal",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_sharp",
+   "kind": "word",
+   "headword": "sharp",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.56,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "するどい、よく切れる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Be careful. This knife is sharp.",
+     "ja": "気をつけて。このナイフはよく切れるよ。"
+    },
+    {
+     "en": "Cats have sharp teeth.",
+     "ja": "ねこの歯はするどい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_sharp",
+   "confusables": [
+    "w_shape"
+   ],
+   "imageKey": "w_sharp",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_clothing",
+   "kind": "word",
+   "headword": "clothing",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.559,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{衣類|いるい}",
+   "jaConcept": "{服|ふく}やぼうしなど、身につける物をまとめたことば",
+   "examples": [
+    {
+     "en": "This shop sells clothing for children.",
+     "ja": "この店は子ども用の{衣類|いるい}を売っている。"
+    },
+    {
+     "en": "You need warm clothing in the mountains.",
+     "ja": "山ではあたたかい{衣類|いるい}がいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_cloth",
+   "confusables": [],
+   "imageKey": "w_clothing",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_strongly",
+   "kind": "word",
+   "headword": "strongly",
+   "pos": "adverb",
+   "band": "g3",
+   "freqScore": 0.559,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "強く",
+   "jaConcept": "力や気持ちがとても強いようす",
+   "examples": [
+    {
+     "en": "The wind is blowing strongly.",
+     "ja": "風が強くふいている。"
+    },
+    {
+     "en": "I strongly believe in my friend.",
+     "ja": "わたしは友だちを強く{信|しん}じている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_strong",
+   "confusables": [],
+   "imageKey": "w_strongly",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_thin",
+   "kind": "word",
+   "headword": "thin",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.559,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "うすい、細い",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This phone is very thin.",
+     "ja": "このけいたい電話はとてもうすい。"
+    },
+    {
+     "en": "The dog was thin and hungry.",
+     "ja": "その犬はやせて、おなかをすかせていた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_thin",
+   "confusables": [],
+   "imageKey": "w_thin",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_silent",
+   "kind": "word",
+   "headword": "silent",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.556,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "だまった、音のしない",
+   "jaConcept": "声や音がまったくないようす",
+   "examples": [
+    {
+     "en": "Everyone was silent during the test.",
+     "ja": "テストの間、みんなだまっていた。"
+    },
+    {
+     "en": "The house was dark and silent.",
+     "ja": "その家は暗くて、音がしなかった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_quiet",
+   "confusables": [],
+   "imageKey": "w_silent",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_temple",
+   "kind": "word",
+   "headword": "temple",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.556,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "寺",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We visited an old temple in Kyoto.",
+     "ja": "{京都|きょうと}で古いお寺をたずねた。"
+    },
+    {
+     "en": "There is a big bell at the temple.",
+     "ja": "そのお寺には大きなかねがある。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_temple",
+   "confusables": [],
+   "imageKey": "w_temple",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_uncle",
+   "kind": "word",
+   "headword": "uncle",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.556,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "おじ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My uncle took me fishing.",
+     "ja": "おじがつりにつれていってくれた。"
+    },
+    {
+     "en": "My uncle is my mother's brother.",
+     "ja": "おじは母の兄だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_uncle",
+   "confusables": [
+    "w_aunt"
+   ],
+   "imageKey": "w_uncle",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_unusual",
+   "kind": "word",
+   "headword": "unusual",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.556,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "めずらしい、ふつうでない",
+   "jaConcept": "いつもとちがうようす",
+   "examples": [
+    {
+     "en": "This is an unusual animal.",
+     "ja": "これはめずらしい動物だ。"
+    },
+    {
+     "en": "It is unusual for Ken to be late.",
+     "ja": "ケンがおくれるのはめずらしい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_usual",
+   "confusables": [],
+   "imageKey": "w_unusual",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_solve",
+   "kind": "word",
+   "headword": "solve",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.552,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "（問題を）とく",
+   "jaConcept": "答えを見つけること",
+   "examples": [
+    {
+     "en": "I solved the puzzle in ten minutes.",
+     "ja": "10分でパズルをといた。"
+    },
+    {
+     "en": "We must solve this problem together.",
+     "ja": "この問題をいっしょに{解決|かいけつ}しなければならない。"
+    }
+   ],
+   "collocations": [
+    "solve a problem"
+   ],
+   "familyId": "f_solve",
+   "confusables": [],
+   "imageKey": "w_solve",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_cousin",
+   "kind": "word",
+   "headword": "cousin",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.551,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "いとこ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I played with my cousins in summer.",
+     "ja": "夏にいとこたちと遊んだ。"
+    },
+    {
+     "en": "My cousin lives in Canada.",
+     "ja": "いとこはカナダに住んでいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_cousin",
+   "confusables": [],
+   "imageKey": "w_cousin",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_vacation",
+   "kind": "word",
+   "headword": "vacation",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.55,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "休み、{休暇|きゅうか}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "What did you do during the vacation?",
+     "ja": "休みの間、何をしたの？"
+    },
+    {
+     "en": "We went to Hawaii on vacation.",
+     "ja": "{休暇|きゅうか}でハワイに行った。"
+    }
+   ],
+   "collocations": [
+    "summer vacation"
+   ],
+   "familyId": "f_vacation",
+   "confusables": [],
+   "imageKey": "w_vacation",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_narrow",
+   "kind": "word",
+   "headword": "narrow",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.549,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "せまい、細い",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This road is very narrow.",
+     "ja": "この道はとてもせまい。"
+    },
+    {
+     "en": "We crossed a narrow bridge.",
+     "ja": "細い橋をわたった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_narrow",
+   "confusables": [
+    "w_wide"
+   ],
+   "imageKey": "w_narrow",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_arrive",
+   "kind": "word",
+   "headword": "arrive",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.547,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{着|つ}く、とう{着|ちゃく}する",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The train arrived at the station.",
+     "ja": "電車が駅に{着|つ}いた。"
+    },
+    {
+     "en": "What time will you arrive in Osaka?",
+     "ja": "{大阪|おおさか}に何時に{着|つ}くの？"
+    }
+   ],
+   "collocations": [
+    "arrive at ~",
+    "arrive in ~"
+   ],
+   "familyId": "f_arrive",
+   "confusables": [
+    "w_leave"
+   ],
+   "imageKey": "w_arrive",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_journalist",
+   "kind": "word",
+   "headword": "journalist",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.547,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "記者、ジャーナリスト",
+   "jaConcept": "ニュースを調べて、書いたり話したりする人",
+   "examples": [
+    {
+     "en": "The journalist asked the player many questions.",
+     "ja": "記者はその{選手|せんしゅ}にたくさんしつもんした。"
+    },
+    {
+     "en": "I want to be a journalist and travel the world.",
+     "ja": "記者になって世界を旅したい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_journalist",
+   "confusables": [],
+   "imageKey": "w_journalist",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_collect",
+   "kind": "word",
+   "headword": "collect",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.546,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "集める",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I collect old stamps.",
+     "ja": "わたしは古い切手を集めている。"
+    },
+    {
+     "en": "Emma collected shells on the beach.",
+     "ja": "エマははまべで貝がらを集めた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_collect",
+   "confusables": [
+    "w_connect"
+   ],
+   "imageKey": "w_collect",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_introduce",
+   "kind": "word",
+   "headword": "introduce",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.546,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "しょうかいする",
+   "jaConcept": "はじめて会う人や、知らない物のことを教えること",
+   "examples": [
+    {
+     "en": "Let me introduce my friend, Lucy.",
+     "ja": "友だちのルーシーをしょうかいするね。"
+    },
+    {
+     "en": "Tom introduced a new game to us.",
+     "ja": "トムが新しいゲームをしょうかいしてくれた。"
+    }
+   ],
+   "collocations": [
+    "introduce ~ to ..."
+   ],
+   "familyId": "f_introduce",
+   "confusables": [],
+   "imageKey": "w_introduce",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_scary",
+   "kind": "word",
+   "headword": "scary",
+   "pos": "adjective",
+   "band": "pre2",
+   "freqScore": 0.546,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "こわい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I don't like scary movies.",
+     "ja": "こわいえい画はすきではない。"
+    },
+    {
+     "en": "The old house looks scary at night.",
+     "ja": "その古い家は夜はこわそうに見える。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_scary",
+   "confusables": [],
+   "imageKey": "w_scary",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_exit",
+   "kind": "word",
+   "headword": "exit",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.544,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "出口",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Where is the exit?",
+     "ja": "出口はどこですか？"
+    },
+    {
+     "en": "Please use the exit on the left.",
+     "ja": "左の出口を使ってください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_exit",
+   "confusables": [
+    "w_entrance"
+   ],
+   "imageKey": "w_exit",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_shake",
+   "kind": "word",
+   "headword": "shake",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.541,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ふる、ゆれる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Shake the bottle before you drink it.",
+     "ja": "飲む前にびんをふって。"
+    },
+    {
+     "en": "Ken shook the box to hear the sound.",
+     "ja": "ケンは音を聞こうとして{箱|はこ}をふった。"
+    }
+   ],
+   "collocations": [
+    "shake hands"
+   ],
+   "familyId": "f_shake",
+   "confusables": [
+    "w_share"
+   ],
+   "imageKey": "w_shake",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_lifestyle",
+   "kind": "word",
+   "headword": "lifestyle",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.536,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 3,
+   "jaMeaning": "生活のしかた",
+   "jaConcept": "毎日どんなふうにくらすかということ",
+   "examples": [
+    {
+     "en": "My grandfather has a healthy lifestyle.",
+     "ja": "{祖父|そふ}はけんこうによい生活をしている。"
+    },
+    {
+     "en": "Phones changed our lifestyle.",
+     "ja": "電話はわたしたちの生活のしかたをかえた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_life",
+   "confusables": [],
+   "imageKey": "w_lifestyle",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_overseas",
+   "kind": "word",
+   "headword": "overseas",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.536,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "海外へ、海外で",
+   "jaConcept": "海をこえた、ほかの国で",
+   "examples": [
+    {
+     "en": "My uncle works overseas.",
+     "ja": "おじは海外で{働|はたら}いている。"
+    },
+    {
+     "en": "Many students want to study overseas.",
+     "ja": "海外で勉強したい学生がたくさんいる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_overseas",
+   "confusables": [
+    "w_abroad"
+   ],
+   "imageKey": "w_overseas",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_photographer",
+   "kind": "word",
+   "headword": "photographer",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.535,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "写真家",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The photographer took our picture.",
+     "ja": "写真家がわたしたちの写真をとってくれた。"
+    },
+    {
+     "en": "I want to be a nature photographer.",
+     "ja": "自{然|ぜん}をとる写真家になりたい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_photo",
+   "confusables": [],
+   "imageKey": "w_photographer",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_lonely",
+   "kind": "word",
+   "headword": "lonely",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.531,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "さびしい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I felt lonely without my dog.",
+     "ja": "犬がいなくてさびしかった。"
+    },
+    {
+     "en": "The new student looked lonely.",
+     "ja": "転校生はさびしそうだった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_lonely",
+   "confusables": [
+    "w_alone"
+   ],
+   "imageKey": "w_lonely",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_export",
+   "kind": "word",
+   "headword": "export",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.53,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{輸出|ゆしゅつ}する",
+   "jaConcept": "外国へ物を売って送ること",
+   "examples": [
+    {
+     "en": "Japan exports many cars.",
+     "ja": "日本はたくさんの車を{輸出|ゆしゅつ}している。"
+    },
+    {
+     "en": "This country exports fruit to Europe.",
+     "ja": "この国はヨーロッパにくだ物を{輸出|ゆしゅつ}している。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_export",
+   "confusables": [
+    "w_expand"
+   ],
+   "imageKey": "w_export",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_gather",
+   "kind": "word",
+   "headword": "gather",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.53,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "集まる、集める",
+   "jaConcept": "ばらばらの人や物が一つの所に来ること",
+   "examples": [
+    {
+     "en": "People gathered around the singer.",
+     "ja": "人々が歌手のまわりに集まった。"
+    },
+    {
+     "en": "Let's gather some wood for the fire.",
+     "ja": "火をおこすために木を集めよう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_gather",
+   "confusables": [],
+   "imageKey": "w_gather",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_habit",
+   "kind": "word",
+   "headword": "habit",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.53,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{習慣|しゅうかん}、くせ",
+   "jaConcept": "いつもくり返してすること",
+   "examples": [
+    {
+     "en": "Reading before bed is a good habit.",
+     "ja": "ねる前に本を読むのは、いい{習慣|しゅうかん}だ。"
+    },
+    {
+     "en": "Ken has a habit of touching his hair.",
+     "ja": "ケンには{髪|かみ}をさわるくせがある。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_habit",
+   "confusables": [],
+   "imageKey": "w_habit",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_lazy",
+   "kind": "word",
+   "headword": "lazy",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.53,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "なまけた、だらだらした",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My cat is lazy and sleeps all day.",
+     "ja": "うちのねこはなまけもので、一日中ねている。"
+    },
+    {
+     "en": "Don't be lazy. Clean your room.",
+     "ja": "なまけないで、{部屋|へや}をそうじしなさい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_lazy",
+   "confusables": [],
+   "imageKey": "w_lazy",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_chef",
+   "kind": "word",
+   "headword": "chef",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.529,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{料理|りょうり}長、シェフ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The chef is cooking fish.",
+     "ja": "シェフが魚を{料理|りょうり}している。"
+    },
+    {
+     "en": "My dream is to be a chef.",
+     "ja": "わたしのゆめはシェフになることだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_chef",
+   "confusables": [],
+   "imageKey": "w_chef",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_photograph",
+   "kind": "word",
+   "headword": "photograph",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.529,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "写真",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This is a photograph of my family.",
+     "ja": "これは家族の写真だ。"
+    },
+    {
+     "en": "I took a photograph of the sunset.",
+     "ja": "夕やけの写真をとった。"
+    }
+   ],
+   "collocations": [
+    "take a photograph"
+   ],
+   "familyId": "f_photo",
+   "confusables": [],
+   "imageKey": "w_photograph",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_suggestion",
+   "kind": "word",
+   "headword": "suggestion",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.529,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "てい{案|あん}",
+   "jaConcept": "「こうしたらどう？」と考えを出すこと",
+   "examples": [
+    {
+     "en": "Aya made a good suggestion.",
+     "ja": "アヤがいいてい{案|あん}をした。"
+    },
+    {
+     "en": "Do you have any suggestions for the party?",
+     "ja": "パーティーについて、何かいい考えはある？"
+    }
+   ],
+   "collocations": [
+    "make a suggestion"
+   ],
+   "familyId": "f_suggest",
+   "confusables": [],
+   "imageKey": "w_suggestion",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_biology",
+   "kind": "word",
+   "headword": "biology",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.527,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "生物学",
+   "jaConcept": "生き物について調べる学問",
+   "examples": [
+    {
+     "en": "We learned about frogs in biology class.",
+     "ja": "生物の{授業|じゅぎょう}でカエルについて習った。"
+    },
+    {
+     "en": "My brother studies biology in college.",
+     "ja": "兄は大学で生物学を勉強している。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_biology",
+   "confusables": [],
+   "imageKey": "w_biology",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_climb",
+   "kind": "word",
+   "headword": "climb",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.527,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "登る",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We climbed a high mountain.",
+     "ja": "高い山に登った。"
+    },
+    {
+     "en": "The cat climbed the tree.",
+     "ja": "ねこが木に登った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_climb",
+   "confusables": [],
+   "imageKey": "w_climb",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_dig",
+   "kind": "word",
+   "headword": "dig",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.527,
+   "themes": [
+    "nature"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ほる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The dog is digging a hole.",
+     "ja": "犬があなをほっている。"
+    },
+    {
+     "en": "We dug in the garden for potatoes.",
+     "ja": "じゃがいもをとるために、庭をほった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_dig",
+   "confusables": [],
+   "imageKey": "w_dig",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_fever",
+   "kind": "word",
+   "headword": "fever",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.527,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{熱|ねつ}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I have a high fever.",
+     "ja": "高い{熱|ねつ}がある。"
+    },
+    {
+     "en": "Ken stayed in bed with a fever.",
+     "ja": "ケンは{熱|ねつ}があって、ねていた。"
+    }
+   ],
+   "collocations": [
+    "have a fever"
+   ],
+   "familyId": "f_fever",
+   "confusables": [],
+   "imageKey": "w_fever",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_clever",
+   "kind": "word",
+   "headword": "clever",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.526,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "かしこい、頭のいい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This dog is very clever.",
+     "ja": "この犬はとてもかしこい。"
+    },
+    {
+     "en": "That is a clever idea.",
+     "ja": "それはかしこい考えだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_clever",
+   "confusables": [],
+   "imageKey": "w_clever",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_dish",
+   "kind": "word",
+   "headword": "dish",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.526,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{料理|りょうり}、皿",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My favorite dish is curry.",
+     "ja": "いちばんすきな{料理|りょうり}はカレーだ。"
+    },
+    {
+     "en": "I washed the dishes after dinner.",
+     "ja": "夕食の後で皿をあらった。"
+    }
+   ],
+   "collocations": [
+    "wash the dishes"
+   ],
+   "familyId": "f_dish",
+   "confusables": [],
+   "imageKey": "w_dish",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_scientist",
+   "kind": "word",
+   "headword": "scientist",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.526,
+   "themes": [
+    "science"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "科学者",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The scientist studies stars.",
+     "ja": "その科学者は星を{研究|けんきゅう}している。"
+    },
+    {
+     "en": "I want to be a scientist and make robots.",
+     "ja": "科学者になってロボットを作りたい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_scientist",
+   "confusables": [],
+   "imageKey": "w_scientist",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_wrap",
+   "kind": "word",
+   "headword": "wrap",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.525,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "つつむ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I wrapped the present in blue paper.",
+     "ja": "プレゼントを青い紙でつつんだ。"
+    },
+    {
+     "en": "Wrap the fish in paper, please.",
+     "ja": "魚を紙でつつんでください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_wrap",
+   "confusables": [],
+   "imageKey": "w_wrap",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_garbage",
+   "kind": "word",
+   "headword": "garbage",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.522,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ごみ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Please take out the garbage.",
+     "ja": "ごみを出してください。"
+    },
+    {
+     "en": "There was a lot of garbage on the beach.",
+     "ja": "はまべにごみがたくさんあった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_garbage",
+   "confusables": [],
+   "imageKey": "w_garbage",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_aunt",
+   "kind": "word",
+   "headword": "aunt",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.52,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "おば",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My aunt gave me a present.",
+     "ja": "おばがプレゼントをくれた。"
+    },
+    {
+     "en": "I visited my aunt in Kyoto.",
+     "ja": "{京都|きょうと}のおばをたずねた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_aunt",
+   "confusables": [
+    "w_uncle"
+   ],
+   "imageKey": "w_aunt",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_exhibit",
+   "kind": "word",
+   "headword": "exhibit",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.52,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{展示|てんじ}する",
+   "jaConcept": "絵や物をならべて、みんなに見せること",
+   "examples": [
+    {
+     "en": "They will exhibit our pictures in the museum.",
+     "ja": "わたしたちの絵が{美術館|びじゅつかん}に{展示|てんじ}される。"
+    },
+    {
+     "en": "The school exhibited old photos of the town.",
+     "ja": "学校は町の古い写真を{展示|てんじ}した。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_exhibit",
+   "confusables": [
+    "w_exit"
+   ],
+   "imageKey": "w_exhibit",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_hurry",
+   "kind": "word",
+   "headword": "hurry",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.517,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "急ぐ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Hurry! The bus is coming.",
+     "ja": "急いで！バスが来るよ。"
+    },
+    {
+     "en": "We hurried to the station.",
+     "ja": "わたしたちは駅へ急いだ。"
+    }
+   ],
+   "collocations": [
+    "hurry up"
+   ],
+   "familyId": "f_hurry",
+   "confusables": [],
+   "imageKey": "w_hurry",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_pepper",
+   "kind": "word",
+   "headword": "pepper",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.517,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "こしょう",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Pass me the pepper, please.",
+     "ja": "こしょうを取ってください。"
+    },
+    {
+     "en": "I put salt and pepper on my egg.",
+     "ja": "たまごに{塩|しお}とこしょうをかけた。"
+    }
+   ],
+   "collocations": [
+    "salt and pepper"
+   ],
+   "familyId": "f_pepper",
+   "confusables": [],
+   "imageKey": "w_pepper",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_jewelry",
+   "kind": "word",
+   "headword": "jewelry",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.515,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ほう石、アクセサリー",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My mother keeps her jewelry in a box.",
+     "ja": "母はアクセサリーを{箱|はこ}に入れている。"
+    },
+    {
+     "en": "That shop sells beautiful jewelry.",
+     "ja": "あの店はきれいなアクセサリーを売っている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_jewelry",
+   "confusables": [],
+   "imageKey": "w_jewelry",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_neighbor",
+   "kind": "word",
+   "headword": "neighbor",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.514,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "近所の人",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Our neighbor has a big dog.",
+     "ja": "近所の人は大きな犬をかっている。"
+    },
+    {
+     "en": "I said hello to my new neighbor.",
+     "ja": "新しくとなりに来た人にあいさつした。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_neighborhood",
+   "confusables": [],
+   "imageKey": "w_neighbor",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_surprisingly",
+   "kind": "word",
+   "headword": "surprisingly",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.511,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "おどろくほど、{意外|いがい}にも",
+   "jaConcept": "思っていたのとちがって",
+   "examples": [
+    {
+     "en": "The test was surprisingly easy.",
+     "ja": "テストはおどろくほどかんたんだった。"
+    },
+    {
+     "en": "Surprisingly, my little brother won the race.",
+     "ja": "{意外|いがい}にも、弟がかけっこで{勝|か}った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_surprised",
+   "confusables": [],
+   "imageKey": "w_surprisingly",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_separately",
+   "kind": "word",
+   "headword": "separately",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.51,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{別々|べつべつ}に",
+   "jaConcept": "いっしょにしないで、分けて",
+   "examples": [
+    {
+     "en": "Please wash the white shirts separately.",
+     "ja": "白いシャツは{別|べつ}にあらってください。"
+    },
+    {
+     "en": "We paid separately at the restaurant.",
+     "ja": "レストランで{別々|べつべつ}にお金をはらった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_separately",
+   "confusables": [],
+   "imageKey": "w_separately",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_toe",
+   "kind": "word",
+   "headword": "toe",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.509,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "足のゆび",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I hit my toe on the desk.",
+     "ja": "足のゆびをつくえにぶつけた。"
+    },
+    {
+     "en": "My little toe hurts.",
+     "ja": "足の小ゆびがいたい。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_toe",
+   "confusables": [],
+   "imageKey": "w_toe",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_cheer",
+   "kind": "word",
+   "headword": "cheer",
+   "pos": "verb",
+   "band": "pre2",
+   "freqScore": 0.507,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{応援|おうえん}する、元気づける",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We cheered for our team.",
+     "ja": "わたしたちは自分のチームを{応援|おうえん}した。"
+    },
+    {
+     "en": "Your letter cheered me up.",
+     "ja": "きみの手紙で元気が出た。"
+    }
+   ],
+   "collocations": [
+    "cheer up",
+    "cheer for ~"
+   ],
+   "familyId": "f_cheer",
+   "confusables": [],
+   "imageKey": "w_cheer",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_traditionally",
+   "kind": "word",
+   "headword": "traditionally",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.507,
+   "themes": [
+    "society"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{伝統的|でんとうてき}に",
+   "jaConcept": "昔からずっと同じやり方で",
+   "examples": [
+    {
+     "en": "We traditionally eat soba on New Year's Eve.",
+     "ja": "大みそかには、昔からそばを食べる。"
+    },
+    {
+     "en": "This paper is traditionally made by hand.",
+     "ja": "この紙は、昔から手で作られている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_tradition",
+   "confusables": [],
+   "imageKey": "w_traditionally",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_someday",
+   "kind": "word",
+   "headword": "someday",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.506,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "いつか",
+   "jaConcept": "これから先の、いつかの日に",
+   "examples": [
+    {
+     "en": "I want to go to the moon someday.",
+     "ja": "いつか月へ行きたい。"
+    },
+    {
+     "en": "Someday, you will be a good player.",
+     "ja": "いつかきみはいい{選手|せんしゅ}になるよ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_someday",
+   "confusables": [
+    "w_sometimes"
+   ],
+   "imageKey": "w_someday",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_flavor",
+   "kind": "word",
+   "headword": "flavor",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.505,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "味",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "What flavor of ice cream do you like?",
+     "ja": "何味のアイスクリームがすき？"
+    },
+    {
+     "en": "This tea has a lemon flavor.",
+     "ja": "このお茶はレモンの味がする。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_flavor",
+   "confusables": [
+    "w_favor"
+   ],
+   "imageKey": "w_flavor",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_convenience",
+   "kind": "word",
+   "headword": "convenience",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.502,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{便利|べんり}さ",
+   "jaConcept": "楽に使えて、助かること",
+   "examples": [
+    {
+     "en": "I bought a drink at the convenience store.",
+     "ja": "コンビニで飲み物を買った。"
+    },
+    {
+     "en": "This map is for the convenience of visitors.",
+     "ja": "この地図は、お客さんに{便利|べんり}なように作られている。"
+    }
+   ],
+   "collocations": [
+    "convenience store"
+   ],
+   "familyId": "f_convenient",
+   "confusables": [],
+   "imageKey": "w_convenience",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_dictionary",
+   "kind": "word",
+   "headword": "dictionary",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.502,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{辞書|じしょ}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I looked up the word in a dictionary.",
+     "ja": "そのことばを{辞書|じしょ}で調べた。"
+    },
+    {
+     "en": "Can I use your English dictionary?",
+     "ja": "きみの{英語|えいご}の{辞書|じしょ}を使ってもいい？"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_dictionary",
+   "confusables": [],
+   "imageKey": "w_dictionary",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_musician",
+   "kind": "word",
+   "headword": "musician",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.501,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "音楽家",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The musician plays the guitar on the street.",
+     "ja": "その音楽家は通りでギターをひく。"
+    },
+    {
+     "en": "My cousin wants to be a musician.",
+     "ja": "いとこは音楽家になりたがっている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_musician",
+   "confusables": [],
+   "imageKey": "w_musician",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_borrow",
+   "kind": "word",
+   "headword": "borrow",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.5,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{借|か}りる",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Can I borrow your eraser?",
+     "ja": "消しゴムを{借|か}りてもいい？"
+    },
+    {
+     "en": "I borrowed two books from the library.",
+     "ja": "図書館で本を2さつ{借|か}りた。"
+    }
+   ],
+   "collocations": [
+    "borrow ~ from ..."
+   ],
+   "familyId": "f_borrow",
+   "confusables": [
+    "w_lend"
+   ],
+   "imageKey": "w_borrow",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_absent",
+   "kind": "word",
+   "headword": "absent",
+   "pos": "adjective",
+   "band": "g3",
+   "freqScore": 0.497,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "休んでいる、{欠席|けっせき}の",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Ken is absent from school today.",
+     "ja": "ケンは{今日|きょう}、学校を休んでいる。"
+    },
+    {
+     "en": "Three students were absent yesterday.",
+     "ja": "{昨日|きのう}は三人の{生徒|せいと}が休んだ。"
+    }
+   ],
+   "collocations": [
+    "be absent from ~"
+   ],
+   "familyId": "f_absent",
+   "confusables": [],
+   "imageKey": "w_absent",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_bean",
+   "kind": "word",
+   "headword": "bean",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.497,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{豆|まめ}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I like bean soup.",
+     "ja": "{豆|まめ}のスープがすきだ。"
+    },
+    {
+     "en": "Tofu is made from beans.",
+     "ja": "とうふは{豆|まめ}から作られる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_bean",
+   "confusables": [],
+   "imageKey": "w_bean",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_vegetable",
+   "kind": "word",
+   "headword": "vegetable",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.492,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "野さい",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "You should eat more vegetables.",
+     "ja": "もっと野さいを食べたほうがいいよ。"
+    },
+    {
+     "en": "My grandfather grows vegetables.",
+     "ja": "{祖父|そふ}は野さいを育てている。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_vegetable",
+   "confusables": [],
+   "imageKey": "w_vegetable",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_luckily",
+   "kind": "word",
+   "headword": "luckily",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.49,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{運|うん}よく",
+   "jaConcept": "ぐうぜん、いいことになって",
+   "examples": [
+    {
+     "en": "Luckily, I found my wallet.",
+     "ja": "{運|うん}よく、さいふが見つかった。"
+    },
+    {
+     "en": "Luckily, the train was late, too.",
+     "ja": "{運|うん}よく、電車もおくれていた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_luck",
+   "confusables": [],
+   "imageKey": "w_luckily",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_onion",
+   "kind": "word",
+   "headword": "onion",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.486,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "玉ねぎ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I cried when I cut the onion.",
+     "ja": "玉ねぎを切ったらなみだが出た。"
+    },
+    {
+     "en": "Please put onions in the soup.",
+     "ja": "スープに玉ねぎを入れてください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_onion",
+   "confusables": [],
+   "imageKey": "w_onion",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_upstairs",
+   "kind": "word",
+   "headword": "upstairs",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.484,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "上の階へ、2階で",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My bedroom is upstairs.",
+     "ja": "わたしのしんしつは上の階にある。"
+    },
+    {
+     "en": "Go upstairs and get your bag.",
+     "ja": "上の階へ行って、かばんを取ってきなさい。"
+    }
+   ],
+   "collocations": [
+    "go upstairs"
+   ],
+   "familyId": "f_stair",
+   "confusables": [],
+   "imageKey": "w_upstairs",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_necklace",
+   "kind": "word",
+   "headword": "necklace",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.481,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "ネックレス",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "My mother is wearing a pearl necklace.",
+     "ja": "母はしんじゅのネックレスをしている。"
+    },
+    {
+     "en": "I made a necklace with shells.",
+     "ja": "貝がらでネックレスを作った。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_necklace",
+   "confusables": [],
+   "imageKey": "w_necklace",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_afterward",
+   "kind": "word",
+   "headword": "afterward",
+   "pos": "adverb",
+   "band": "pre2",
+   "freqScore": 0.479,
+   "themes": [
+    "general"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "そのあとで",
+   "jaConcept": "何かがおわった、すぐあと",
+   "examples": [
+    {
+     "en": "We played soccer and ate ice cream afterward.",
+     "ja": "サッカーをして、そのあとでアイスを食べた。"
+    },
+    {
+     "en": "Let's do our homework and play games afterward.",
+     "ja": "{宿題|しゅくだい}をして、そのあとでゲームをしよう。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_later",
+   "confusables": [],
+   "imageKey": "w_afterward",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_performer",
+   "kind": "word",
+   "headword": "performer",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.475,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{演|えん}じる人、{演奏者|えんそうしゃ}",
+   "jaConcept": "人の前で、げきや音楽などを見せる人",
+   "examples": [
+    {
+     "en": "The street performer threw five balls.",
+     "ja": "大道げい人が五つのボールを投げた。"
+    },
+    {
+     "en": "All the performers danced on the stage.",
+     "ja": "出ている人みんながぶたいでおどった。"
+    }
+   ],
+   "collocations": [
+    "street performer"
+   ],
+   "familyId": "f_perform",
+   "confusables": [],
+   "imageKey": "w_performer",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_accountant",
+   "kind": "word",
+   "headword": "accountant",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.47,
+   "themes": [
+    "work"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{会計士|かいけいし}",
+   "jaConcept": "会社やお店のお金の計算をする仕事の人",
+   "examples": [
+    {
+     "en": "My uncle is an accountant.",
+     "ja": "おじは{会計士|かいけいし}だ。"
+    },
+    {
+     "en": "The accountant checked the numbers again.",
+     "ja": "{会計士|かいけいし}は、数字をもう一度たしかめた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_accountant",
+   "confusables": [],
+   "imageKey": "w_accountant",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_greet",
+   "kind": "word",
+   "headword": "greet",
+   "pos": "verb",
+   "band": "g3",
+   "freqScore": 0.466,
+   "themes": [
+    "people"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "あいさつする",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "We greet our teacher every morning.",
+     "ja": "毎朝、先生にあいさつする。"
+    },
+    {
+     "en": "The shop staff greeted us with a smile.",
+     "ja": "店の人がえ顔であいさつしてくれた。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_greet",
+   "confusables": [],
+   "imageKey": "w_greet",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_bakery",
+   "kind": "word",
+   "headword": "bakery",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.459,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "パン屋",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I bought bread at the bakery.",
+     "ja": "パン屋でパンを買った。"
+    },
+    {
+     "en": "The bakery opens at seven.",
+     "ja": "そのパン屋は7時に開く。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_bake",
+   "confusables": [],
+   "imageKey": "w_bakery",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_seafood",
+   "kind": "word",
+   "headword": "seafood",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.456,
+   "themes": [
+    "food"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "海の食べ物",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This restaurant is famous for its seafood.",
+     "ja": "このレストランは海の{幸|さち}で有名だ。"
+    },
+    {
+     "en": "I like seafood, for example, shrimp and crab.",
+     "ja": "エビやカニなど、海の食べ物がすきだ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_seafood",
+   "confusables": [],
+   "imageKey": "w_seafood",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_refrigerator",
+   "kind": "word",
+   "headword": "refrigerator",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.451,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{冷蔵庫|れいぞうこ}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Put the milk in the refrigerator.",
+     "ja": "牛にゅうを{冷蔵庫|れいぞうこ}に入れて。"
+    },
+    {
+     "en": "There is nothing in the refrigerator.",
+     "ja": "{冷蔵庫|れいぞうこ}には何もない。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_refrigerator",
+   "confusables": [],
+   "imageKey": "w_refrigerator",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_suitcase",
+   "kind": "word",
+   "headword": "suitcase",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.444,
+   "themes": [
+    "travel"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "スーツケース",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I packed my suitcase for the trip.",
+     "ja": "旅行のためにスーツケースに物をつめた。"
+    },
+    {
+     "en": "This suitcase is too heavy.",
+     "ja": "このスーツケースは重すぎる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_suitcase",
+   "confusables": [],
+   "imageKey": "w_suitcase",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_beginner",
+   "kind": "word",
+   "headword": "beginner",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.44,
+   "themes": [
+    "free"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{初心者|しょしんしゃ}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "This class is for beginners.",
+     "ja": "このクラスは{初心者|しょしんしゃ}向けだ。"
+    },
+    {
+     "en": "I am a beginner at skiing.",
+     "ja": "わたしはスキーの{初心者|しょしんしゃ}だ。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_begin",
+   "confusables": [],
+   "imageKey": "w_beginner",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_stair",
+   "kind": "word",
+   "headword": "stair",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.407,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "かいだん",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "Don't run on the stairs.",
+     "ja": "かいだんで走らないで。"
+    },
+    {
+     "en": "My room is up the stairs.",
+     "ja": "わたしの{部屋|へや}はかいだんを上がった所だ。"
+    }
+   ],
+   "collocations": [
+    "go up the stairs"
+   ],
+   "familyId": "f_stair",
+   "confusables": [],
+   "imageKey": "w_stair",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_shopper",
+   "kind": "word",
+   "headword": "shopper",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.399,
+   "themes": [
+    "town"
+   ],
+   "abstractness": 2,
+   "jaMeaning": "{買|か}い物をする人",
+   "jaConcept": "店に物を買いに来た人",
+   "examples": [
+    {
+     "en": "The store was full of shoppers.",
+     "ja": "店は{買|か}い物をする人でいっぱいだった。"
+    },
+    {
+     "en": "Many shoppers bring their own bags.",
+     "ja": "{買|か}い物をする人の多くは、自分のふくろを持ってくる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_shopper",
+   "confusables": [
+    "w_customer"
+   ],
+   "imageKey": "w_shopper",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_blackboard",
+   "kind": "word",
+   "headword": "blackboard",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.378,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "黒板",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "The teacher drew a tree on the blackboard.",
+     "ja": "先生が黒板に木をかいた。"
+    },
+    {
+     "en": "Please clean the blackboard.",
+     "ja": "黒板をきれいにしてください。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_blackboard",
+   "confusables": [],
+   "imageKey": "w_blackboard",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_grandparent",
+   "kind": "word",
+   "headword": "grandparent",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.354,
+   "themes": [
+    "home"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{祖父|そふ}か{祖母|そぼ}",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I visited my grandparents in summer.",
+     "ja": "夏に{祖父母|そふぼ}をたずねた。"
+    },
+    {
+     "en": "Every child was with a parent or grandparent.",
+     "ja": "どの子も、親か、{祖父|そふ}か{祖母|そぼ}といっしょだった。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_grandparent",
+   "confusables": [],
+   "imageKey": "w_grandparent",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_schoolwork",
+   "kind": "word",
+   "headword": "schoolwork",
+   "pos": "noun",
+   "band": "pre2",
+   "freqScore": 0.344,
+   "themes": [
+    "school"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "学校の勉強",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I finished my schoolwork before dinner.",
+     "ja": "夕食の前に学校の勉強をおわらせた。"
+    },
+    {
+     "en": "Emma often helps me with my schoolwork.",
+     "ja": "エマはよくわたしの勉強を手つだってくれる。"
+    }
+   ],
+   "collocations": [],
+   "familyId": "f_schoolwork",
+   "confusables": [],
+   "imageKey": "w_schoolwork",
+   "reviewed": true,
+   "basic": true
+  },
+  {
+   "id": "w_stomachache",
+   "kind": "word",
+   "headword": "stomachache",
+   "pos": "noun",
+   "band": "g3",
+   "freqScore": 0.261,
+   "themes": [
+    "health"
+   ],
+   "abstractness": 1,
+   "jaMeaning": "{腹痛|ふくつう}、おなかのいたみ",
+   "jaConcept": null,
+   "examples": [
+    {
+     "en": "I ate too much and had a stomachache.",
+     "ja": "食べすぎておなかがいたくなった。"
+    },
+    {
+     "en": "Tom went home with a stomachache.",
+     "ja": "トムはおなかがいたくて家に帰った。"
+    }
+   ],
+   "collocations": [
+    "have a stomachache"
+   ],
+   "familyId": "f_stomachache",
+   "confusables": [],
+   "imageKey": "w_stomachache",
+   "reviewed": true,
+   "basic": true
   }
  ]
 }

@@ -69,7 +69,15 @@ const IRR = { became: 'become', went: 'go', ate: 'eat', saw: 'see', took: 'take'
   taught: 'teach', felt: 'feel', kept: 'keep', left: 'leave', lost: 'lose', met: 'meet', paid: 'pay', sold: 'sell', sent: 'send',
   built: 'build', heard: 'hear', held: 'hold', meant: 'mean', began: 'begin', broke: 'break', chose: 'choose', fell: 'fall', forgot: 'forget',
   grew: 'grow', hid: 'hide', rose: 'rise', spoke: 'speak', threw: 'throw', understood: 'understand', won: 'win', hung: 'hang', laid: 'lay',
-  forgave: 'forgive', sought: 'seek', shut: 'shut', hit: 'hit', quit: 'quit', worst: 'worst', feet: 'foot' };
+  forgave: 'forgive', sought: 'seek', shut: 'shut', hit: 'hit', quit: 'quit', worst: 'worst', feet: 'foot',
+  drew: 'draw', dug: 'dig', shook: 'shake', stuck: 'stick', spent: 'spend', wore: 'wear', woke: 'wake', fed: 'feed' };
+
+// 選択肢を過去形や複数形にするとき、規則どおりに作れない語。書いていない語は -ed / -s の規則で作る
+const PAST = { ...Object.fromEntries(Object.entries(IRR).filter(([, v]) => !['foot', 'worst'].includes(v)).map(([k, v]) => [v, k])),
+  lend: 'lent', hurt: 'hurt', strike: 'struck' };
+const PLURAL = { foot: 'feet', life: 'lives', wife: 'wives', half: 'halves', series: 'series', clothes: 'clothes' };
+// 最後の子音字を重ねる語（stop → stopped, stopping）
+const DOUBLE = new Set(['admit', 'begin', 'chat', 'dig', 'drop', 'forget', 'grab', 'hit', 'knit', 'nod', 'occur', 'prefer', 'quit', 'run', 'shut', 'stop', 'transfer', 'win', 'wrap']);
 
 export function lemmas(t) {
   const out = new Set([t]);
@@ -91,13 +99,16 @@ export function inflectLike(form, head, other) {
   const h = head.toLowerCase();
   if (f === h) return other;
   const cons = (w) => !/[aeiou]/.test(w.at(-1));
-  if (f.endsWith('ing')) return other.endsWith('e') && !other.endsWith('ee') ? other.slice(0, -1) + 'ing' : other + 'ing';
+  const stem = DOUBLE.has(other) ? other + other.at(-1) : other;
+  if (f.endsWith('ing')) return other.endsWith('e') && !other.endsWith('ee') ? (other === 'lie' ? 'lying' : other.slice(0, -1) + 'ing') : stem + 'ing';
   if (f.endsWith('ed') || (IRR[f] && IRR[f] === h && /^[a-z]+$/.test(f) && !f.endsWith('s'))) {
+    if (PAST[other]) return PAST[other];
     if (other.endsWith('e')) return other + 'd';
     if (other.endsWith('y') && cons(other.slice(0, -1))) return other.slice(0, -1) + 'ied';
-    return other + 'ed';
+    return stem + 'ed';
   }
   if (f.endsWith('s')) {
+    if (PLURAL[other]) return PLURAL[other];
     if (/(s|x|z|ch|sh)$/.test(other)) return other + 'es';
     if (other.endsWith('y') && cons(other.slice(0, -1))) return other.slice(0, -1) + 'ies';
     return other + 's';

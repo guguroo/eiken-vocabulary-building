@@ -104,6 +104,31 @@ async function runDiagnostic() {
   app.querySelector('.go').addEventListener('click', showHome);
 }
 
+// ---------- 基本語チェック（ぼうけんの前に、1日15問まで。1問ごとに記録するので、とちゅうで閉じてもよい） ----------
+async function runCheck() {
+  const ws = srs.checkWords();
+  if (!ws.length) return;
+  app.innerHTML = `<div class="screen center">
+    <h1>ことばチェック</h1>
+    <p>ぼうけんの前に、もう知っている ことばを たしかめよう（${ws.length}問）。<br>知っていた ことばは れんしゅうに 出てこなくなるよ。</p>
+    <p class="small">わからないときは「わからない」をおしてね。</p>
+    <button class="btn primary big go">はじめる</button></div>`;
+  await new Promise((res) => app.querySelector('.go').addEventListener('click', res, { once: true }));
+  const stage = stageEl();
+  let known = 0;
+  for (let i = 0; i < ws.length; i++) {
+    const r = await M.diagnostic(stage, ws[i], i, ws.length, 'ことばチェック');
+    await db.add('answers', { wordId: ws[i].id, mode: 'check', choiceIds: r.choiceIds, chosenId: r.chosenId, correct: r.correct, ms: r.ms, at: Date.now() });
+    if (await srs.recordCheck(ws[i], r) >= 4) known++;
+  }
+  app.innerHTML = `<div class="screen center">
+    <h1>チェック おしまい！</h1>
+    <p class="big-num">${known} <small>/ ${ws.length}</small></p>
+    <p>すぐに わかった ことばの 数だよ。<br>ほかの ことばは、これから れんしゅうしよう。</p>
+    <button class="btn primary big go">ぼうけんへ</button></div>`;
+  await new Promise((res) => app.querySelector('.go').addEventListener('click', res, { once: true }));
+}
+
 function stageEl() {
   app.innerHTML = '<div class="screen play"><div class="stage"></div></div>';
   return app.querySelector('.stage');
@@ -169,6 +194,7 @@ async function showHome() {
     audio.sfx('go');
     app.querySelector('.home').classList.add('depart');   // えらんだ島へ近づいてから始める
     await sleep(700);
+    await runCheck();
     runAdventure(island, false);
   }, { once: true });
   app.querySelector('.extra')?.addEventListener('click', () => { audio.unlock(); runAdventure(island, true); });
@@ -184,7 +210,7 @@ function homeBuddies() {
 
 // ---------- 今日のぼうけん ----------
 async function runAdventure(island, extraOnly) {
-  const plan = await srs.buildSession(island, extraOnly);
+  const plan = await srs.buildSession(island, extraOnly, srs.checkedToday());
   if (!plan.queue.length) {
     app.innerHTML = `<div class="screen center"><p>いまは ふくしゅうする ことばが ないよ。また あしたね！</p><button class="btn primary home-btn">ホームへ</button></div>`;
     app.querySelector('.home-btn').addEventListener('click', showHome);

@@ -56,7 +56,9 @@ function sameMeaning(a, b) { return plain(a.jaMeaning).split('、')[0] === plain
 
 // 正解 w に対して、ほかの選択肢を n-1 個えらぶ
 export async function distractors(w, n, stage) {
-  const pool = state.words.filter((x) => x.id !== w.id && x.pos === w.pos && (!w.familyId || x.familyId !== w.familyId) && !sameMeaning(x, w));
+  // 前置詞・接続詞などは数が少ないので、まとめて1つの品詞として選ぶ
+  const group = (x) => (['noun', 'verb', 'adjective', 'adverb'].includes(x.pos) ? x.pos : 'other');
+  const pool = state.words.filter((x) => x.id !== w.id && group(x) === group(w) && (!w.familyId || x.familyId !== w.familyId) && !sameMeaning(x, w));
   const picked = [];
   const take = (x) => { if (x && !picked.includes(x) && picked.length < n - 1 && pool.includes(x)) picked.push(x); };
   if (stage >= 3) {
@@ -88,14 +90,15 @@ export function dueWords(day = today()) {
 }
 
 export function newCandidates(island) {
-  const fresh = state.words.filter((w) => prog(w.id).stage === 0);
+  const fresh = state.words.filter((w) => prog(w.id).stage === 0 && !isUnchecked(w));
   const inIsland = fresh.filter((w) => primaryTheme(w) === island || (w.themes || []).includes(island));
   return { fresh, inIsland };
 }
 
 // island: 子どもがえらんだ島（テーマ）。extraOnly: おかわり（復習だけ10問）
-export async function buildSession(island, extraOnly = false) {
-  const N = extraOnly ? 10 : state.settings.dailyQuestions;
+export async function buildSession(island, extraOnly = false, checkedToday = 0) {
+  // 基本語チェックをした日は、そのぶん（最大10問）ぼうけんを短くする
+  const N = extraOnly ? 10 : Math.max(15, state.settings.dailyQuestions - Math.min(10, checkedToday));
   const due = dueWords();
   let nNew = 0;
   if (!extraOnly) {
@@ -111,7 +114,8 @@ export async function buildSession(island, extraOnly = false) {
   const { fresh, inIsland } = newCandidates(island);
   const [rg3, rp2] = state.meta.bandRatio;
   const wantG3 = Math.round((nNew * rg3) / (rg3 + rp2));
-  const byFreq = (a, b) => b.freqScore - a.freqScore;
+  // チェックであやしかった基本語を先に、あとは頻度順
+  const byFreq = (a, b) => (prog(b.id).screened ? 1 : 0) - (prog(a.id).screened ? 1 : 0) || b.freqScore - a.freqScore;
   const pick = (list, band, k) => list.filter((w) => w.band === band).sort(byFreq).slice(0, k);
   let news = [...pick(inIsland, 'g3', wantG3), ...pick(inIsland, 'pre2', nNew - wantG3)];
   for (const w of fresh.sort(byFreq)) { if (news.length >= nNew) break; if (!news.includes(w)) news.push(w); }
@@ -241,8 +245,8 @@ export async function saveSession(summary) {
 // ---------- 初回診断 ----------
 
 export function diagnosticWords() {
-  const g3 = state.words.filter((w) => w.band === 'g3').sort((a, b) => b.freqScore - a.freqScore);
-  const p2 = state.words.filter((w) => w.band === 'pre2').sort((a, b) => b.freqScore - a.freqScore);
+  const g3 = state.words.filter((w) => w.band === 'g3' && !w.basic).sort((a, b) => b.freqScore - a.freqScore);
+  const p2 = state.words.filter((w) => w.band === 'pre2' && !w.basic).sort((a, b) => b.freqScore - a.freqScore);
   // 頻度の上から順に、間をあけて取る（似た語ばかりにならないように）
   const spread = (list, k) => list.filter((_, i) => i % Math.max(1, Math.floor(list.length / k)) === 0).slice(0, k);
   return shuffle([...spread(g3, 26), ...spread(p2, 14)]);
@@ -263,6 +267,35 @@ export async function finishDiagnostic(results) {
   state.meta.diagnosticAt = d;
   await saveMeta();
   return acc;
+}
+
+// ---------- 基本語チェック（過去問から足した基本語。知っている語は練習に出さない） ----------
+
+const CHECK_PER_DAY = 15;
+const isUnchecked = (w) => Boolean(w.basic) && prog(w.id).stage === 0 && !prog(w.id).screened;
+export const uncheckedCount = () => state.words.filter(isUnchecked).length;
+export const checkedToday = () => (state.meta.check?.date === today() ? state.meta.check.n : 0);
+
+// 今日チェックする語。よく出る語から。ちからだめしをした日は休み
+export function checkWords() {
+  if (state.meta.diagnosticAt === today()) return [];
+  return state.words.filter(isUnchecked).sort((a, b) => b.freqScore - a.freqScore).slice(0, Math.max(0, CHECK_PER_DAY - checkedToday()));
+}
+
+// すぐ正解＝知っている語（2週間〜2か月後に1回だけ確かめる）、時間のかかった正解＝あしたから復習、
+// まちがい・わからない＝新しい語として、たまごから練習する
+export async function recordCheck(w, { correct, ms }) {
+  const d = today();
+  const p = { ...prog(w.id), screened: d };
+  if (correct) {
+    const known = ms <= fastMs();
+    const wait = known ? 14 + Math.floor(Math.random() * 46) : 1;
+    Object.assign(p, { stage: known ? 4 : 2, due: addDays(d, wait), startedFrom: 'diagnostic', checked: false, seen: true, metAt: d });
+  }
+  await saveProg(p);
+  state.meta.check = { date: d, n: checkedToday() + 1 };
+  await saveMeta();
+  return p.stage;
 }
 
 // ---------- 集計（ずかん・保護者画面） ----------

@@ -85,7 +85,8 @@ async function records(body) {
     <h3>ステージ別の語数（出題対象 ${S.words.length} 語）</h3>
     <table class="tbl"><tr>${c.map((_, i) => `<th>${i}<br><small>${ruby(srs.STAGE_NAME[i])}</small></th>`).join('')}</tr><tr>${c.map((n) => `<td>${n}</td>`).join('')}</tr></table>
     <p class="small">初回診断：${S.meta.diagnosticDone ? `3級帯の正答率 ${Math.round(S.meta.g3Accuracy * 100)}%（${S.meta.diagnosticAt}）→ 新出語の比率 3級帯:準2級帯 = ${S.meta.bandRatio.join(':')}` : 'まだ'}。
-      「すらすら正解」の基準：${(srs.fastMs() / 1000).toFixed(1)} 秒</p>
+      「すらすら正解」の基準：${(srs.fastMs() / 1000).toFixed(1)} 秒。
+      基本語チェックの残り：${srs.uncheckedCount()} 語（1日15問、ぼうけんの前に出ます）</p>
     <h3>日ごとの記録</h3>
     ${sessions.length ? `<table class="tbl"><tr><th>日付</th><th>問題数</th><th>正答率</th><th>新出語</th><th>時間</th><th>その日の分</th></tr>
       ${sessions.slice(0, 14).map((s) => `<tr><td>${s.date}</td><td>${s.questions}</td><td>${s.questions ? Math.round((s.correct / s.questions) * 100) : 0}%</td>

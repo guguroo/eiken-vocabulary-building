@@ -50,7 +50,7 @@ const IRREGULAR = {
   chose: 'choose', chosen: 'choose', drank: 'drink', drove: 'drive', driven: 'drive', fell: 'fall', fallen: 'fall', flew: 'fly', flown: 'fly',
   forgot: 'forget', forgotten: 'forget', froze: 'freeze', frozen: 'freeze', grew: 'grow', grown: 'grow', hid: 'hide', hidden: 'hide',
   rode: 'ride', rang: 'ring', rose: 'rise', sang: 'sing', spoke: 'speak', spoken: 'speak', stole: 'steal', swam: 'swim', threw: 'throw',
-  thrown: 'throw', understood: 'understand', woke: 'wake', wore: 'wear', worn: 'wear', won: 'win', children: 'child', men: 'man',
+  thrown: 'throw', drew: 'draw', drawn: 'draw', dug: 'dig', shook: 'shake', shaken: 'shake', stuck: 'stick', understood: 'understand', woke: 'wake', wore: 'wear', worn: 'wear', won: 'win', children: 'child', men: 'man',
   women: 'woman', people: 'person', feet: 'foot', teeth: 'tooth', mice: 'mouse', better: 'good', best: 'good', worse: 'bad', worst: 'bad',
   more: 'much', most: 'much', less: 'little', least: 'little', i: 'i', me: 'i', my: 'my', mine: 'mine', him: 'he', his: 'he', her: 'she',
   them: 'they', their: 'they', us: 'we', our: 'we', 'cannot': 'can', "can't": 'can', "won't": 'will', "don't": 'do', "doesn't": 'do', "didn't": 'do',
@@ -252,6 +252,8 @@ if (jsonPath) {
       confusables: (w.confusables || '').split(';').filter(Boolean),
       imageKey: w.image_key || w.id,
       reviewed: w.reviewed === 'true',
+      // 過去問から足した基本語。アプリは先に短いチェックをして、あやしい語だけを練習に回す
+      ...(w.notes?.startsWith('Claude基本語') && { basic: true }),
     }));
   writeFileSync(jsonPath, JSON.stringify({ generatedAt: new Date().toISOString(), count: out.length, words: out }, null, 1));
   console.log(`JSON に ${out.length} 語を書き出した：${jsonPath}`);

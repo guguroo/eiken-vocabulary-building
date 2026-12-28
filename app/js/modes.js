@@ -320,9 +320,9 @@ export async function kikitori(stage, w) {
 }
 
 // ---------- 初回診断の1問（英語→意味。わからないボタンつき） ----------
-export async function diagnostic(stage, w, i, n) {
+export async function diagnostic(stage, w, i, n, title = 'ちからだめし') {
   const ds = await distractors(w, 4, 0);
-  const q = frame(stage, `ちからだめし ${i + 1} / ${n}`,
+  const q = frame(stage, `${title} ${i + 1} / ${n}`,
     `<div class="bar"><i style="width:${(i / n) * 100}%"></i></div><div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`);
   wireSpeak(q);
   const opts = shuffle([w, ...ds]).map((x) => ({ id: x.id, html: ruby(x.jaMeaning.split('、')[0]) }));
