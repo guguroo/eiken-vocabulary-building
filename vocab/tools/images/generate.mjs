@@ -34,7 +34,8 @@ const STYLE = "Flat cartoon illustration in the style of a children's manga or T
 const COMMON = [
   'It must be easy to understand at thumbnail size: one clear idea, large subject, centered, few details.',
   'Plain white background with only the props the scene needs.',
-  'Absolutely no text, letters, numbers, speech bubbles, logos or watermarks.',
+  'Absolutely no text, letters, numbers, speech bubbles, logos or watermarks, except a symbol the scene explicitly asks for.',
+  'Children look about 8 to 11 years old, like elementary school pupils, not toddlers, unless the scene says otherwise.',
   'Any people are modestly dressed, ordinary original characters. Do not imitate any existing character, brand or artist.',
   'Any map, country shape, flag or public building is invented and does not resemble a real one, unless the scene names it.',
 ].join(' ');

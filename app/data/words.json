@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T14:35:32.130Z",
+ "generatedAt": "2026-12-28T14:43:46.028Z",
  "count": 795,
  "words": [
   {
@@ -16051,8 +16051,8 @@
    "jaConcept": "a few は「少しある」、few は「ほとんどない」",
    "examples": [
     {
-     "en": "I have a few friends in Canada.",
-     "ja": "カナダに友だちが少しいる。"
+     "en": "I have a few English books.",
+     "ja": "{英語|えいご}の本を何さつか持っている。"
     },
     {
      "en": "Few people know this place.",
@@ -17792,19 +17792,19 @@
    "id": "w_behind",
    "kind": "word",
    "headword": "behind",
-   "pos": "adverb",
+   "pos": "preposition",
    "band": "g3",
    "freqScore": 0.661,
    "themes": [
     "town"
    ],
    "abstractness": 1,
-   "jaMeaning": "後ろに、後ろから",
+   "jaMeaning": "〜の後ろに",
    "jaConcept": null,
    "examples": [
     {
-     "en": "Someone is walking behind.",
-     "ja": "だれかが後ろを歩いている。"
+     "en": "The dog is walking behind me.",
+     "ja": "犬がわたしの後ろを歩いている。"
     },
     {
      "en": "The cat is hiding behind the door.",
@@ -22277,8 +22277,8 @@
    "jaConcept": "声や音がまったくないようす",
    "examples": [
     {
-     "en": "Everyone was silent during the test.",
-     "ja": "テストの間、みんなだまっていた。"
+     "en": "Everyone was silent during the class.",
+     "ja": "{授業|じゅぎょう}の間、みんなだまっていた。"
     },
     {
      "en": "The house was dark and silent.",
