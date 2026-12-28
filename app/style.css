@@ -94,7 +94,7 @@ b { color: var(--main-d); }
 .kd { width: 120px; height: 120px; }
 
 .egg-area { cursor: pointer; display: flex; flex-direction: column; align-items: center; }
-.egg-area .kd { width: 180px; height: 180px; animation: wobble 1.2s infinite; }
+.egg-area .kd { width: 230px; height: 230px; animation: wobble 1.2s infinite; }
 .egg-area .hint { color: var(--sub); }
 .meet { display: flex; gap: 24px; align-items: center; text-align: left; max-width: 900px; }
 .meet-text { display: flex; flex-direction: column; gap: 6px; }
@@ -109,8 +109,13 @@ b { color: var(--main-d); }
 .foe { display: flex; flex-direction: column; align-items: center; }
 .foe .kd { width: 96px; height: 96px; }
 .foe.hit .kd { animation: shake .4s; }
-.hp { width: 96px; height: 10px; background: #eee; border-radius: 5px; overflow: hidden; }
-.hp i { display: block; height: 100%; background: #7e57c2; transition: width .4s; }
+/* もやもやのゲージ。枠の全体が満タン。へった1目もりは、黄色く光ってから消えて暗く残る */
+.hp { position: relative; display: flex; width: 150px; height: 24px; margin-top: 2px; border: 3px solid #37274f; border-radius: 12px; background: #6b6078; box-shadow: 0 0 0 2px #fff; overflow: hidden; }
+.hp-lost, .hp-now { position: absolute; inset: 0; transform: scaleX(var(--hp)); transform-origin: 0 50%; }
+.hp-lost { background: #ffee58; transition: transform .5s .75s ease-in; }
+.hp-now { background: linear-gradient(rgba(255, 255, 255, .45), transparent 55%) var(--hp-color); transition: transform .12s .3s; }
+.hp-cell { position: relative; flex: 1; border-right: 2px solid #37274f; }
+.hp-cell:last-child { border-right: 0; }
 
 .sentence { font-family: var(--en); font-size: 30px; line-height: 1.6; }
 .blank { display: inline-block; min-width: 150px; border-bottom: 4px solid var(--main); margin: 0 6px; background: #fff; border-radius: 8px 8px 0 0; text-align: center; }
@@ -187,7 +192,7 @@ label.btn { display: inline-flex; align-items: center; }
 @media (max-height: 640px) {
   .q { gap: 6px; }
   .choice { min-height: 64px; font-size: 20px; }
-  .egg-area .kd { width: 140px; height: 140px; }
+  .egg-area .kd { width: 210px; height: 210px; }
   .headword { font-size: 34px; }
   .ex { font-size: 22px; }
 }
@@ -248,11 +253,42 @@ b { font-weight: 800; }
 .sentence.shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 213, 79, .7), transparent); opacity: 0; animation: shine .7s; }
 .sentence.shine .blank { animation: bounce .4s; }
 
-.egg-area .kd.knock { animation: knock .3s; }
-.egg-area .hint { min-height: 30px; }
+/* たまご。タップのたびにひびがのび（ck1〜3）、すきまの光（leak）が強くなり、最後に割れて光があふれる */
+.egg-area .hint { min-height: 48px; line-height: 48px; }
+.q { isolation: isolate; }   /* たまごの光（z-index: -1）を、文字のうしろ・画面の前に置く */
+.egg-body { position: relative; }
+.egg { overflow: visible; }
+.egg .ck, .egg .egg-white { opacity: 0; }
+.egg.c1 .ck1, .egg.c2 .ck2, .egg.c3 .ck3 { opacity: 1; }
+.ck path { fill: none; stroke-linejoin: round; stroke-dasharray: 1 2; }
+.ck .line { stroke: #6d4c41; stroke-width: 2.6; }
+.ck .leak { stroke: #ffd600; stroke-width: 7; opacity: .25; transition: opacity .3s; }
+.egg.c2 .leak { opacity: .55; }
+.egg.c3 .leak { opacity: 1; }
+.egg.c1 .ck1 path, .egg.c2 .ck2 path, .egg.c3 .ck3 path { animation: draw .2s var(--d) ease-out both; }
+.egg-body::before { content: ""; position: absolute; z-index: -1; inset: -45%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 236, 130, .95) 20%, rgba(255, 241, 170, 0) 68%); opacity: 0; transform: scale(.6); transition: opacity .4s, transform .8s; }
+.k2 .egg-body::before { opacity: .45; transform: scale(.75); }
+.k3 .egg-body::before { opacity: .8; transform: scale(.9); }
+.swell .egg-body::before { opacity: 1; transform: scale(1.1); }
+.hatched .egg-body::before { display: none; }
+.egg-area.swell .egg { animation: swell .8s ease-in both; }
+.swell .egg-white { animation: whiten .8s ease-in both; }
+.shard, .mote { position: fixed; pointer-events: none; z-index: 41; }
+.shard { overflow: visible; }
+.mote { clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
 .hatch { position: relative; }
-.egg-area .hatch .kd { animation: popout .8s; }
-.flash { position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, #fff 0 30%, rgba(255, 249, 196, 0) 70%); opacity: 0; animation: flash .6s; z-index: 1; }
+.egg-area .hatch .kd { animation: born 1s cubic-bezier(.3, .8, .4, 1), joy .5s 1.1s ease-in-out 3; transform-origin: 50% 90%; }
+.egg-area .hatch .half { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 50%; }
+.egg-area .hatch .half.top { animation: lid .95s cubic-bezier(.2, .6, .5, 1); }
+.egg-area .hatch .half.bottom { animation: cup 1.1s ease-in; }
+/* 光は画面いっぱいに広げる。fixed なので、はみ出してもスクロールは出ない */
+.halo, .god-rays { position: fixed; left: var(--x); top: var(--y); z-index: -1; border-radius: 50%; pointer-events: none; }
+.halo { width: 1100px; height: 1100px; margin: -550px; background: radial-gradient(circle, #fff 0 8%, rgba(255, 241, 150, .95) 22%, rgba(255, 213, 120, .5) 45%, rgba(255, 224, 178, 0) 70%); animation: open-light .7s cubic-bezier(.1, .8, .3, 1); }
+/* 半分の大きさで描いて2倍に広げる（描く量を減らして軽くする） */
+.god-rays { width: 500px; height: 500px; margin: -250px; transform: scale(2); will-change: transform; background: repeating-conic-gradient(rgba(255, 255, 255, .85) 0 7deg, transparent 7deg 24deg); -webkit-mask: radial-gradient(circle, #000 10%, transparent 68%); mask: radial-gradient(circle, #000 10%, transparent 68%); animation: rays-in 14s linear; }
+.god-rays.two { background: repeating-conic-gradient(rgba(255, 202, 40, .5) 0 5deg, transparent 5deg 36deg); animation: rays-in 20s linear reverse; }
+.flash { position: fixed; inset: 0; z-index: 42; pointer-events: none; background: radial-gradient(circle at var(--x) var(--y), #fff 0 25%, #fff8e1 60%, rgba(255, 236, 179, .8)); opacity: 0; animation: whiteout 1s ease-out; }
+.hatched .hint { font-size: 36px; color: #e65100; -webkit-text-stroke: 8px #fff; paint-order: stroke fill; animation: letter .5s .35s both; }
 .join-kd { display: inline-block; z-index: 3; }
 .joined .kd { animation: pop .6s, sway .5s .6s 3; }
 .book { position: absolute; right: 12px; top: 0; font-size: 48px; animation: pop .3s; }
@@ -311,6 +347,15 @@ b { font-weight: 800; }
 .home.depart .island:not(.sel), .home.depart header, .home.depart footer { opacity: 0; transition: opacity .4s; }
 .home.depart .island.sel { animation: approach .7s ease-in both; z-index: 5; }
 
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes swell { 70% { transform: scale(1.06); } 100% { transform: scale(1.14); } }
+@keyframes whiten { from { opacity: 0; } to { opacity: .9; } }
+@keyframes born { 0% { transform: translateY(14px) scale(.45); } 45% { transform: translateY(-46px) scale(1.12, 1.2); } 75% { transform: translateY(0) scale(1.14, .86); } }
+@keyframes joy { 50% { transform: translateY(-16px) scale(.97, 1.05) rotate(4deg); } }
+@keyframes lid { 0% { transform: none; opacity: 1; } 65% { opacity: 1; } 100% { transform: translate(150px, -190px) rotate(230deg); opacity: 0; } }
+@keyframes cup { 0%, 45% { transform: none; opacity: 1; } 60% { transform: scale(1.04, .94); opacity: 1; } 100% { transform: translateY(60px) scale(1.05, .8); opacity: 0; } }
+@keyframes open-light { from { transform: scale(.12); } }
+@keyframes rays-in { from { transform: rotate(0) scale(2); } to { transform: rotate(360deg) scale(2); } }
 @keyframes bounce { 40% { transform: scale(1.07); } }
 @keyframes hop { 0%, 100% { transform: translateY(0) scale(1.05, .92); } 50% { transform: translateY(-26px) scale(.96, 1.06); } }
 @keyframes flip { 50% { transform: translateY(-40px) rotate(360deg); } 100% { transform: rotate(720deg); } }
@@ -328,9 +373,7 @@ b { font-weight: 800; }
 @keyframes knockback { 35% { transform: translateX(28px) rotate(14deg) scale(.92); } }
 @keyframes leave { 20% { transform: translate(0, -14px); } 100% { transform: translate(-60vw, 0); } }
 @keyframes shine { 0% { transform: translateX(-100%); opacity: 1; } 100% { transform: translateX(100%); opacity: 1; } }
-@keyframes knock { 25% { transform: rotate(-12deg) scale(1.06); } 75% { transform: rotate(12deg) scale(1.06); } }
-@keyframes popout { 0% { transform: scale(.2); } 50% { transform: translateY(-50px) scale(1.2); } 75% { transform: scale(1.1, .85); } }
-@keyframes flash { 0% { opacity: 1; transform: scale(.4); } 100% { opacity: 0; transform: scale(1.6); } }
+@keyframes whiteout { 0%, 12% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes sway { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
 @keyframes rise { from { transform: translateY(80px) scale(.3); opacity: 0; } }
 @keyframes melt { 0% { opacity: 1; } 40% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: translateY(-60px) scale(1.7); } }

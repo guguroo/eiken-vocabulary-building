@@ -75,7 +75,7 @@ export function scene(html, ms, sound) {
 // もやもやが何かの説明（はじめて会ったときだけ）
 export function monsterIntro() {
   const ov = el(`<div class="overlay"><div class="panel foe-intro"><h2>もやもやが あらわれた！</h2>
-    <div class="foe-intro-row"><div class="foe">${K.monster(1)}<div class="hp"><i style="width:100%"></i></div></div>
+    <div class="foe-intro-row"><div class="foe">${K.monster(1)}${K.gauge(5, 5)}</div>
       <p>ことばを <b>もっていってしまう</b> あいてだよ。<br>せいかいすると、下の <b>ゲージ</b>が へるよ。<br>ゲージが なくなったら、もやもやが 晴れる！</p></div>
     <button class="btn primary ok">わかった！</button></div></div>`);
   document.body.appendChild(ov);
@@ -111,25 +111,86 @@ export function islandOpened(theme) {
   return p;
 }
 
-// たまごを3回たたくと、われて、ことだまが飛び出す
+// からのかけらが飛び散って落ちる。(x, y) は画面の上の位置
+const SHARDS = ['M2 4 L18 1 L14 17Z', 'M1 9 L10 1 L19 8 L12 18Z', 'M3 2 L17 6 L9 19Z', 'M2 7 L15 2 L18 13 L7 17Z'];
+function shards(x, y, n, power) {
+  if (reduced()) return;
+  for (let i = 0; i < n; i++) {
+    const s = el(`<svg class="shard" viewBox="0 0 20 20"><path d="${SHARDS[i % SHARDS.length]}" fill="${i % 3 ? '#fff1c9' : '#ffd97a'}" stroke="#ffb300" stroke-width="1.5" stroke-linejoin="round"/></svg>`);
+    const size = 10 + Math.random() * 16, a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.5;
+    const v = power * (0.6 + Math.random() * 0.8), vx = Math.cos(a) * v, vy = Math.sin(a) * v - power * 0.35, turn = (Math.random() - 0.5) * 1100;
+    s.style.cssText = `left:${x - size / 2}px; top:${y - size / 2}px; width:${size}px; height:${size}px`;
+    document.body.appendChild(s);
+    const life = 0.75 + Math.random() * 0.35;
+    // 投げ上げて落ちる線を、短い直線をつないで作る
+    const frames = [...Array(9)].map((_, k) => {
+      const t = (k / 8) * life;
+      return { transform: `translate(${vx * t}px, ${vy * t + 620 * t * t}px) rotate(${turn * t}deg)`, opacity: k < 7 ? 1 : (8 - k) * 0.6 };
+    });
+    s.animate(frames, { duration: life * 1000 }).onfinish = () => s.remove();
+  }
+}
+
+// 光のつぶが、まわりからゆっくり上がっていく
+function glitter(x, y, n) {
+  if (reduced()) return;
+  for (let i = 0; i < n; i++) {
+    const s = el('<i class="mote"></i>');
+    const size = 10 + Math.random() * 18, dx = (Math.random() - 0.5) * 520, dy = Math.random() * 150 - 20, up = 130 + Math.random() * 150;
+    s.style.cssText = `left:${x + dx}px; top:${y + dy}px; width:${size}px; height:${size}px; background:${['#fff', '#ffe082', '#ffccbc', '#fff59d', '#f8bbd0'][i % 5]}`;
+    document.body.appendChild(s);
+    s.animate([
+      { transform: 'translateY(0) scale(0)', opacity: 0 },
+      { transform: `translateY(${-up * 0.3}px) scale(1.1) rotate(40deg)`, opacity: 1, offset: 0.3 },
+      { transform: `translateY(${-up * 0.65}px) scale(.6) rotate(80deg)`, opacity: 0.8, offset: 0.65 },
+      { transform: `translateY(${-up}px) scale(0) rotate(120deg)`, opacity: 0 },
+    ], { duration: 1300 + Math.random() * 700, delay: Math.random() * 700, fill: 'both' }).onfinish = () => s.remove();
+  }
+}
+
+function shake(e, power, ms) {
+  if (reduced()) return;
+  const n = Math.round(ms / 45);
+  e.animate([...Array(n + 1)].map((_, i) => {
+    const k = i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * power * (ms > 500 ? 0.4 + 0.6 * (i / n) : 1 - i / n);   // 長いときはだんだん強く、短いときはだんだん弱く
+    return { transform: `translateX(${k * 0.7}px) rotate(${k}deg)` };
+  }), { duration: ms, composite: 'add' });   // ゆれる動きに足す
+}
+
+// たまごを3回たたくと、ひびが広がり、光があふれて、ことだまが生まれる
 export async function hatch(area, w) {
-  const hint = area.querySelector('.hint');
+  const hint = area.querySelector('.hint'), body = area.querySelector('.egg-body'), shell = body.querySelector('.egg');
+  const at = (px, py) => { const r = body.getBoundingClientRect(); return [r.left + r.width * px, r.top + r.height * py]; };
   for (let k = 1; k <= 3; k++) {
     await new Promise((res) => area.addEventListener('click', res, { once: true }));
     audio.unlock();
-    area.querySelector('.kd').outerHTML = K.egg(k);
-    area.querySelector('.kd').classList.add('knock');
+    area.classList.add(`k${k}`);
+    shell.classList.add(`c${k}`);
+    shake(shell, 5 + k * 3, 260 + k * 60);
     audio.sfx('crack', { level: k });
-    hint.textContent = k === 1 ? 'もう いちど！' : 'あと すこし！';
+    shards(...at(0.5, 0.52), 3 + k * 2, 170 + k * 40);
+    if (k > 1) { shards(...at(0.3, 0.52), k, 170); shards(...at(0.7, 0.5), k, 170); }
+    hint.textContent = ['もう いちど！', 'あと すこし！', ''][k - 1];
   }
-  hint.textContent = '';
-  await sleep(300);
+  await sleep(380);
   if (!area.isConnected) return;
+  // 光がもれて、ふるえがだんだん強くなる
+  area.classList.add('swell');
+  shake(shell, 9, 800);
+  audio.sfx('swell');
+  await sleep(800);
+  if (!area.isConnected) return;
+  const [x, y] = at(0.5, 0.5);
   area.classList.add('hatched');
-  area.querySelector('.kd').outerHTML = `<div class="hatch"><i class="flash"></i>${K.svg(w, 1)}</div>`;
+  body.innerHTML = `<div class="hatch" style="--x:${x}px; --y:${y}px"><i class="halo"></i><i class="god-rays"></i><i class="god-rays two"></i>${K.svg(w, 1)}${K.eggHalf(false)}${K.eggHalf(true)}<i class="flash"></i></div>`;
+  hint.textContent = 'うまれた！';
   audio.sfx('hatch');
-  burst(area, 14, 170);
-  await sleep(1300);
+  shards(x, y, 22, 360);
+  setTimeout(() => burst(body, 12, 210), 180);
+  glitter(x, y, 24);
+  // 見とれる時間をとる。2回目からは待ちきれないこともあるので、少したったらタップで先へ進める
+  await Promise.race([sleep(2900), sleep(1100).then(() => new Promise((res) => area.addEventListener('click', res, { once: true })))]);
+  audio.stopSfx();
 }
 
 // 今日の分を進む道。from〜to は 0〜1

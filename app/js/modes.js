@@ -149,7 +149,7 @@ function frame(stage, title, body) {
 
 // ---------- ことばのたまご（新しい語との出会い） ----------
 export async function egg(stage, w) {
-  const q = frame(stage, 'あたらしいことだまのたまごを見つけた！', `<div class="egg-area">${K.egg()}<div class="hint">たまごを 3回 タップしてね</div></div>`);
+  const q = frame(stage, 'あたらしいことだまのたまごを見つけた！', `<div class="egg-area"><div class="egg-body">${K.egg()}</div><div class="hint">たまごを 3回 タップしてね</div></div>`);
   await fx.hatch(q.querySelector('.egg-area'), w);
   const ex = w.examples[0];
   q.querySelector('.egg-area').outerHTML = `<div class="meet">
@@ -222,7 +222,7 @@ export async function imi(stage, w, reverse = false) {
     ? `<div class="prompt ja-prompt">${ruby(w.jaMeaning)}</div>`
     : `<div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`;
   const q = frame(stage, reverse ? 'この いみの <ruby>英語<rt>えいご</rt></ruby>は どれ？' : 'この ことばの いみは どれ？',
-    `<div class="battle"><div class="foe ${battle.fresh ? 'enter' : ''}">${K.monster(hp, battle.n)}<div class="foe-name">もやもや</div><div class="hp"><i style="width:${hp * 100}%"></i></div></div>${prompt}</div>`);
+    `<div class="battle"><div class="foe ${battle.fresh ? 'enter' : ''}">${K.monster(hp, battle.n)}<div class="foe-name">もやもや</div>${K.gauge(battle.hp, battle.max)}</div>${prompt}</div>`);
   battle.fresh = false;
   wireSpeak(q);
   if (!reverse) audio.play(w.id, w.headword);
@@ -232,7 +232,7 @@ export async function imi(stage, w, reverse = false) {
     battle.hp = Math.max(0, battle.hp - 1);
     const foe = q.querySelector('.foe');
     foe.classList.add('hit');
-    foe.querySelector('.hp i').style.width = `${(battle.hp / battle.max) * 100}%`;
+    K.setGauge(foe.querySelector('.hp'), battle.hp, battle.max);
   }
   await feedback(q, w, r, { battle: true });
   if (battle.hp === 0) {

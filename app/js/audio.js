@@ -77,9 +77,15 @@ export function ended() {
 }
 
 // ---------- 効果音（ファイル不要。プログラムで音を作る） ----------
-// 1音は [波形, 高さHz, 始まり秒, 長さ秒, 大きさ, 終わりの高さHz]。波形 noise は風や煙の音（高さはこもり具合）
-const T = 'triangle', S = 'sine', N = 'noise';
+// 1音は [波形, 高さHz, 始まり秒, 長さ秒, 大きさ, 終わりの高さHz]。波形 noise は風や煙の音（高さはこもり具合）。
+// crisp は「カリッ」という短くかわいた音（高さのあたりだけを残した雑音）。7つ目に秒を書くと、そのぶんゆっくり大きくなる
+const T = 'triangle', S = 'sine', N = 'noise', C = 'crisp';
 const up = (fs, step, dur, vol = 0.22, type = T) => fs.map((f, i) => [type, f, i * step, dur, vol]);
+// 「カリカリ」「パリパリ」。細かい音を不ぞろいな間で n 個ならべる。はじめは密で、だんだんまばらになる
+const crackle = (n, len, vol, at = 0) => [...Array(n)].map((_, i) => {
+  const t = i / n;
+  return [C, 1700 + Math.random() * 3600, at + len * (t ** 1.4 + Math.random() * 0.6 / n), 0.015 + Math.random() * 0.035, vol * (1 - t * 0.6) * (0.5 + Math.random() * 0.5)];
+});
 const SOUNDS = {
   tap: () => [[S, 620, 0, 0.07, 0.12, 820]],
   // れんぞく正解で1段ずつ高くなる（ドレミソラドレミソラ。10問で上がりきる）
@@ -92,8 +98,17 @@ const SOUNDS = {
   ng: () => [[S, 390, 0, 0.3, 0.2, 290]],
   back: () => up([1319, 1760, 2093], 0.07, 0.2, 0.09, S).map((n) => { n[2] += 0.2; return n; }),
   snap: () => [[T, 900, 0, 0.05, 0.2], [T, 1350, 0.05, 0.07, 0.16]],
-  crack: ({ level = 1 }) => [[N, 1800 + level * 500, 0, 0.07, 0.3], [T, 260 + level * 60, 0, 0.09, 0.2]],
-  hatch: () => [[N, 3000, 0, 0.18, 0.25], ...up([523, 659, 784, 1047], 0.1, 0.32)],
+  // コツンとたたく音のあとに、からがカリカリ割れる音。回を追うごとに長く、はでになる
+  crack: ({ level = 1 }) => [[S, 330 - level * 30, 0, 0.07, 0.3, 150], [C, 2400, 0, 0.03, 1.1], ...crackle(8 + level * 5, 0.24 + level * 0.1, 1.9, 0.035)],
+  // 生まれる直前。光がもれて高まっていく
+  swell: () => [[S, 262, 0, 0.8, 0.14, 1047, 0.6], [S, 392, 0, 0.8, 0.1, 1568, 0.6], [N, 500, 0, 0.8, 0.12, 5000, 0.6],
+    ...[...Array(12)].map((_, i) => [C, 2000 + Math.random() * 3000, 0.8 * (i / 12) ** 0.7, 0.025, 0.5 + i * 0.1])],
+  // からがパリンと開き、明るい和音がひろがって、鈴がきらきらのぼる
+  hatch: () => [[S, 170, 0, 0.18, 0.35, 60], [N, 6000, 0, 0.3, 0.2, 900], ...crackle(20, 0.45, 1.6),
+    ...[262, 392, 523, 659, 784].map((f) => [T, f, 0.06, 2.4, 0.075, 0, 0.12]),
+    ...[523, 659, 784, 1047, 1319, 1568, 2093].map((f, i) => [S, f, 0.12 + i * 0.075, 0.8, 0.13]),
+    ...[2093, 2637, 3136, 2637, 3136, 4186].map((f, i) => [S, f, 0.85 + i * 0.16, 0.6, 0.045]),
+    [T, 1047, 0.75, 1.2, 0.1], [T, 1319, 0.75, 1.2, 0.08]],
   join: () => up([784, 988, 1175], 0.09, 0.22, 0.18),
   appear: () => [[S, 220, 0, 0.5, 0.25, 330], [S, 262, 0.3, 0.45, 0.2, 196]],
   clear: () => [[N, 900, 0, 0.7, 0.16, 3500], ...up([523, 659, 784, 1047, 784, 1047], 0.13, 0.3).map((n) => { n[2] += 0.45; return n; })],
@@ -127,19 +142,20 @@ export function sfx(kind, opts = {}) {
   if (!sfxOut) { sfxOut = ctx.createGain(); sfxOut.connect(ctx.destination); }
   sfxOut.gain.value = sfxVol;
   const t0 = ctx.currentTime;
-  for (const [type, freq, at, dur, vol, to] of SOUNDS[kind](opts)) {
+  for (const [type, freq, at, dur, vol, to, attack] of SOUNDS[kind](opts)) {
     const t = t0 + at;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.02, dur / 3));
+    g.gain.exponentialRampToValueAtTime(vol, t + (attack || (type === C ? 0.001 : Math.min(0.02, dur / 3))));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     let src;
-    if (type === N) {
+    if (type === N || type === C) {
       src = ctx.createBufferSource();
       src.buffer = noise();
       src.loop = true;
       const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
+      lp.type = type === C ? 'bandpass' : 'lowpass';
+      if (type === C) lp.Q.value = 2;
       lp.frequency.setValueAtTime(freq, t);
       if (to) lp.frequency.exponentialRampToValueAtTime(to, t + dur);
       src.connect(lp).connect(g);
@@ -151,7 +167,7 @@ export function sfx(kind, opts = {}) {
       src.connect(g);
     }
     g.connect(sfxOut);
-    src.start(t);
+    if (type === C) src.start(t, Math.random() * 0.4); else src.start(t);   // 毎回ちがうところから鳴らして、同じ音が続かないように
     src.stop(t + dur + 0.02);
   }
 }
