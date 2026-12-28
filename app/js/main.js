@@ -297,7 +297,8 @@ function zukanDetail(w) {
   const ov = el(`<div class="overlay"><div class="panel detail">
     <div class="d-top">${K.svg(w, s)}<div><div class="headword">${esc(w.headword)} <button class="speak" data-k="${w.id}">🔊</button></div>
       <div class="ja">${ruby(w.jaMeaning)}</div><div class="small">${ruby(srs.STAGE_NAME[s])}（ステージ ${s}）</div></div></div>
-    ${w.examples.map((ex, i) => `<div class="ex">${esc(ex.en)} <button class="speak" data-k="${w.id}_ex${i + 1}" data-t="${esc(ex.en)}">🔊</button><br><span class="ja">${ruby(ex.ja)}</span></div>`).join('')}
+    ${M.picture(w)}
+    ${w.examples.map((ex) => `<div class="ex">${esc(ex.en)} <button class="speak" data-k="${ex.key}" data-t="${esc(ex.en)}">🔊</button><br><span class="ja">${ruby(ex.ja)}</span></div>`).join('')}
     ${w.collocations.length ? `<div class="small">よく いっしょに 使う：${esc(w.collocations.join(' / '))}</div>` : ''}
     <button class="btn primary close">とじる</button></div></div>`);
   document.body.appendChild(ov);

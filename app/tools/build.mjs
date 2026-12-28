@@ -9,7 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, readdirSync, statSync, existsSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { join, relative } from 'node:path';
+import { join, parse, relative } from 'node:path';
 
 const all = process.argv.includes('--all');
 if (!existsSync('app/data')) mkdirSync('app/data');
@@ -24,7 +24,7 @@ try {
   process.exit(1);
 }
 
-// 音声と絵の一覧。アプリはこれを見て、あるファイルだけ使う（無い語は仮の絵・端末の読み上げ）
+// 音声と絵の一覧。アプリはこれを見て、あるファイルだけ使う（無い語は絵なし・端末の読み上げ）
 const audioDir = 'app/audio';
 const imageDir = 'app/images';
 for (const d of [audioDir, imageDir]) if (!existsSync(d)) mkdirSync(d);
@@ -32,10 +32,12 @@ const audio = readdirSync(audioDir).filter((f) => f.endsWith('.mp3')).map((f) =>
 // 音声は「キー: 中身のハッシュ」。端末は音声をずっとキャッシュするので、差しかえを版で見分ける
 const audioVer = (k) => createHash('sha256').update(readFileSync(join(audioDir, `${k}.mp3`))).digest('hex').slice(0, 8);
 writeFileSync(join(audioDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(audio.map((k) => [k, audioVer(k)])) }));
-// 絵は「ファイル名: 中身のハッシュ」
+// 絵は「ファイル名: 中身のハッシュ」。ex2 は、絵が2つ目の例文に合う語（vocab/image_fit.csv）
 const images = readdirSync(imageDir).filter((f) => /\.(webp|png|svg)$/.test(f)).sort();
+const ex2 = readFileSync('vocab/image_fit.csv', 'utf8').split(/\r?\n/).slice(1).map((l) => l.split(','))
+  .filter(([id, example]) => example === '2' && images.some((f) => parse(f).name === id)).map(([id]) => id);
 const imageVer = (f) => createHash('sha256').update(readFileSync(join(imageDir, f))).digest('hex').slice(0, 8);
-writeFileSync(join(imageDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(images.map((f) => [f, imageVer(f)])) }));
+writeFileSync(join(imageDir, 'index.json'), JSON.stringify({ files: Object.fromEntries(images.map((f) => [f, imageVer(f)])), ex2 }));
 console.log(`音声 ${audio.length} 件、絵 ${images.length} 件を index.json に書いた`);
 
 // キャッシュ名＝アプリのファイルの中身のハッシュ。中身が変わったときだけ端末側で更新が入る

@@ -3,13 +3,17 @@
 import { esc, ruby, shuffle, el, sleep, inflectLike } from './util.js';
 import * as audio from './audio.js';
 import * as K from './kotodama.js';
-import { distractors, sentenceWithBlank, prog, fastMs } from './srs.js';
+import { distractors, sentenceWithBlank, prog, fastMs, state } from './srs.js';
 
 let images = new Map(); // 語の絵のキー → URL（?v= は中身の版。差しかえたら変わる）
 export async function initImages() {
   try {
     const r = await fetch('images/index.json', { cache: 'no-cache' });
-    if (r.ok) images = new Map(Object.entries((await r.json()).files || {}).map(([f, v]) => [f.replace(/\.\w+$/, ''), `images/${f}?v=${v}`]));
+    const index = r.ok ? await r.json() : {};
+    // 絵が2つ目の例文に合う語は、例文の順を入れかえる（はじめに見せる例文と絵をそろえる。あなうめは残りの例文を使う）
+    const ex2 = new Set(index.ex2);
+    for (const w of state.allWords) if (ex2.has(w.id)) w.examples.reverse();
+    images = new Map(Object.entries(index.files || {}).map(([f, v]) => [f.replace(/\.\w+$/, ''), `images/${f}?v=${v}`]));
   } catch { /* 絵なし */ }
 }
 
@@ -28,7 +32,7 @@ export async function cacheImages() {
 const imageUrl = (w) => images.get(w.imageKey || w.id);
 
 // 例文に添える絵。まだ無い語と、読みこめなかったときは何も出さない
-function picture(w) {
+export function picture(w) {
   const url = imageUrl(w);
   return url ? `<img class="pic" src="${esc(url)}" alt="" onerror="this.remove()">` : '';
 }
@@ -86,7 +90,7 @@ async function feedback(root, w, r, { battle = false } = {}) {
     <div class="ac-word">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
     <div class="ac-ja">${ruby(w.jaMeaning)}</div>
     ${picture(w)}
-    <div class="ac-ex">${highlight(ex.en, w)} ${speakBtn(w.id + '_ex1', ex.en)}<br><span class="ja">${ruby(ex.ja)}</span></div>
+    <div class="ac-ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}<br><span class="ja">${ruby(ex.ja)}</span></div>
     ${battle ? '<div class="note">もやもやがことばを持っていった！あとで取りかえそう</div>' : '<div class="note">あとでもう一度出てくるよ</div>'}
     <button class="btn primary next">つぎへ</button></div>`);
   root.appendChild(more);
@@ -111,7 +115,7 @@ export async function egg(stage, w) {
     <div class="meet-pic">${picture(w)}</div>
     <div class="meet-text">
       <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
-      <div class="ex">${highlight(ex.en, w)} ${speakBtn(w.id + '_ex1', ex.en)}</div>
+      <div class="ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}</div>
       <div class="ja reveal">${ruby(ex.ja)}</div>
       <div class="meaning reveal">いみ：<b>${ruby(w.jaMeaning)}</b></div>
       ${w.jaConcept ? `<div class="concept reveal">💡 ${ruby(w.jaConcept)}</div>` : ''}
@@ -119,7 +123,7 @@ export async function egg(stage, w) {
   q.querySelector('.q-title').textContent = `${w.headword} の ことだまに であった！`;
   q.insertAdjacentHTML('beforeend', '<button class="btn primary got">おぼえた！</button>');
   wireSpeak(q);
-  audio.play(w.id, w.headword).then(() => audio.ended()).then(() => sleep(400)).then(() => audio.play(w.id + '_ex1', ex.en));
+  audio.play(w.id, w.headword).then(() => audio.ended()).then(() => sleep(400)).then(() => audio.play(ex.key, ex.en));
   await new Promise((res) => q.querySelector('.got').addEventListener('click', res, { once: true }));
   audio.stop();
   // 意味と訳をかくしてから聞く（見くらべではなく、思い出して答えるように）
@@ -144,7 +148,7 @@ export async function sayIt(stage, w, joined = false) {
     <div class="q-title">声に出して言ってみよう</div>
     <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
     ${picture(w)}
-    <div class="ex">${highlight(ex.en, w)} ${speakBtn(w.id + '_ex1', ex.en)}</div>
+    <div class="ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}</div>
     <button class="btn primary said">いえた！</button></div>`;
   wireSpeak(stage);
   audio.play(w.id, w.headword);
