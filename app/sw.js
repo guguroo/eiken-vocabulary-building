@@ -3,7 +3,7 @@
 // 単語の絵は、アプリを開いたあとに modes.js の cacheImages() が IMAGE_CACHE へ入れる。
 // VERSION と FILES は app/tools/build.mjs が書きかえる。
 <<<<<<< HEAD
-const VERSION = 'ab1c523db7';
+const VERSION = '8481cd2121';
 =======
 const VERSION = 'b0051985ef';
 >>>>>>> origin/claude/project-thread-fpw17h
