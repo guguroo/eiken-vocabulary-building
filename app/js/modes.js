@@ -117,9 +117,9 @@ async function feedback(root, w, r, { battle = false } = {}) {
     }
     if (battle) {
       audio.sfx('hit');
-      fx.flyTo(buddy, root.querySelector('.foe'), { ms: 650, scale: 0.9, back: true });
+      fx.flyTo(buddy, root.querySelector('.foe'), { ms: 1300, scale: 1, back: true });
     }
-    await sleep(900);
+    await sleep(battle ? 1350 : 900);   // こうげきは、道具をふりおろして もどるまで待つ
     return;
   }
   if (battle) {

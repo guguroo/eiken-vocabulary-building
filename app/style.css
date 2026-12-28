@@ -112,8 +112,8 @@ b { color: var(--main-d); }
 /* もやもやのゲージ。枠の全体が満タン。へった1目もりは、黄色く光ってから消えて暗く残る */
 .hp { position: relative; display: flex; width: 150px; height: 24px; margin-top: 2px; border: 3px solid #37274f; border-radius: 12px; background: #6b6078; box-shadow: 0 0 0 2px #fff; overflow: hidden; }
 .hp-lost, .hp-now { position: absolute; inset: 0; transform: scaleX(var(--hp)); transform-origin: 0 50%; }
-.hp-lost { background: #ffee58; transition: transform .5s .75s ease-in; }
-.hp-now { background: linear-gradient(rgba(255, 255, 255, .45), transparent 55%) var(--hp-color); transition: transform .12s .3s; }
+.hp-lost { background: #ffee58; transition: transform .4s .95s ease-in; }
+.hp-now { background: linear-gradient(rgba(255, 255, 255, .45), transparent 55%) var(--hp-color); transition: transform .12s .6s; }
 .hp-cell { position: relative; flex: 1; border-right: 2px solid #37274f; }
 .hp-cell:last-child { border-right: 0; }
 
@@ -245,7 +245,7 @@ b { font-weight: 800; }
 .foe-name { font-size: 15px; font-weight: 800; color: #4527a0; }
 .foe .kd { animation: floaty 2.4s ease-in-out infinite; }
 .foe.enter { animation: appear .7s; }
-.foe.hit .kd { animation: knockback .5s .28s; }
+.foe.hit .kd { animation: knockback .5s .6s; }
 .foe.leave { animation: leave .8s ease-in both; }
 .foe-intro-row { display: flex; align-items: center; gap: 20px; }
 .foe-intro p { margin: 0; }

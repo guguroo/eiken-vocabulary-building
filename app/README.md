@@ -28,7 +28,7 @@
 | --- | --- | --- |
 | 音声 | `audio/<キー>.mp3` を再生（全500語の単語と例文2つ、計1,500個）。無ければ端末の英語読み上げ、どちらも無ければ鳴らさない | Amazon Polly Generative の Ruth、0.8倍速で作成済み。作り直しは `node vocab/tools/tts/generate.mjs`（`.env` の AWS キーが必要）→ `app/audio/` にコピー → `node app/tools/build.mjs` |
 | 絵 | `images/<語のid>.webp`（png、svg も可）を表示し、アプリを開いたあとに全部を端末へ保存する。絵は1つ目の例文を見せる所にだけ添え、問題には使わない（1枚の絵では語の意味が伝わりにくいため）。絵の無い語には何も出さない | `node vocab/tools/images/generate.mjs` で作り、`node vocab/tools/images/shrink.mjs` で縮小して `app/images/` に入れ、build.mjs を実行 |
-| ことだま・もやもやの絵 | kotodama.js の svg()・egg()・monster() が返す仮の絵。演出もすべてこの3つを通して絵を出す | 本番の絵ができたら、この3つの中身だけを差しかえる |
+| もやもや・たまごの絵 | kotodama.js の monster()・egg() が返す仮の絵 | 本番の絵ができたら、この中身だけを差しかえる |
 | 語彙 | 500語すべてレビュー済み（2026-12-26、過去問の頻度で入れ替え後に Claude が確認）。保護者画面の「下書きの語も出す」は初期値オフ | 語を足したら `reviewed` を false で入れ、確認後に true |
 | 名前 | 「ことだまアイランド」は仮称 | |
 
@@ -55,7 +55,7 @@ build.mjs は語彙のチェックでエラーがあると止まります。sw.j
 | js/parent.js | 保護者画面 |
 | js/db.js | IndexedDB とバックアップ |
 | js/audio.js | 音声（mp3 → 端末の読み上げ）と効果音 |
-| js/kotodama.js | ことだま・たまご・もやもやの仮の絵、島の名前 |
+| js/kotodama.js | たまご・もやもや・太陽の絵、ゲージ、島の名前 |
 | sw.js | Service Worker |
 | data/words.json | 語彙（vocab/words.csv から build.mjs で作る） |
 | tools/build.mjs | 上の生成をまとめて行う |
