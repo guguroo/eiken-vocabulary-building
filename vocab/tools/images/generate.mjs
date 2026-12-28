@@ -50,7 +50,8 @@ const scenes = new Map(readFileSync('vocab/image_scenes.csv', 'utf8').replace(/^
   const i = l.indexOf(',');
   return [l.slice(0, i), l.slice(i + 1).replace(/^"(.*)"$/, '$1').replace(/""/g, '"')];
 }));
-// ことだまと主人公の絵。画風までふくむ全文を id ごとに書く。--words で指定したときだけ作る
+// ことだまと主人公の絵。画風までふくむ全文を id ごとに書く。--words で指定したときだけ作る。
+// { ref, prompt } と書いた絵は、image-raw/ にある ref の絵を手本として添える（同じことだまの別の段階など）
 const ART = 'vocab/art_prompts.json';
 const art = new Map(existsSync(ART) ? Object.entries(JSON.parse(readFileSync(ART, 'utf8'))) : []);
 const existing = (id) => Object.values(EXT).map((x) => join(OUT, `${id}.${x}`)).find((f) => existsSync(f));
@@ -64,8 +65,17 @@ function targets() {
   return argv.includes('--force') ? ids : ids.filter((id) => !existing(id));
 }
 
+function parts(id) {
+  const a = art.get(id);
+  if (!a) return [{ text: `${STYLE} Scene: ${scenes.get(id)}. ${COMMON}` }];
+  if (typeof a === 'string') return [{ text: a }];
+  const file = existing(a.ref);
+  if (!file) die(`${id} の手本 ${a.ref} がまだありません。先に ${a.ref} を作ってください`);
+  const mimeType = Object.keys(EXT).find((m) => file.endsWith(`.${EXT[m]}`));
+  return [{ inlineData: { mimeType, data: readFileSync(file).toString('base64') } }, { text: a.prompt }];
+}
 const request = (id) => ({
-  contents: [{ role: 'user', parts: [{ text: art.get(id) || `${STYLE} Scene: ${scenes.get(id)}. ${COMMON}` }] }],
+  contents: [{ role: 'user', parts: parts(id) }],
   generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: '1:1', imageSize: '1K' } },
 });
 
