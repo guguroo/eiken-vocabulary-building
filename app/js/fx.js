@@ -49,17 +49,12 @@ export function ring(target) {
 }
 
 // from を to の位置まで飛ばす。scale は着いたときの大きさ
-export function flyTo(from, to, { ms = 450, scale = 0.4, back = false } = {}) {
+export function flyTo(from, to, { ms = 450, scale = 0.4 } = {}) {
   if (!from || !to || reduced()) return Promise.resolve();
   const a = from.getBoundingClientRect(), b = to.getBoundingClientRect();
-  const x = b.left + b.width / 2 - a.left - a.width / 2 - (back ? a.width * 0.62 : 0), y = b.top + b.height / 2 - a.top - a.height / 2;
-  const there = `translate(${x}px, ${y}px) scale(${scale})`;
-  const mid = `translate(${x * 0.4}px, ${y * 0.4 - 50}px) scale(1.1)`;
-  // back：飛んでいって、しばらくそこにいて（こうげきの動きを見せる）、もどる
-  const frames = back
-    ? [{ transform: 'none' }, { transform: mid, offset: 0.14 }, { transform: there, offset: 0.3 }, { transform: there, offset: 0.78 }, { transform: 'none' }]
-    : [{ transform: 'none' }, { transform: mid, offset: 0.4 }, { transform: there }];
-  return from.animate(frames, { duration: ms, easing: 'ease-in-out', fill: back ? 'none' : 'forwards' }).finished.catch(() => {});
+  const x = b.left + b.width / 2 - a.left - a.width / 2, y = b.top + b.height / 2 - a.top - a.height / 2;
+  return from.animate([{ transform: 'none' }, { transform: `translate(${x * 0.4}px, ${y * 0.4 - 50}px) scale(1.1)`, offset: 0.4 }, { transform: `translate(${x}px, ${y}px) scale(${scale})` }],
+    { duration: ms, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => {});
 }
 
 // 画面いっぱいの場面。ms たつか、タップすると先へ進む

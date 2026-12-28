@@ -90,7 +90,13 @@ b { color: var(--main-d); }
 .choice.wrong::before { content: "× "; color: var(--ng); font-weight: 800; }
 .ghost { position: fixed; pointer-events: none; transform: translate(-50%, -50%) scale(1.05); z-index: 50; opacity: .9; }
 
-.pic { width: 100%; max-height: 150px; object-fit: contain; }
+/* 例文の絵。大きく見せて、文は右に置く（--pic は1辺の長さ） */
+.pic { --pic: min(360px, 56vh, 40vw); flex: none; width: var(--pic); height: var(--pic); object-fit: contain; border-radius: 16px; background: #fff; }
+.with-pic { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.beside { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.say .joined + .q-title + .with-pic .pic { --pic: min(320px, 50vh, 40vw); }
+.answer-card .pic { --pic: min(320px, 47vh, 38vw); }
+.detail .pic { --pic: min(300px, 48vh, 38vw); }
 .kd { width: 120px; height: 120px; }
 
 .egg-area { cursor: pointer; display: flex; flex-direction: column; align-items: center; }
@@ -105,9 +111,13 @@ b { color: var(--main-d); }
 .joined { display: flex; align-items: center; gap: 12px; font-size: 22px; }
 .joined .kd { width: 90px; height: 90px; animation: pop .6s; }
 
-.battle { display: flex; align-items: center; gap: 24px; }
+.battle { display: flex; align-items: center; gap: 12px; }
 .foe { display: flex; flex-direction: column; align-items: center; }
-.foe .kd { width: 96px; height: 96px; }
+.foe .kd { width: 110px; height: 110px; }
+/* もやもやのすぐ左に立つ仲間。右どなりへ道具がとどくように重ねる */
+.fighter { align-self: flex-start; margin: -26px -46px 0 0; z-index: 1; }
+.fighter .kd { width: 150px; height: 150px; }
+.battle .prompt { margin-left: 12px; }
 .foe.hit .kd { animation: shake .4s; }
 /* もやもやのゲージ。枠の全体が満タン。へった1目もりは、黄色く光ってから消えて暗く残る */
 .hp { position: relative; display: flex; width: 150px; height: 24px; margin-top: 2px; border: 3px solid #37274f; border-radius: 12px; background: #6b6078; box-shadow: 0 0 0 2px #fff; overflow: hidden; }
@@ -124,7 +134,7 @@ b { color: var(--main-d); }
 .listen { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .big-speak { width: 120px; height: 120px; border-radius: 50%; font-size: 56px; border: 4px solid var(--main); background: #fff; cursor: pointer; }
 
-.answer-card { background: #fff; border: 3px solid var(--line); border-radius: 16px; padding: 10px 18px; max-width: 760px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.answer-card { background: #fff; border: 3px solid var(--line); border-radius: 16px; padding: 10px 18px; display: flex; flex-direction: column; gap: 4px; align-items: center; }
 .ac-word { font-family: var(--en); font-size: 32px; font-weight: 800; }
 .ac-ex { font-family: var(--en); font-size: 22px; }
 .note { font-size: 16px; color: var(--sub); }
@@ -150,7 +160,8 @@ b { color: var(--main-d); }
 
 .overlay { position: fixed; inset: 0; background: rgba(38, 50, 56, .5); display: grid; place-items: center; z-index: 20; }
 .panel { background: #fff; border-radius: 20px; padding: 20px 28px; display: flex; flex-direction: column; gap: 12px; align-items: center; max-width: 92vw; max-height: 92vh; overflow-y: auto; }
-.panel.detail { align-items: stretch; max-width: 760px; }
+.panel.detail { align-items: stretch; max-width: 860px; }
+.detail .beside { align-items: flex-start; text-align: left; }
 .d-top { display: flex; gap: 16px; align-items: center; }
 
 /* PIN と保護者画面 */
@@ -185,7 +196,8 @@ label.btn { display: inline-flex; align-items: center; }
 /* 縦向き・せまい画面 */
 @media (max-width: 760px) {
   .choices, .choices.chips { grid-template-columns: 1fr 1fr; }
-  .meet { flex-direction: column; text-align: center; }
+  .meet, .with-pic { flex-direction: column; text-align: center; }
+  .pic, .say .pic, .answer-card .pic, .detail .pic { --pic: min(80vw, 38vh) !important; }
   .stamps .st { display: none; }
   .prompt { font-size: 36px; }
 }
@@ -196,11 +208,8 @@ label.btn { display: inline-flex; align-items: center; }
   .headword { font-size: 34px; }
   .ex { font-size: 22px; }
 }
-.meet-pic { width: 200px; flex: none; }
-.meet-pic:empty { display: none; }
-.meet-pic .pic { max-height: 200px; }
 /* まちがえたときのカードは、選択肢の上にかさねて出す（画面の高さが低くてもはみ出さない） */
-.answer-card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 5; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); width: min(760px, 92%); }
+.answer-card { position: absolute; left: 50%; top: calc(50% + 26px); transform: translate(-50%, -50%); z-index: 5; box-shadow: 0 8px 30px rgba(0, 0, 0, .25); width: min(880px, 96%); }
 /* ルビが上の行と重ならないように行の高さをとる */
 .screen p, .ja, .meaning, .concept, .choice, .ac-ja, .words-inline { line-height: 1.9; }
 
@@ -246,7 +255,7 @@ b { font-weight: 800; }
 .foe .kd { animation: floaty 2.4s ease-in-out infinite; }
 .foe.enter { animation: appear .7s; }
 .foe.hit .kd { animation: knockback .5s .6s; }
-.foe.leave { animation: leave .8s ease-in both; }
+.foe.leave { animation: leave .8s ease-in both; z-index: 2; }
 .foe-intro-row { display: flex; align-items: center; gap: 20px; }
 .foe-intro p { margin: 0; }
 .sentence { position: relative; overflow: hidden; }
@@ -365,7 +374,7 @@ b { font-weight: 800; }
 @keyframes floaty { 50% { transform: translateY(-6px); } }
 @keyframes appear { from { transform: translateY(-60px) scale(.4); opacity: 0; } 70% { transform: scale(1.12); opacity: 1; } }
 @keyframes knockback { 35% { transform: translateX(28px) rotate(14deg) scale(.92); } }
-@keyframes leave { 20% { transform: translate(0, -14px); } 100% { transform: translate(-60vw, 0); } }
+@keyframes leave { 20% { transform: translate(-14px, 10px); } 85% { opacity: 1; } 100% { transform: translate(38vw, -80vh); opacity: 0; } }
 @keyframes shine { 0% { transform: translateX(-100%); opacity: 1; } 100% { transform: translateX(100%); opacity: 1; } }
 @keyframes whiteout { 0%, 12% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes rise { from { transform: translateY(80px) scale(.3); opacity: 0; } }
@@ -379,4 +388,4 @@ b { font-weight: 800; }
 @keyframes slam { 0% { transform: scale(4); opacity: 0; } 80% { transform: scale(.85); opacity: 1; } }
 @keyframes drift { from { transform: translateX(-320px); } to { transform: translateX(1400px); } }
 @keyframes approach { to { transform: scale(3); opacity: 0; } }
-@media (max-width: 760px) { .feedback { font-size: 28px; gap: 6px; } .feedback .mark { font-size: 34px; } .combo { font-size: 17px; margin-left: 12px; } .combo-body { padding: 4px 12px; } .combo-body b { font-size: 24px; } .home-buddies { display: none; } .buddy .kd { width: 64px; height: 64px; } }
+@media (max-width: 760px) { .feedback { font-size: 28px; gap: 6px; } .feedback .mark { font-size: 34px; } .combo { font-size: 17px; margin-left: 12px; } .combo-body { padding: 4px 12px; } .combo-body b { font-size: 24px; } .home-buddies { display: none; } .buddy .kd { width: 90px; height: 90px; } .fighter { margin-right: -24px; } .fighter .kd { width: 110px; height: 110px; } .foe .kd { width: 90px; height: 90px; } .hp { width: 120px; } }

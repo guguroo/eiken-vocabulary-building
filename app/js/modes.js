@@ -104,8 +104,9 @@ async function feedback(root, w, r, { battle = false } = {}) {
   root.appendChild(fb);
   if (r.correct) {
     const right = root.querySelector('.choice.right');
-    const buddy = el(`<div class="buddy ${combo % 10 === 0 ? 'spin' : ''}">${kd.html(w, prog(w.id).stage, { move: battle ? 'hit' : 'joy' })}</div>`);
-    root.appendChild(buddy);
+    // いみバトルでは、もやもやの左にいる仲間がその場でこうげきする。ほかの問題では、答えた語のことだまが出てきて喜ぶ
+    const buddy = battle ? root.querySelector('.fighter')
+      : root.appendChild(el(`<div class="buddy ${combo % 10 === 0 ? 'spin' : ''}">${kd.html(w, prog(w.id).stage, { move: 'joy' })}</div>`));
     fx.burst(right, combo >= 3 ? 8 : 6, combo >= 3 ? 130 : 100);
     if (combo % 5 === 0) fx.ring(right);
     if (crit) audio.sfx('crit');
@@ -117,9 +118,9 @@ async function feedback(root, w, r, { battle = false } = {}) {
     }
     if (battle) {
       audio.sfx('hit');
-      fx.flyTo(buddy, root.querySelector('.foe'), { ms: 1300, scale: 1, back: true });
+kd.play(buddy.querySelector('.kd'), 'hit');
     }
-    await sleep(battle ? 1350 : 900);   // こうげきは、道具をふりおろして もどるまで待つ
+    await sleep(battle ? 1250 : 900);   // こうげきは、道具をふりおろして もどるまで待つ
     return;
   }
   if (battle) {
@@ -132,10 +133,10 @@ async function feedback(root, w, r, { battle = false } = {}) {
   // まちがえたときは、正しい答えと例文を見せてから次へ
   const ex = w.examples[0];
   const more = el(`<div class="answer-card">
-    <div class="ac-word">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
-    <div class="ac-ja">${ruby(w.jaMeaning)}</div>
-    ${picture(w)}
-    <div class="ac-ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}<br><span class="ja">${ruby(ex.ja)}</span></div>
+    <div class="with-pic">${picture(w)}<div class="beside">
+      <div class="ac-word">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
+      <div class="ac-ja">${ruby(w.jaMeaning)}</div>
+      <div class="ac-ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}<br><span class="ja">${ruby(ex.ja)}</span></div></div></div>
     ${battle ? '<div class="note">もやもやがことばを持っていった！あとで取りかえそう</div>' : '<div class="note">あとでもう一度出てくるよ</div>'}
     <button class="btn primary next">つぎへ</button></div>`);
   root.appendChild(more);
@@ -155,7 +156,7 @@ export async function egg(stage, w) {
   await fx.hatch(q.querySelector('.egg-area'), w);
   const ex = w.examples[0];
   q.querySelector('.egg-area').outerHTML = `<div class="meet">
-    <div class="meet-pic">${picture(w)}</div>
+    ${picture(w)}
     <div class="meet-text">
       <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
       <div class="ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}</div>
@@ -189,10 +190,10 @@ export async function sayIt(stage, w, joined = false) {
   stage.innerHTML = `<div class="q say">
     ${joined ? `<div class="joined"><span class="join-kd">${kd.html(w, 1, { move: 'joy', wait: 500 })}</span><div><b>${esc(w.headword)}</b> のことだまが なかまになった！</div></div>` : ''}
     <div class="q-title">声に出して言ってみよう</div>
-    <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
-    ${picture(w)}
-    <div class="ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}</div>
-    <button class="btn primary said">いえた！</button></div>`;
+    <div class="with-pic">${picture(w)}<div class="beside">
+      <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
+      <div class="ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}</div>
+      <button class="btn primary said">いえた！</button></div></div></div>`;
   wireSpeak(stage);
   const said = new Promise((res) => stage.querySelector('.said').addEventListener('click', () => res(true), { once: true }));
   if (joined) audio.sfx('join');
@@ -220,11 +221,13 @@ export async function imi(stage, w, reverse = false) {
   const s = prog(w.id).stage;
   const ds = await distractors(w, s <= 1 ? 3 : 4, s);
   const hp = battle.hp / battle.max;
+  // いっしょにたたかう仲間。もやもや1ぴきごとに交代。答えの手がかりにならないように、出題中の語は選ばない
+  if (!battle.ally || battle.ally.id === w.id) battle.ally = shuffle(state.words.filter((x) => prog(x.id).stage >= 1 && x.id !== w.id))[0] || w;
   const prompt = reverse
     ? `<div class="prompt ja-prompt">${ruby(w.jaMeaning)}</div>`
     : `<div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`;
   const q = frame(stage, reverse ? 'この いみの <ruby>英語<rt>えいご</rt></ruby>は どれ？' : 'この ことばの いみは どれ？',
-    `<div class="battle"><div class="foe ${battle.fresh ? 'enter' : ''}">${K.monster(hp, battle.n)}<div class="foe-name">もやもや</div>${K.gauge(battle.hp, battle.max)}</div>${prompt}</div>`);
+    `<div class="battle"><div class="fighter">${kd.html(battle.ally, prog(battle.ally.id).stage)}</div><div class="foe ${battle.fresh ? 'enter' : ''}">${K.monster(hp, battle.n)}<div class="foe-name">もやもや</div>${K.gauge(battle.hp, battle.max)}</div>${prompt}</div>`);
   battle.fresh = false;
   wireSpeak(q);
   if (!reverse) audio.play(w.id, w.headword);
@@ -241,6 +244,7 @@ export async function imi(stage, w, reverse = false) {
     if (stage.isConnected) await fx.monsterCleared(battle.n);
     battle.hp = battle.max;
     battle.n++;
+    battle.ally = null;
     battle.fresh = true;   // つぎの相手は、出てくる動きをつける
   }
   return r;
