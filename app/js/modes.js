@@ -3,7 +3,16 @@
 import { esc, ruby, shuffle, el, sleep, inflectLike } from './util.js';
 import * as audio from './audio.js';
 import * as K from './kotodama.js';
-import { distractors, sentenceWithBlank, prog, fastMs, state } from './srs.js';
+import * as fx from './fx.js';
+import { distractors, sentenceWithBlank, prog, fastMs, state, saveMeta } from './srs.js';
+
+// 1回のぼうけんの間だけ使う、演出用の状態。main.js が startRun() で作り直し、1問ごとに retry を入れる
+const FOE_HP = 5;   // もやもや1ぴきに必要な正解の数。1回のぼうけんで1〜3びき晴れるくらい
+export let run;
+export function startRun() {
+  run = { combo: 0, retry: false, stolen: new Set(), battle: { hp: FOE_HP, max: FOE_HP, n: 0, fresh: true } };
+}
+startRun();
 
 let images = new Map(); // 語の絵のキー → URL（?v= は中身の版。差しかえたら変わる）
 export async function initImages() {
@@ -57,6 +66,7 @@ function wireSpeak(root) {
 function choose(root, options, correctId, { cls = '' } = {}) {
   const box = root.querySelector('.choices');
   box.className = `choices ${cls} n${options.length}`;
+  if (cls !== 'diag') root.classList.add('quiz');   // 上に「せいかい！」を出す場所をあけておく
   box.innerHTML = options.map((o) => `<button class="choice" data-id="${esc(o.id)}">${o.html}</button>`).join('');
   const t0 = performance.now();
   return new Promise((resolve) => {
@@ -79,11 +89,45 @@ function choose(root, options, correctId, { cls = '' } = {}) {
 
 // 正誤の表示（色だけにたよらず ○× と音でも）
 async function feedback(root, w, r, { battle = false } = {}) {
-  audio.sfx(r.correct ? 'ok' : 'ng');
-  const fb = el(`<div class="feedback ${r.correct ? 'ok' : 'ng'}" role="status"><span class="mark">${r.correct ? '○' : '×'}</span>
-    <span class="msg">${r.correct ? (battle && r.ms <= fastMs() / 2 ? 'クリティカル！' : 'せいかい！') : 'ざんねん'}</span></div>`);
+  audio.stop();   // 英語の途中で答えたら、音声を止めてから効果音を鳴らす
+  run.combo = r.correct ? run.combo + 1 : 0;
+  const { combo } = run;
+  const crit = battle && r.correct && r.ms <= fastMs() / 2;
+  const regained = r.correct && run.retry;
+  audio.sfx(r.correct ? 'ok' : 'ng', { level: combo });
+  const msg = r.correct ? (regained ? (run.stolen.has(w.id) ? 'とりかえした！' : 'こんどは できた！') : crit ? 'クリティカル！' : 'せいかい！') : 'ざんねん';
+  // 単語の上に大きく出す。1文字ずつ跳ねる
+  const fb = el(`<div class="feedback ${r.correct ? 'ok' : 'ng'} ${crit ? 'crit' : ''}" role="status" aria-label="${msg}"><span class="mark">${r.correct ? '○' : '×'}</span>
+    <span class="msg" aria-hidden="true">${[...msg].map((c, i) => `<i style="animation-delay:${i * 40}ms">${c}</i>`).join('')}</span>
+    ${combo >= 3 ? fx.comboBadge(combo) : ''}</div>`);
   root.appendChild(fb);
-  if (r.correct) { await sleep(900); return; }
+  if (r.correct) {
+    const right = root.querySelector('.choice.right');
+    const buddy = el(`<div class="buddy ${combo % 10 === 0 ? 'spin' : ''}">${K.svg(w, Math.max(1, prog(w.id).stage))}</div>`);
+    root.appendChild(buddy);
+    fx.burst(right, combo >= 3 ? 8 : 6, combo >= 3 ? 130 : 100);
+    if (combo % 5 === 0) fx.ring(right);
+    if (crit) audio.sfx('crit');
+    if (regained) {
+      audio.sfx('back');
+      const card = el(`<div class="word-card">${esc(w.headword)}</div>`);
+      root.appendChild(card);
+      fx.flyTo(card, buddy, { ms: 600 }).then(() => card.remove());
+    }
+    if (battle) {
+      audio.sfx('hit');
+      fx.flyTo(buddy, root.querySelector('.foe'), { ms: 650, scale: 0.9, back: true });
+    }
+    await sleep(900);
+    return;
+  }
+  if (battle) {
+    run.stolen.add(w.id);
+    const foe = root.querySelector('.foe');
+    foe.insertAdjacentHTML('beforeend', `<div class="word-card stolen">${esc(w.headword)}</div>`);
+    foe.classList.add('leave');
+    await sleep(800);
+  } else await sleep(350);
   // まちがえたときは、正しい答えと例文を見せてから次へ
   const ex = w.examples[0];
   const more = el(`<div class="answer-card">
@@ -105,11 +149,8 @@ function frame(stage, title, body) {
 
 // ---------- ことばのたまご（新しい語との出会い） ----------
 export async function egg(stage, w) {
-  const q = frame(stage, 'あたらしいことだまのたまごを見つけた！', `<div class="egg-area">${K.egg()}<div class="hint">たまごをタップしてね</div></div>`);
-  await new Promise((res) => q.querySelector('.egg-area').addEventListener('click', res, { once: true }));
-  audio.unlock();
-  q.querySelector('.egg-area').innerHTML = K.egg(true);
-  await sleep(500);
+  const q = frame(stage, 'あたらしいことだまのたまごを見つけた！', `<div class="egg-area"><div class="egg-body">${K.egg()}</div><div class="hint">たまごを 3回 タップしてね</div></div>`);
+  await fx.hatch(q.querySelector('.egg-area'), w);
   const ex = w.examples[0];
   q.querySelector('.egg-area').outerHTML = `<div class="meet">
     <div class="meet-pic">${picture(w)}</div>
@@ -144,19 +185,36 @@ export async function egg(stage, w) {
 export async function sayIt(stage, w, joined = false) {
   const ex = w.examples[0];
   stage.innerHTML = `<div class="q say">
-    ${joined ? `<div class="joined">${K.svg(w, 1)}<div><b>${esc(w.headword)}</b> のことだまが なかまになった！</div></div>` : ''}
+    ${joined ? `<div class="joined"><span class="join-kd">${K.svg(w, 1)}</span><div><b>${esc(w.headword)}</b> のことだまが なかまになった！</div></div>` : ''}
     <div class="q-title">声に出して言ってみよう</div>
     <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
     ${picture(w)}
     <div class="ex">${highlight(ex.en, w)} ${speakBtn(ex.key, ex.en)}</div>
     <button class="btn primary said">いえた！</button></div>`;
   wireSpeak(stage);
-  audio.play(w.id, w.headword);
-  await new Promise((res) => stage.querySelector('.said').addEventListener('click', res, { once: true }));
+  const said = new Promise((res) => stage.querySelector('.said').addEventListener('click', () => res(true), { once: true }));
+  if (joined) audio.sfx('join');
+  const early = await Promise.race([said, sleep(joined ? 450 : 0)]);   // 仲間入りの音が終わってから英語を鳴らす
+  if (!early && stage.isConnected) audio.play(w.id, w.headword);
+  await said;
+  audio.stop();
+  if (joined) {   // ずかんへ飛んでいく
+    audio.sfx('snap');
+    const book = el('<div class="book">📖</div>');
+    stage.querySelector('.q').appendChild(book);
+    await fx.flyTo(stage.querySelector('.join-kd'), book, { ms: 500, scale: 0.2 });
+  }
 }
 
 // ---------- いみバトル（英語→日本語。ステージ1は3択、ステージ3は日本語→英語） ----------
-export async function imi(stage, w, battle, reverse = false) {
+export async function imi(stage, w, reverse = false) {
+  const { battle } = run;
+  if (!state.meta.metMonster) {
+    stage.innerHTML = '';
+    await fx.monsterIntro();
+    state.meta.metMonster = true;
+    await saveMeta();
+  }
   const s = prog(w.id).stage;
   const ds = await distractors(w, s <= 1 ? 3 : 4, s);
   const hp = battle.hp / battle.max;
@@ -164,7 +222,8 @@ export async function imi(stage, w, battle, reverse = false) {
     ? `<div class="prompt ja-prompt">${ruby(w.jaMeaning)}</div>`
     : `<div class="prompt">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>`;
   const q = frame(stage, reverse ? 'この いみの <ruby>英語<rt>えいご</rt></ruby>は どれ？' : 'この ことばの いみは どれ？',
-    `<div class="battle"><div class="foe">${K.monster(hp)}<div class="hp"><i style="width:${hp * 100}%"></i></div></div>${prompt}</div>`);
+    `<div class="battle"><div class="foe ${battle.fresh ? 'enter' : ''}">${K.monster(hp, battle.n)}<div class="foe-name">もやもや</div>${K.gauge(battle.hp, battle.max)}</div>${prompt}</div>`);
+  battle.fresh = false;
   wireSpeak(q);
   if (!reverse) audio.play(w.id, w.headword);
   const opts = shuffle([w, ...ds]).map((x) => ({ id: x.id, html: reverse ? `<span class="en">${esc(x.headword)}</span>` : ruby(x.jaMeaning.split('、').slice(0, 2).join('、')) }));
@@ -173,9 +232,15 @@ export async function imi(stage, w, battle, reverse = false) {
     battle.hp = Math.max(0, battle.hp - 1);
     const foe = q.querySelector('.foe');
     foe.classList.add('hit');
-    foe.querySelector('.hp i').style.width = `${(battle.hp / battle.max) * 100}%`;
+    K.setGauge(foe.querySelector('.hp'), battle.hp, battle.max);
   }
   await feedback(q, w, r, { battle: true });
+  if (battle.hp === 0) {
+    if (stage.isConnected) await fx.monsterCleared(battle.n);
+    battle.hp = battle.max;
+    battle.n++;
+    battle.fresh = true;   // つぎの相手は、出てくる動きをつける
+  }
   return r;
 }
 
@@ -183,7 +248,7 @@ export async function imi(stage, w, battle, reverse = false) {
 export async function anaume(stage, w) {
   const p = prog(w.id);
   const sb = sentenceWithBlank(w);
-  if (!sb) return imi(stage, w, { hp: 1, max: 1 });
+  if (!sb) return imi(stage, w);
   const ds = await distractors(w, 4, p.stage);
   const showJa = p.stage <= 4 && (p.streak || 0) < 2;   // 慣れるまでは訳を出す
   const q = frame(stage, '（　）に 入る ことばは どれ？',
@@ -196,6 +261,7 @@ export async function anaume(stage, w) {
   const right = opts.find((o) => o.id === w.id);
   q.querySelector('.blank').innerHTML = right.html;
   q.querySelector('.blank').classList.add('filled');
+  if (r.correct) { q.querySelector('.sentence').classList.add('shine'); audio.sfx('snap'); }
   await feedback(q, w, r);
   return r;
 }

@@ -4,8 +4,9 @@ import * as srs from './srs.js';
 import * as audio from './audio.js';
 import * as M from './modes.js';
 import * as K from './kotodama.js';
+import * as fx from './fx.js';
 import { openParent } from './parent.js';
-import { esc, ruby, today, addDays, el, sleep } from './util.js';
+import { esc, ruby, today, addDays, el, sleep, shuffle } from './util.js';
 
 const app = document.getElementById('app');
 const S = srs.state;
@@ -26,6 +27,7 @@ async function boot() {
   await audio.init();
   // 音声は0.8倍速で作ってあるので、「ゆっくり」は0.85（以前の設定値 0.8 も 0.85 にそろえる）
   audio.setRate(S.settings.audioRate < 1 ? 0.85 : 1);
+  audio.setSfxVolume(S.settings.sfxVol);
   await M.initImages();
   M.cacheImages();
   if (S.meta.persisted === null && navigator.storage && navigator.storage.persist) {
@@ -33,6 +35,12 @@ async function boot() {
     await srs.saveMeta();
   }
   window.addEventListener('popstate', onBack);
+  // ボタンの音（自分の音があるボタンと、おとなの画面はのぞく）
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.btn:not(.go), .tab, button.kcard') && !e.target.closest('.parent-screen')) { audio.unlock(); audio.sfx('tap'); }
+  });
+  // 画面を消したり、ほかのアプリに移ったりしたら音を止める
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { audio.stop(); audio.stopSfx(); } });
   if (!S.meta.diagnosticDone) showDiagnosticIntro();
   else showHome();
 }
@@ -102,6 +110,8 @@ function stageEl() {
 }
 
 // ---------- ホーム（島の地図） ----------
+const isOpen = (t) => { const st = srs.islandStats(t); return st.total > 0 && st.s2 / st.total >= 0.7; };
+
 function recommendedIsland() {
   // 出会っていない語が多くて、まだ完成していない島
   let best = 'general', score = -1;
@@ -128,7 +138,7 @@ async function showHome() {
   const islands = K.ISLAND_ORDER.map((t) => {
     const st = srs.islandStats(t);
     if (!st.total) return '';
-    const open = st.total && st.s2 / st.total >= 0.7;
+    const open = isOpen(t);
     return `<button class="island ${t === island ? 'sel' : ''} ${open ? 'clear' : ''}" data-t="${t}">
       <span class="i-icon">${K.ISLANDS[t].icon}</span><span class="i-name">${K.ISLANDS[t].name}</span>
       <span class="i-count">${st.met}/${st.total}</span>${open ? '<span class="i-flag">🏁</span>' : ''}</button>`;
@@ -140,7 +150,7 @@ async function showHome() {
       <button class="btn small zukan">ずかん</button><button class="btn small parent">おとな</button></header>
     <div class="update" hidden>あたらしい バージョンが あるよ <button class="btn small do-update">こうしん</button></div>
     <div class="map">${islands}</div>
-    <footer>${!allowed ? '<div class="msg">いまは おやすみの 時間。また あとでね！</div>'
+    <footer>${homeBuddies()}${!allowed ? '<div class="msg">いまは おやすみの 時間。また あとでね！</div>'
       : doneToday ? `<div class="msg">きょうの ぼうけんは おわり！ また あした あおうね。</div>
           ${(todayS.extra || 0) < 1 ? '<button class="btn extra">おかわり（ふくしゅう 10問）</button>' : ''}`
       : '<button class="btn primary big go">しゅっぱつ！</button>'}</footer></div>`;
@@ -150,12 +160,26 @@ async function showHome() {
   app.querySelectorAll('.island').forEach((b) => b.addEventListener('click', () => {
     island = b.dataset.t;
     sessionStorage.setItem('island', island);
+    audio.unlock();
+    audio.sfx('isle', { level: K.ISLAND_ORDER.indexOf(island) });
     app.querySelectorAll('.island').forEach((x) => x.classList.toggle('sel', x === b));
   }));
-  app.querySelector('.go')?.addEventListener('click', () => { audio.unlock(); runAdventure(island, false); });
+  app.querySelector('.go')?.addEventListener('click', async () => {
+    audio.unlock();
+    audio.sfx('go');
+    app.querySelector('.home').classList.add('depart');   // えらんだ島へ近づいてから始める
+    await sleep(700);
+    runAdventure(island, false);
+  }, { once: true });
   app.querySelector('.extra')?.addEventListener('click', () => { audio.unlock(); runAdventure(island, true); });
   app.querySelector('.zukan').addEventListener('click', () => showZukan(island));
   app.querySelector('.parent').addEventListener('click', () => openParent(app, showHome));
+}
+
+// ホームで跳ねている仲間（出会ったことだまから3びき）
+function homeBuddies() {
+  const met = shuffle(S.words.filter((w) => srs.prog(w.id).stage >= 1)).slice(0, 3);
+  return met.length ? `<div class="home-buddies" aria-hidden="true">${met.map((w) => K.svg(w, srs.prog(w.id).stage)).join('')}</div>` : '';
 }
 
 // ---------- 今日のぼうけん ----------
@@ -174,7 +198,10 @@ async function runAdventure(island, extraOnly) {
   const evolved = [];
   const met = [];
   const retried = new Set();
-  const battle = { hp: 10, max: 10 };
+  const openBefore = K.ISLAND_ORDER.filter(isOpen);
+  let evoShown = 0;     // 進化の場面で見せ終わった数
+  let walked = 0;       // 道をどこまで進んだか（0〜1）
+  M.startRun();
   let quit = false;
 
   app.innerHTML = `<div class="screen play"><div class="topbar"><button class="btn small pause" aria-label="いちじていし">⏸</button>
@@ -185,7 +212,16 @@ async function runAdventure(island, extraOnly) {
 
   const pause = () => new Promise((resolve) => {
     const ov = el(`<div class="overlay"><div class="panel"><h2>いちじていし</h2>
-      <button class="btn primary cont">つづける</button><button class="btn quit">ホームへ もどる</button></div></div>`);
+      <button class="btn primary cont">つづける</button><button class="btn snd"></button><button class="btn quit">ホームへ もどる</button></div></div>`);
+    const snd = ov.querySelector('.snd');
+    const label = () => { snd.textContent = S.settings.sfxVol ? '🔔 こうかおん：あり' : '🔕 こうかおん：なし'; };
+    label();
+    snd.addEventListener('click', () => {
+      S.settings.sfxVol = S.settings.sfxVol ? 0 : 1;
+      audio.setSfxVolume(S.settings.sfxVol);
+      label();
+      srs.saveSettings();
+    });
     document.body.appendChild(ov);
     ov.querySelector('.cont').addEventListener('click', () => { ov.remove(); resolve(); });
     ov.querySelector('.quit').addEventListener('click', () => { ov.remove(); quit = true; resolve(); finish(); });
@@ -200,7 +236,21 @@ async function runAdventure(island, extraOnly) {
     audio.stop();
     await srs.saveSession({ ...sum, extraOnly, partial: quit });
     await srs.tuneFastMs();
-    if (quit) showHome(); else showResult(sum, met, evolved);
+    if (quit) { showHome(); return; }
+    await showEvolved();
+    // はじめて開いた島だけ祝う（まちがえて70%を下回り、また上がったときは祝わない）
+    const seen = new Set([...(S.meta.openedIslands || []), ...openBefore]);
+    const opened = K.ISLAND_ORDER.filter((t) => isOpen(t) && !seen.has(t));
+    S.meta.openedIslands = [...seen, ...opened];
+    await srs.saveMeta();
+    for (const t of opened) await fx.islandOpened(t);
+    showResult(sum, met, evolved);
+  };
+  // 姿が変わった（ステージ3・5になった）ことだまの場面。問題の途中では出さず、区切りでまとめて見せる
+  const showEvolved = async () => {
+    const list = evolved.slice(evoShown).filter((e) => e.stage >= 3);
+    evoShown = evolved.length;
+    if (list.length) await fx.evolve(list);
   };
   let pausing = null;
   pauseHandler = () => { if (!pausing) pausing = pause().then(() => { pausing = null; }); };
@@ -218,10 +268,11 @@ async function runAdventure(island, extraOnly) {
     const w = item.w;
     let mode = item.mode;
     if (mode === 'kikitori' && !audio.canPlay(w.id)) mode = 'imi';
+    M.run.retry = item.kind === 'retry';
     let r;
     if (mode === 'egg') r = await M.egg(stage, w);
-    else if (mode === 'imi') r = await M.imi(stage, w, battle);
-    else if (mode === 'imiRev') r = await M.imi(stage, w, battle, true);
+    else if (mode === 'imi') r = await M.imi(stage, w);
+    else if (mode === 'imiRev') r = await M.imi(stage, w, true);
     else if (mode === 'anaume') r = await M.anaume(stage, w);
     else r = await M.kikitori(stage, w);
     if (pausing) await pausing;
@@ -239,33 +290,43 @@ async function runAdventure(island, extraOnly) {
       retried.add(w.id);
       srs.insertLater(queue, i + 1, { w, kind: 'retry', mode: srs.modeFor(Math.max(1, rec.after)) }, 3 + Math.floor(Math.random() * 3));
     }
-    if ([1, 3, 5].some((s) => rec.before < s && rec.after >= s) && mode !== 'egg') evolved.push({ w, stage: rec.after });
+    if ([1, 3, 5].some((s) => rec.before < s && rec.after >= s) && mode !== 'egg') evolved.push({ w, from: rec.before, stage: rec.after });
     i++;
     if (answered % 10 === 0 && i < queue.length && answered < limit) {
-      if (battle.hp === 0) battle.hp = battle.max;
-      await roundBreak(stage, Math.floor(answered / 10));
+      await showEvolved();
+      if (pausing) await pausing;
+      if (quit) return;
+      const to = Math.min(0.95, answered / queue.length);
+      const buddies = [...new Set(queue.slice(0, i).map((q) => q.w))].slice(-3).map((x) => ({ w: x, stage: Math.max(1, srs.prog(x.id).stage) }));
+      await roundBreak(stage, Math.floor(answered / 10), buddies, walked, to);
+      walked = to;
     }
   }
   await finish();
 }
 
-async function roundBreak(stage, n) {
+async function roundBreak(stage, n, buddies, from, to) {
   audio.sfx('fan');
   stage.innerHTML = `<div class="q center break"><div class="q-title">ラウンド ${n} クリア！</div>
-    <div class="party">${'🎉'.repeat(n)}</div><p>ひと休みしたら つぎへ いこう</p><button class="btn primary go">つぎの ラウンド</button></div>`;
+    ${fx.road(buddies, from, to)}<p>ひと休みしたら つぎへ いこう</p><button class="btn primary go">つぎの ラウンド</button></div>`;
+  fx.burst(stage.querySelector('.q-title'), 14, 160);
   await new Promise((res) => stage.querySelector('.go').addEventListener('click', res, { once: true }));
+  audio.sfx('tap');
 }
 
-function showResult(sum, met, evolved) {
+async function showResult(sum, met, evolved) {
+  const done = new Set((await db.getAll('sessions')).filter((s) => s.done).map((s) => s.date));
+  const week = [...Array(7)].map((_, i) => addDays(today(), i - 6));
   const rate = sum.questions ? Math.round((sum.correct / sum.questions) * 100) : 0;
   app.innerHTML = `<div class="screen result">
     <h1>${sum.extraOnly ? 'おかわり クリア！' : 'きょうの ぼうけん クリア！'}</h1>
     <div class="res-row"><div class="res-box"><b>${sum.questions}</b>問</div><div class="res-box"><b>${rate}</b>% せいかい</div>
-      ${sum.extraOnly ? '' : '<div class="res-box stamp">⭐ スタンプ ゲット</div>'}</div>
+      ${sum.extraOnly ? '' : `<div class="res-box stamp">${week.map((d) => `<span class="st ${done.has(d) ? 'on' : ''} ${d === today() ? 'slam' : ''}">${d === today() ? '⭐' : d.slice(8)}</span>`).join('')}</div>`}</div>
     ${met.length ? `<h2>なかまに なった ことだま</h2><div class="cards">${met.map((w) => card(w, 1)).join('')}</div>` : ''}
     ${evolved.length ? `<h2>しんかした ことだま</h2><div class="cards">${evolved.map((e) => card(e.w, e.stage)).join('')}</div>` : ''}
     <div class="res-btns"><button class="btn primary home-btn">おしまい</button></div></div>`;
-  audio.sfx('fan');
+  audio.sfx(sum.extraOnly ? 'fan' : 'stamp');
+  setTimeout(() => fx.burst(app.querySelector('.slam') || app.querySelector('.result h1'), 24, 200), sum.extraOnly ? 0 : 400);
   app.querySelector('.home-btn').addEventListener('click', showHome);
 }
 
