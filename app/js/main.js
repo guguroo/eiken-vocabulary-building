@@ -4,6 +4,7 @@ import * as srs from './srs.js';
 import * as audio from './audio.js';
 import * as M from './modes.js';
 import * as K from './kotodama.js';
+import * as kd from './kd.js';
 import * as fx from './fx.js';
 import { openParent } from './parent.js';
 import { esc, ruby, today, addDays, el, sleep, shuffle } from './util.js';
@@ -179,7 +180,7 @@ async function showHome() {
 // ホームで跳ねている仲間（出会ったことだまから3びき）
 function homeBuddies() {
   const met = shuffle(S.words.filter((w) => srs.prog(w.id).stage >= 1)).slice(0, 3);
-  return met.length ? `<div class="home-buddies" aria-hidden="true">${met.map((w) => K.svg(w, srs.prog(w.id).stage)).join('')}</div>` : '';
+  return met.length ? `<div class="home-buddies" aria-hidden="true">${met.map((w) => kd.html(w, srs.prog(w.id).stage)).join('')}</div>` : '';
 }
 
 // ---------- 今日のぼうけん ----------
@@ -331,7 +332,7 @@ async function showResult(sum, met, evolved) {
 }
 
 function card(w, stage) {
-  return `<div class="kcard">${K.svg(w, stage)}<div class="k-name">${esc(w.headword)}</div></div>`;
+  return `<div class="kcard">${kd.html(w, stage, { still: true })}<div class="k-name">${esc(w.headword)}</div></div>`;
 }
 
 // ---------- ことばずかん（見るだけ。復習には数えない） ----------
@@ -345,8 +346,8 @@ function showZukan(island) {
     <div class="tabs">${tabs}</div>
     <div class="grid">${ws.map((w) => {
       const s = srs.prog(w.id).stage;
-      return s >= 1 ? `<button class="kcard" data-id="${w.id}">${K.svg(w, s)}<div class="k-name">${esc(w.headword)}</div></button>`
-        : `<div class="kcard sil">${K.svg(w, 1, { silhouette: true })}<div class="k-name">？？？</div></div>`;
+      return s >= 1 ? `<button class="kcard" data-id="${w.id}">${kd.html(w, s, { still: true })}<div class="k-name">${esc(w.headword)}</div></button>`
+        : `<div class="kcard sil">${kd.html(w, 1, { silhouette: true })}<div class="k-name">？？？</div></div>`;
     }).join('')}</div></div>`;
   app.querySelector('.back').addEventListener('click', showHome);
   app.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => showZukan(b.dataset.t)));
@@ -356,7 +357,7 @@ function showZukan(island) {
 function zukanDetail(w) {
   const s = srs.prog(w.id).stage;
   const ov = el(`<div class="overlay"><div class="panel detail">
-    <div class="d-top">${K.svg(w, s)}<div><div class="headword">${esc(w.headword)} <button class="speak" data-k="${w.id}">🔊</button></div>
+    <div class="d-top">${kd.html(w, s, { move: 'joy', wait: 200 })}<div><div class="headword">${esc(w.headword)} <button class="speak" data-k="${w.id}">🔊</button></div>
       <div class="ja">${ruby(w.jaMeaning)}</div><div class="small">${ruby(srs.STAGE_NAME[s])}（ステージ ${s}）</div></div></div>
     ${M.picture(w)}
     ${w.examples.map((ex) => `<div class="ex">${esc(ex.en)} <button class="speak" data-k="${ex.key}" data-t="${esc(ex.en)}">🔊</button><br><span class="ja">${ruby(ex.ja)}</span></div>`).join('')}

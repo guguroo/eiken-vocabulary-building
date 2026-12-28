@@ -3,6 +3,7 @@
 import { el, esc, sleep } from './util.js';
 import * as audio from './audio.js';
 import * as K from './kotodama.js';
+import * as kd from './kd.js';
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const COLORS = ['#ffca28', '#ff8a65', '#4dd0e1', '#aed581', '#f48fb1'];
@@ -95,7 +96,7 @@ export function monsterCleared(n) {
 export function evolve(list) {
   const show = list.slice(0, 4);
   const p = scene(`<div class="scene-title">おや？ ことだまの ようすが…</div>
-    <div class="evo n${show.length}">${show.map((e) => `<div class="evo-one"><div class="evo-old">${K.svg(e.w, e.from)}</div><div class="evo-new">${K.svg(e.w, e.stage)}</div>
+    <div class="evo n${show.length}">${show.map((e) => `<div class="evo-one"><div class="evo-old">${kd.html(e.w, e.from, { still: true })}</div><div class="evo-new">${kd.html(e.w, e.stage, { move: 'joy', wait: 1900 })}</div>
       <div class="k-name">${esc(e.w.headword)}</div></div>`).join('')}</div>
     <div class="scene-title late">しんか した！${list.length > show.length ? `（ほかにも ${list.length - show.length}ひき）` : ''}</div>`, 3400, 'evolve');
   setTimeout(() => document.querySelectorAll('.scene .evo-one').forEach((x) => burst(x, 7, 100)), 1500);
@@ -182,7 +183,7 @@ export async function hatch(area, w) {
   if (!area.isConnected) return;
   const [x, y] = at(0.5, 0.5);
   area.classList.add('hatched');
-  body.innerHTML = `<div class="hatch" style="--x:${x}px; --y:${y}px"><i class="halo"></i><i class="god-rays"></i><i class="god-rays two"></i>${K.svg(w, 1)}${K.eggHalf(false)}${K.eggHalf(true)}<i class="flash"></i></div>`;
+  body.innerHTML = `<div class="hatch" style="--x:${x}px; --y:${y}px"><i class="halo"></i><i class="god-rays"></i><i class="god-rays two"></i>${kd.html(w, 1, { move: 'joy', wait: 950 })}${K.eggHalf(false)}${K.eggHalf(true)}<i class="flash"></i></div>`;
   hint.textContent = 'うまれた！';
   audio.sfx('hatch');
   shards(x, y, 22, 360);
@@ -196,5 +197,5 @@ export async function hatch(area, w) {
 // 今日の分を進む道。from〜to は 0〜1
 export function road(buddies, from, to) {
   return `<div class="road" style="--from:${from * 100}%; --to:${to * 100}%"><i class="road-line"></i><span class="road-goal">🚩</span>
-    <div class="walkers">${buddies.map((w) => K.svg(w.w, w.stage)).join('')}</div></div>`;
+    <div class="walkers">${buddies.map((w) => kd.html(w.w, w.stage, { move: 'walk', then: 'joy', at: 1600 })).join('')}</div></div>`;
 }

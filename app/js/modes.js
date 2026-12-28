@@ -3,6 +3,7 @@
 import { esc, ruby, shuffle, el, sleep, inflectLike } from './util.js';
 import * as audio from './audio.js';
 import * as K from './kotodama.js';
+import * as kd from './kd.js';
 import * as fx from './fx.js';
 import { distractors, sentenceWithBlank, prog, fastMs, state, saveMeta } from './srs.js';
 
@@ -103,7 +104,7 @@ async function feedback(root, w, r, { battle = false } = {}) {
   root.appendChild(fb);
   if (r.correct) {
     const right = root.querySelector('.choice.right');
-    const buddy = el(`<div class="buddy ${combo % 10 === 0 ? 'spin' : ''}">${K.svg(w, Math.max(1, prog(w.id).stage))}</div>`);
+    const buddy = el(`<div class="buddy ${combo % 10 === 0 ? 'spin' : ''}">${kd.html(w, prog(w.id).stage, { move: battle ? 'hit' : 'joy' })}</div>`);
     root.appendChild(buddy);
     fx.burst(right, combo >= 3 ? 8 : 6, combo >= 3 ? 130 : 100);
     if (combo % 5 === 0) fx.ring(right);
@@ -150,6 +151,7 @@ function frame(stage, title, body) {
 // ---------- ことばのたまご（新しい語との出会い） ----------
 export async function egg(stage, w) {
   const q = frame(stage, 'あたらしいことだまのたまごを見つけた！', `<div class="egg-area"><div class="egg-body">${K.egg()}</div><div class="hint">たまごを 3回 タップしてね</div></div>`);
+  kd.preload(w, 1);
   await fx.hatch(q.querySelector('.egg-area'), w);
   const ex = w.examples[0];
   q.querySelector('.egg-area').outerHTML = `<div class="meet">
@@ -185,7 +187,7 @@ export async function egg(stage, w) {
 export async function sayIt(stage, w, joined = false) {
   const ex = w.examples[0];
   stage.innerHTML = `<div class="q say">
-    ${joined ? `<div class="joined"><span class="join-kd">${K.svg(w, 1)}</span><div><b>${esc(w.headword)}</b> のことだまが なかまになった！</div></div>` : ''}
+    ${joined ? `<div class="joined"><span class="join-kd">${kd.html(w, 1, { move: 'joy', wait: 500 })}</span><div><b>${esc(w.headword)}</b> のことだまが なかまになった！</div></div>` : ''}
     <div class="q-title">声に出して言ってみよう</div>
     <div class="headword">${esc(w.headword)} ${speakBtn(w.id, w.headword)}</div>
     ${picture(w)}
