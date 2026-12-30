@@ -241,7 +241,7 @@ w_crowd,a huge number of people packed tightly together in front of a station
 w_sadly,a child looking down with tears at a broken toy
 w_twice,"a wall calendar page of seven plain empty boxes in one row with exactly two of the boxes holding a blue wave mark, and a child in a swim cap and goggles pointing at it happily"
 w_weekday,"a child sitting up in bed early in the morning and stretching, a round alarm clock ringing with the hands at six o'clock, a school backpack ready beside the bed, the sun rising outside the window"
-w_glove,"a smiling child in a winter coat and scarf holding up both hands in thick red gloves, a few snowflakes falling"
+w_glove,"a smiling child in a winter coat and scarf holding up both hands with all five fingers spread wide, wearing red five-finger gloves, every finger separately covered, not mittens, a few snowflakes falling"
 w_pilot,an airline pilot in uniform and cap in front of an airplane
 w_uniform,children standing in a row wearing exactly the same school uniform
 w_tradition,"a grandparent teaching a grandchild an old festival dance with lanterns, passing on a drum"
@@ -302,7 +302,7 @@ w_reality,"a child in a thought bubble dreaming of being a singer, and beside it
 w_effective,"a cheerful child jumping out of bed fully recovered, the empty medicine cup and the medicine bottle on the bedside table, the blanket flying off"
 w_comment,a child speaking up while looking at a friend's painting and pointing at a detail
 w_equipment,"camping gear laid out neatly: tent, lantern, rope, stove and boots"
-w_eventually,"a view from inside a room, a child seen from behind standing at a large window with both hands on the window sill and looking out, outside the rain has stopped, the last drops on the glass, dark clouds moving away, sunshine and a rainbow, part of the room with a curtain and a lamp visible around the window"
+w_eventually,"a view from inside a room, a child seen from behind standing at a large window and looking out happily, outside a clear bright blue sky with the sun and a rainbow and one gray cloud leaving at the far edge, puddles shining on the ground, no rain and no falling drops, a curtain and a lamp beside the window"
 w_cell,a magnified round cell with a nucleus seen through a microscope
 w_foot,"a child sitting on the ground holding one bare foot with both hands, a painful teary face, pain marks around the swollen red toe"
 w_tiny,a very small bird sitting on the tip of a finger
@@ -421,7 +421,7 @@ w_nonsense,a fish riding a bicycle through the sky while a child laughs and shak
 w_struggle,"a cat stuck halfway through a small hole in a wooden fence, paws pushing hard and legs kicking, trying to wriggle out"
 w_calmly,"a teacher speaking gently with one hand lowered in a calming gesture, a group of children sitting quietly with peaceful faces and listening"
 w_discourage,"a child sitting on the ground with the head down after falling off a bicycle, a dark cloud pressing down"
-w_chapter,"a child sitting at a desk and reading a big open book, the open page facing the viewer shows only one very large number 3 at the top, the rest of the page is plain gray lines"
+w_chapter,"view from behind and above the shoulder of a child who is reading a big open book, the two open pages fill the center of the picture and are seen upright from the reader's side, the left page shows one huge bold number 3, upright and easy to read, above plain gray lines, the right page has only plain gray lines"
 w_constantly,"a little boy talking and talking excitedly with his mouth wide open and waving his hands, his tired older brother sitting beside him with his chin in his hand, a plain round clock hanging on the wall above them, tick marks only"
 w_emergency,"a worried child talking on a telephone, a large speech bubble coming from the child with only a picture of an ambulance with flashing lights inside it"
 w_frighten,"a cat jumping high into the air with its fur standing on end beside a big metal pot lid that has just crashed on the kitchen floor with impact lines"
