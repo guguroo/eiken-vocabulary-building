@@ -81,7 +81,7 @@ w_common,"a simple Venn diagram of two large overlapping circles, one light blue
 w_likely,"dark snow clouds hanging low and the first flake about to fall, a child already putting on a scarf"
 w_center,"a round green park seen from slightly above with one big tree standing exactly in the middle, paths and flower beds around it and a few families sitting on the grass, no arrows"
 w_couple,two birds sitting close together on a branch
-w_return,"a parent with a briefcase coming back home through the front door, a child running to greet them, a U-turn arrow"
+w_return,"a father in a suit with a briefcase coming back home through the front door, two happy children who were waiting in the hallway running to greet him, no arrows"
 w_sense,"a dog sniffing with its nose, scent lines leading to a hidden bone"
 w_view,a child on a mountain top looking out over a beautiful wide valley and lake
 w_online,a child wearing headphones having a video lesson with a teacher on a laptop screen
@@ -127,7 +127,7 @@ w_offer,a child holding out an umbrella to a friend standing in the rain
 w_pass,a child showing a small blank card to a bus driver at the bus door
 w_professional,"a soccer player in a uniform doing an expert kick in a big stadium, a child watching in admiration"
 w_deep,a fish swimming far down in dark blue water while a tiny boat floats at the surface far above
-w_response,"a child calls out with a hand by the mouth and a friend far away waves and answers, two arrows going back and forth"
+w_response,"a boy looking happily surprised at the smartphone in his hand, a speech bubble rising from the phone showing only the smiling face of a girl waving her hand, no arrows"
 w_rock,one big gray rock by a river
 w_century,"a parent and a child seen from behind, standing hand in hand at the foot of a gigantic very old tree with a thick trunk and looking up at it, the tree filling most of the picture, no tree stump"
 w_effect,"two scenes side by side: on the left a sick child in bed taking a spoonful of medicine, on the right the same child standing up healthy and full of energy with arms raised"
@@ -148,7 +148,7 @@ w_tour,a guide with a small flag leading a group of visitors past a castle
 w_quick,a child running so fast that dust clouds and speed lines trail behind
 w_manager,a shop manager with a tie and a clipboard giving friendly directions to two shop workers
 w_search,"a worried child with a flashlight looking under a bush for a lost cat at sunset, a parent looking behind a tree, the cat's tail peeking out behind a fence"
-w_wide,a very broad river with tiny people on each bank and a long double arrow between the two banks
+w_wide,"a very wide blue river filling most of the picture, a child standing on the near bank with arms spread wide open in surprise, tiny houses and trees far away on the other bank, no arrows"
 w_author,"a writer at a desk writing with a pen, a stack of finished books beside them"
 w_fit,"a healthy child in sportswear doing jumping jacks beside a jump rope and a water bottle, glowing with energy, not running"
 w_reach,"a child on tiptoe stretching one arm up toward a book on the very top shelf of a tall bookcase, the fingers still well short of the book"
@@ -172,7 +172,7 @@ w_pack,a child putting folded clothes and a camera into an open suitcase
 w_perform,a child in a prince costume acting on a small stage with a painted castle set
 w_seek,"a child explorer with a treasure map and a lantern looking for a treasure chest, peering around with a hand above the eyes"
 w_rent,"a child giving coins at a bicycle rental counter and receiving a bicycle, with a clock beside it"
-w_replace,"a hand taking an old empty battery out of a toy and putting a new full one in, with two swap arrows"
+w_replace,"a child sitting on the floor with a toy robot whose battery cover is open, putting a shiny new green battery into it with one hand, an old gray worn battery lying on the floor beside, no arrows"
 w_achieve,a child reaching the top of a tall ladder and grabbing a shining star
 w_chat,two children sitting on a bench laughing and talking to each other
 w_prefer,"a child choosing to hug a cat with a big heart, and giving a dog only a small friendly wave"
@@ -256,7 +256,7 @@ w_damage,a house with a broken roof and a bent tree after a storm
 w_distance,"a child standing on a beach pointing at a big ship far away on the horizon, the ship small in the distance"
 w_progress,"a child swimming a strong front crawl stroke across a pool with splashes, a swimming coach at the poolside clapping with a proud smile, an unused float ring left on the edge"
 w_proud,"a father smiling proudly with a hand on his child's shoulder, the child holding up a gold medal and smiling"
-w_reduce,a big pile of paper shrinking to a small pile with a downward arrow
+w_reduce,"a child writing on the back side of used paper at a desk next to a small neat stack of used paper, a parent beside giving a thumbs up, only a few sheets of paper in the waste basket, no arrows"
 w_honest,"a child confessing to a parent about a broken vase, holding the pieces, the parent listening kindly"
 w_recommend,"a child in a library happily holding out a favorite book to a friend, who looks interested"
 w_affect,heavy snow falling on railway tracks and a train that has to stop because of it
@@ -269,14 +269,14 @@ w_able,"a child who has just swum to the far end of a pool, raising a fist with 
 w_series,a row of matching books on a shelf with the same design in different colors
 w_available,"a boy standing beside an empty seat on a row of waiting room chairs, pointing at the empty seat with a questioning smile and asking a girl who sits on the next chair and looks up at him"
 w_sometimes,"a child and a cheerful uncle sitting side by side at a riverside, both fishing with rods, a bucket with a fish beside them"
-w_process,"bread making shown in order with arrows: flour, kneading dough, oven, finished loaf"
+w_process,"four pictures in a row of two by two panels with thin borders showing the same child in a white chef hat making bread, mixing flour in a bowl, kneading dough, waiting in front of an oven, and holding a finished loaf, no arrows"
 w_main,"a wide main street in a town completely jammed with cars, buses and taxis bumper to bumper, both sidewalks packed with a crowd of walking people, shops along the street"
 w_department,"a cutaway of a three-story department store, the top floor filled with toys and happy children, glowing brightly, clothes on the middle floor, food on the bottom floor"
 w_rest,a tired child sitting under a tree drinking water with a towel around the neck
 w_term,"a school year ribbon divided into three colored sections with a school building, the first section highlighted with cherry blossoms"
 w_worth,"a child deeply absorbed in reading a thick book with sparkling eyes, moved and smiling, stars rising from the open pages"
 w_relationship,"a child and a teacher laughing and talking together happily at a school desk, giving each other a high five"
-w_tax,"townspeople dropping coins into a box on the left, one straight arrow to a small school, a fire engine and a straight road on the right, no curved or looping road"
+w_tax,"townspeople standing around a big collection box and dropping coins into it in the foreground, right behind them workers building a new school and paving a straight road, no arrows"
 w_amount,"a sweating child in a hat drinking water from a very big bottle under the blazing hot summer sun, two more big empty bottles beside"
 w_various,"a shop shelf with many different kinds of bread, each a different shape"
 w_serious,"a doctor and a parent talking with grave faces, no smiles, a gray cloud above"
@@ -315,7 +315,7 @@ w_score,"the end of a soccer game: a scoreboard showing exactly two red balls on
 w_digital,a digital camera and a tablet with little square pixels floating out of them
 w_totally,"a pitch-black bedroom, everything black except the two wide white eyes of a surprised child and the faint outline of the door"
 w_gain,"the entrance gate of a zoo with a very long line of families waiting to go in, the gatekeeper wide-eyed and happy at so many visitors"
-w_rise,a thermometer whose red line is climbing up with an upward arrow and a hot sun
+w_rise,"a child wiping sweat and looking up at a big wall thermometer whose red line is very high, a hot sun shining, a jacket taken off and lying on the ground, no arrows"
 w_artist,"a girl with long hair in a painter's smock painting a landscape on a canvas on an easel, dreaming with sparkling eyes, a thought cloud showing her paintings in a gallery"
 w_option,"a child looking at three doors of different colors, a hand on the chin"
 w_spirit,a team in a huddle with blazing eyes and a cheerful flame rising above them
@@ -330,7 +330,7 @@ w_taste,a child sipping soup from a spoon with a delighted face
 w_transfer,a person stepping off one train and walking across the platform to another train of a different color
 w_amazing,"a child standing on the top of a high mountain with arms wide open and sparkling eyes, a magnificent view of valleys, a river and clouds below"
 w_limit,"a mother holding a kitchen timer and raising one open hand to say time is up, a child sitting on the floor holding a small handheld game console with buttons on both sides and looking disappointed"
-w_update,an old faded phone screen turning into a bright new one with a circular arrow
+w_update,"a child holding up a smartphone and touching its screen, the screen shows one large colorful app icon with a half-filled progress bar below it and sparkles around it, no arrows"
 w_flow,a river running down from the mountains into the sea with curved water lines
 w_volunteer,"children in work gloves picking up trash in a park, one raising a hand to join"
 w_measure,a child stretching a tape measure without numbers along a tree trunk
@@ -432,7 +432,7 @@ w_host,a smiling family opening their home door to a guest with a suitcase
 w_symbol,a white dove with an olive branch in front of a plain round emblem
 w_convince,"a boy pleading with his hands pressed together next to a puppy in a basket, his mother looking down at him with one hand on her cheek, eyebrows lowered and a wry, giving-in smile, as if saying oh well, all right then"
 w_encourage,"a coach with a hand on a child's shoulder, cheering them up after a fall"
-w_nod,"a smiling child seen from the side with eyes closed and chin lowered, one vertical up-and-down arrow beside the head, a friend asking something in front"
+w_nod,"a boy smiling with eyes closed and his chin lowered in a nod, two small curved motion lines above and below his head, a girl in front of him asking something, no arrows"
 w_theme,"a festival booth where everything is decorated with the sea: fish, waves, shells"
 w_coast,"a family of three walking side by side on a path along the seaside, the blue sea, waves and a sandy beach right next to the path, a lighthouse far away, no cars"
 w_favor,a child with hands pressed together asking a friend for help with a heavy box
