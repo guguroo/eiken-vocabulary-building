@@ -164,6 +164,17 @@ b { color: var(--main-d); }
 .panel.detail { align-items: stretch; max-width: 860px; }
 .detail .beside { align-items: flex-start; text-align: left; }
 .d-top { display: flex; gap: 16px; align-items: center; }
+.d-top > div, .with-pic .beside { min-width: 0; max-width: 100%; }
+.d-count { flex: none; margin-left: auto; align-self: flex-start; color: var(--sub); font-size: 16px; white-space: nowrap; }
+/* ずかんを左右に送るボタン。画面の両はしのまん中 */
+.arrow { position: fixed; top: 50%; z-index: 6; width: 56px; height: 84px; margin-top: -42px; border-radius: 20px; border: 3px solid var(--main-d); background: var(--main); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+.arrow.prev { left: 8px; }
+.arrow.next { right: 8px; }
+.arrow:active { transform: scale(.92); }
+.zukan { padding-left: 76px; padding-right: 76px; overflow-x: clip; }
+.page .panel.detail { width: min(810px, calc(100vw - 152px)); max-width: none; }
+.from-right { animation: from-right .25s ease-out; }
+.from-left { animation: from-left .25s ease-out; }
 
 /* PIN と保護者画面 */
 .pin .dots { font-size: 32px; letter-spacing: 8px; }
@@ -198,6 +209,10 @@ label.btn { display: inline-flex; align-items: center; }
 @media (max-width: 760px) {
   .choices, .choices.chips { grid-template-columns: 1fr 1fr; }
   .meet, .with-pic { flex-direction: column; text-align: center; }
+  .arrow { width: 40px; height: 64px; margin-top: -32px; }
+  .arrow.prev { left: 4px; }
+  .arrow.next { right: 4px; }
+  .zukan { padding-left: 50px; padding-right: 50px; }
   .pic, .say .pic, .answer-card .pic, .detail .pic { --pic: min(80vw, 38vh) !important; }
   .stamps .st { display: none; }
   .prompt { font-size: 36px; }
@@ -352,6 +367,8 @@ b { font-weight: 800; }
 .home.depart .island:not(.sel), .home.depart header, .home.depart footer { opacity: 0; transition: opacity .4s; }
 .home.depart .island.sel { animation: approach .7s ease-in both; z-index: 5; }
 
+@keyframes from-right { from { transform: translateX(60px); opacity: 0; } }
+@keyframes from-left { from { transform: translateX(-60px); opacity: 0; } }
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes swell { 70% { transform: scale(1.06); } 100% { transform: scale(1.14); } }
 @keyframes whiten { from { opacity: 0; } to { opacity: .9; } }
@@ -389,4 +406,4 @@ b { font-weight: 800; }
 @keyframes slam { 0% { transform: scale(4); opacity: 0; } 80% { transform: scale(.85); opacity: 1; } }
 @keyframes drift { from { transform: translateX(-320px); } to { transform: translateX(1400px); } }
 @keyframes approach { to { transform: scale(3); opacity: 0; } }
-@media (max-width: 760px) { .feedback { font-size: 28px; gap: 6px; } .feedback .mark { font-size: 34px; } .combo { font-size: 17px; margin-left: 12px; } .combo-body { padding: 4px 12px; } .combo-body b { font-size: 24px; } .home-buddies { display: none; } .buddy .kd { width: 90px; height: 90px; } .fighter { margin-right: -24px; } .fighter .kd { width: 110px; height: 110px; } .foe .kd { width: 90px; height: 90px; } .hp { width: 120px; } }
+@media (max-width: 760px) { .page .panel.detail { width: calc(100vw - 96px); padding: 16px; } .feedback { font-size: 28px; gap: 6px; } .feedback .mark { font-size: 34px; } .combo { font-size: 17px; margin-left: 12px; } .combo-body { padding: 4px 12px; } .combo-body b { font-size: 24px; } .home-buddies { display: none; } .buddy .kd { width: 90px; height: 90px; } .fighter { margin-right: -24px; } .fighter .kd { width: 110px; height: 110px; } .foe .kd { width: 90px; height: 90px; } .hp { width: 120px; } }

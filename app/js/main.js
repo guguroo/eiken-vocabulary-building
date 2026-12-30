@@ -362,35 +362,64 @@ function card(w, stage) {
 }
 
 // ---------- ことばずかん（見るだけ。復習には数えない） ----------
-function showZukan(island) {
-  const tabs = K.ISLAND_ORDER.filter((t) => srs.islandStats(t).total).map((t) =>
+const arrows = (prev, next) => `<button class="arrow prev" aria-label="${prev}">◀</button><button class="arrow next" aria-label="${next}">▶</button>`;
+
+// 左右のボタンか、指で横にはらうと move(-1) か move(1) を呼ぶ
+function sideways(root, move) {
+  root.querySelector('.arrow.prev').addEventListener('click', () => move(-1));
+  root.querySelector('.arrow.next').addEventListener('click', () => move(1));
+  let from = null;
+  root.addEventListener('touchstart', (e) => { from = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    if (!from) return;
+    const x = e.changedTouches[0].clientX - from.clientX, y = e.changedTouches[0].clientY - from.clientY;
+    from = null;
+    if (Math.abs(x) > 60 && Math.abs(x) > Math.abs(y) * 2) move(x < 0 ? 1 : -1);   // たてのスクロールとまちがえないように
+  }, { passive: true });
+}
+const slide = (dir) => (dir ? (dir > 0 ? 'from-right' : 'from-left') : '');
+
+// 端までいったら、反対の端へつながる。dir は動いてきた向き（-1＝前へ、1＝次へ）
+function showZukan(island, dir = 0) {
+  const islands = K.ISLAND_ORDER.filter((t) => srs.islandStats(t).total);
+  const tabs = islands.map((t) =>
     `<button class="tab ${t === island ? 'sel' : ''}" data-t="${t}">${K.ISLANDS[t].icon}</button>`).join('');
   const ws = S.words.filter((w) => srs.primaryTheme(w) === island).sort((a, b) => a.headword.localeCompare(b.headword));
+  const met = ws.filter((w) => srs.prog(w.id).stage >= 1);
   const st = srs.islandStats(island);
   app.innerHTML = `<div class="screen zukan">
     <header><button class="btn small back">← もどる</button><div class="title">${K.ISLANDS[island].name}の ずかん（${st.met}/${st.total}）</div></header>
     <div class="tabs">${tabs}</div>
-    <div class="grid">${ws.map((w) => {
+    <div class="grid ${slide(dir)}">${ws.map((w) => {
       const s = srs.prog(w.id).stage;
       return s >= 1 ? `<button class="kcard" data-id="${w.id}">${kd.html(w, s, { still: true })}<div class="k-name">${esc(w.headword)}</div></button>`
         : `<div class="kcard sil">${kd.html(w, 1, { silhouette: true })}<div class="k-name">？？？</div></div>`;
-    }).join('')}</div></div>`;
+    }).join('')}</div>${arrows('前の島', '次の島')}</div>`;
+  window.scrollTo(0, 0);
   app.querySelector('.back').addEventListener('click', showHome);
   app.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => showZukan(b.dataset.t)));
-  app.querySelectorAll('.grid button.kcard').forEach((b) => b.addEventListener('click', () => zukanDetail(S.byId.get(b.dataset.id))));
+  app.querySelectorAll('.grid button.kcard').forEach((b) => b.addEventListener('click', () => zukanDetail(met, met.findIndex((w) => w.id === b.dataset.id))));
+  sideways(app.querySelector('.zukan'), (d) => showZukan(islands[(islands.indexOf(island) + d + islands.length) % islands.length], d));
 }
 
-function zukanDetail(w) {
-  const s = srs.prog(w.id).stage;
-  const ov = el(`<div class="overlay"><div class="panel detail">
+// list は、その島で出会った語（まだの語はとばす）
+function zukanDetail(list, at) {
+  const ov = el(`<div class="overlay"><div class="page"></div>${list.length > 1 ? arrows('前の単語', '次の単語') : ''}</div>`);
+  const show = (dir) => {
+    audio.stop();
+    const w = list[at], s = srs.prog(w.id).stage;
+    ov.querySelector('.page').innerHTML = `<div class="panel detail ${slide(dir)}">
     <div class="d-top">${kd.html(w, s, { move: 'joy', wait: 200 })}<div><div class="headword">${esc(w.headword)} <button class="speak" data-k="${w.id}">🔊</button></div>
-      <div class="ja">${ruby(w.jaMeaning)}</div><div class="small">${ruby(srs.STAGE_NAME[s])}（ステージ ${s}）</div></div></div>
+      <div class="ja">${ruby(w.jaMeaning)}</div><div class="small">${ruby(srs.STAGE_NAME[s])}（ステージ ${s}）</div></div><div class="d-count">${at + 1} / ${list.length}</div></div>
     <div class="with-pic">${M.picture(w)}<div class="beside">${w.examples.map((ex) => `<div class="ex">${esc(ex.en)} <button class="speak" data-k="${ex.key}" data-t="${esc(ex.en)}">🔊</button><br><span class="ja">${ruby(ex.ja)}</span></div>`).join('')}</div></div>
     ${w.collocations.length ? `<div class="small">よく いっしょに 使う：${esc(w.collocations.join(' / '))}</div>` : ''}
-    <button class="btn primary close">とじる</button></div></div>`);
+    <button class="btn primary close">とじる</button></div>`;
+    ov.querySelectorAll('.speak').forEach((b) => b.addEventListener('click', () => { audio.unlock(); audio.play(b.dataset.k, b.dataset.t || w.headword); }));
+    ov.querySelector('.close').addEventListener('click', () => { audio.stop(); ov.remove(); });
+  };
+  show(0);
   document.body.appendChild(ov);
-  ov.querySelectorAll('.speak').forEach((b) => b.addEventListener('click', () => { audio.unlock(); audio.play(b.dataset.k, b.dataset.t || w.headword); }));
-  ov.querySelector('.close').addEventListener('click', () => ov.remove());
+  if (list.length > 1) sideways(ov, (d) => { at = (at + d + list.length) % list.length; show(d); });
 }
 
 boot();
