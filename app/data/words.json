@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T14:13:06.217Z",
+ "generatedAt": "2026-12-30T14:13:48.713Z",
  "count": 795,
  "words": [
   {
@@ -1313,8 +1313,8 @@
    "jaConcept": "どのくらいできるか、どのくらい高いかの{度合|どあ}い",
    "examples": [
     {
-     "en": "This game has ten levels.",
-     "ja": "このゲームには10のレベルがある。"
+     "en": "This game has three levels.",
+     "ja": "このゲームには3つのレベルがある。"
     },
     {
      "en": "The water level of the river is high.",
@@ -4395,7 +4395,7 @@
    "examples": [
     {
      "en": "The female lion has three babies.",
-     "ja": "メスのライオンには赤ちゃんが3頭いる。"
+     "ja": "そのメスライオンには赤ちゃんが3頭いる。"
     },
     {
      "en": "There are five female teachers in my school.",
@@ -7070,8 +7070,8 @@
    "jaConcept": "ふる{量|りょう}が多いようす",
    "examples": [
     {
-     "en": "It rained heavily last night.",
-     "ja": "きのうの夜、雨がはげしくふった。"
+     "en": "It rained heavily yesterday.",
+     "ja": "きのう、雨がはげしくふった。"
     },
     {
      "en": "It is snowing heavily.",
@@ -10422,8 +10422,8 @@
    "jaConcept": "みんなに知らせること",
    "examples": [
     {
-     "en": "The teacher announced the test results.",
-     "ja": "先生がテストのけっかを{発表|はっぴょう}した。"
+     "en": "The teacher announced a test on Friday.",
+     "ja": "先生が、金曜日にテストをすると{発表|はっぴょう}した。"
     },
     {
      "en": "The station announced that the train was late.",
@@ -13337,8 +13337,8 @@
    "jaConcept": null,
    "examples": [
     {
-     "en": "We drove along the coast.",
-     "ja": "{海岸|かいがん}ぞいを車で走った。"
+     "en": "We walked along the coast.",
+     "ja": "{海岸|かいがん}ぞいを{散歩|さんぽ}した。"
     },
     {
      "en": "There are many beaches on the coast.",
